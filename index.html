@@ -15,60 +15,39 @@
 <style>
 :root{
   --ph:#8cff6e; --ph2:#56b845; --dim:#2f6b27; --vdim:#173a14;
-  --amb:#ffb326; --red:#ff4b2b;
-  --scr:#030b03;
-  --olv1:#4a4c31; --olv2:#2e301e; --olv3:#1d1f13;
-  --paint:#cfc8a2;
-  --mono:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,"Courier New",monospace;
+  --amb:#ffb326; --red:#ff4b2b; --scr:#030b03;
+  --olv1:#4a4c31; --olv2:#2e301e; --olv3:#1d1f13; --paint:#cfc8a2;
+  --mono:ui-monospace,"DejaVu Sans Mono","Roboto Mono","Droid Sans Mono",Menlo,Consolas,"Courier New",monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#0d0e09;overflow:hidden;overscroll-behavior:none}
-body{
-  font-family:var(--mono);color:var(--ph);
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-  background:
-    radial-gradient(ellipse at 50% 30%,#1c1d14 0%,#0a0b07 70%),
-    #0a0b07;
-}
-#dev{
-  position:relative;height:100dvh;max-width:560px;margin:0 auto;
-  display:flex;flex-direction:column;gap:8px;
-  padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px);
+body{font-family:var(--mono);color:var(--ph);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  background:radial-gradient(ellipse at 50% 30%,#1c1d14 0%,#0a0b07 70%),#0a0b07}
+#dev{position:relative;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:7px;
+  padding:calc(env(safe-area-inset-top) + 6px) 9px calc(env(safe-area-inset-bottom) + 4px);
   background:
     repeating-linear-gradient(97deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px),
     repeating-linear-gradient(3deg,rgba(255,255,255,.015) 0 1px,transparent 1px 4px),
     radial-gradient(ellipse at 20% 10%,rgba(255,255,220,.06),transparent 50%),
     radial-gradient(ellipse at 85% 90%,rgba(0,0,0,.35),transparent 55%),
     linear-gradient(180deg,var(--olv1),var(--olv2) 60%,var(--olv3));
-  box-shadow:inset 0 0 0 2px #1a1b11,inset 0 0 40px rgba(0,0,0,.6);
-}
-/* dirt and chipped paint */
-#dev::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:
-    radial-gradient(circle at 12% 78%,rgba(20,15,5,.55) 0 3px,transparent 4px),
+  box-shadow:inset 0 0 0 2px #1a1b11,inset 0 0 40px rgba(0,0,0,.6)}
+#dev::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(circle at 12% 78%,rgba(20,15,5,.55) 0 3px,transparent 4px),
     radial-gradient(circle at 88% 22%,rgba(90,70,40,.5) 0 2px,transparent 3px),
-    radial-gradient(circle at 70% 96%,rgba(20,15,5,.4) 0 6px,transparent 8px),
     radial-gradient(ellipse at 5% 40%,rgba(0,0,0,.35),transparent 18%),
-    radial-gradient(ellipse at 98% 60%,rgba(0,0,0,.35),transparent 15%);
-}
+    radial-gradient(ellipse at 98% 60%,rgba(0,0,0,.35),transparent 15%)}
 .rv{position:absolute;width:10px;height:10px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#8d8f70,#3c3e28 55%,#17180f);
-  box-shadow:0 1px 1px rgba(0,0,0,.7)}
+  background:radial-gradient(circle at 35% 35%,#8d8f70,#3c3e28 55%,#17180f);box-shadow:0 1px 1px rgba(0,0,0,.7)}
 .rv::after{content:"";position:absolute;left:2px;right:2px;top:4px;height:1.5px;background:#1b1c12;transform:rotate(35deg)}
 
-/* header plate */
-header{
-  position:relative;display:flex;align-items:center;gap:10px;
-  padding:8px 26px;min-height:52px;
-  background:linear-gradient(180deg,#3d3f29,#2a2c1c);
-  border:1px solid #15160e;border-radius:3px;
-  box-shadow:inset 0 1px 0 rgba(255,255,230,.08),0 2px 3px rgba(0,0,0,.5);
-}
-header .rv:nth-of-type(1){left:7px;top:7px}header .rv:nth-of-type(2){right:7px;top:7px}
-header .rv:nth-of-type(3){left:7px;bottom:7px}header .rv:nth-of-type(4){right:7px;bottom:7px}
-.brand{flex:1;color:var(--paint);line-height:1.05;text-shadow:0 0 1px rgba(0,0,0,.8)}
-.brand b{display:block;font-size:24px;letter-spacing:.32em;font-weight:900}
+header{position:relative;display:flex;align-items:center;gap:10px;padding:6px 26px;min-height:46px;
+  background:linear-gradient(180deg,#3d3f29,#2a2c1c);border:1px solid #15160e;border-radius:3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,230,.08),0 2px 3px rgba(0,0,0,.5)}
+header .rv:nth-of-type(1){left:7px;top:6px}header .rv:nth-of-type(2){right:7px;top:6px}
+header .rv:nth-of-type(3){left:7px;bottom:6px}header .rv:nth-of-type(4){right:7px;bottom:6px}
+.brand{flex:1;color:var(--paint);line-height:1.05}
+.brand b{display:block;font-size:22px;letter-spacing:.32em;font-weight:900}
 .brand span{font-size:9px;letter-spacing:.18em;opacity:.75}
 .leds{display:flex;gap:9px;align-items:center}
 .led{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7px;color:var(--paint);opacity:.85;letter-spacing:.1em}
@@ -77,128 +56,127 @@ header .rv:nth-of-type(3){left:7px;bottom:7px}header .rv:nth-of-type(4){right:7p
 .led i.am{background:radial-gradient(circle at 40% 35%,#fff0c0,#ffb326 45%,#a05a00);box-shadow:0 0 8px #ffb326}
 .led i.rd{background:radial-gradient(circle at 40% 35%,#ffd0c0,#ff4b2b 45%,#8a1500);box-shadow:0 0 10px #ff4b2b}
 
-/* screen bezel */
-.bezel{
-  position:relative;flex:1;min-height:0;padding:10px;border-radius:10px;
+.bezel{position:relative;flex:1;min-height:0;padding:8px;border-radius:10px;
   background:linear-gradient(160deg,#151610,#232418 40%,#101109);
-  box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 1px 0 rgba(255,255,230,.07);
-}
-#scr{
-  position:relative;height:100%;border-radius:14px/18px;overflow:hidden;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 1px 0 rgba(255,255,230,.07)}
+#scr{position:relative;height:100%;border-radius:14px/18px;overflow:hidden;
   background:radial-gradient(ellipse at 50% 45%,#0a1a09 0%,var(--scr) 70%,#000 100%);
-  box-shadow:inset 0 0 30px rgba(0,0,0,.95),inset 0 0 3px #000;
-  display:flex;flex-direction:column;
-  text-shadow:0 0 6px rgba(140,255,110,.45);
-}
-#scr::after{ /* scanlines + vignette + glass */
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:20;
-  background:
-    repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),
+  box-shadow:inset 0 0 30px rgba(0,0,0,.95),inset 0 0 3px #000;display:flex;flex-direction:column;
+  text-shadow:0 0 6px rgba(140,255,110,.45)}
+#scr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),
     radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%),
-    linear-gradient(160deg,rgba(255,255,255,.05),transparent 30%);
-}
-#scr.flicker{animation:flk .12s steps(2) 3}
-@keyframes flk{50%{opacity:.75}}
-#scr.alarm::before{content:"";position:absolute;inset:0;z-index:19;pointer-events:none;
-  background:rgba(255,60,20,.22);animation:alb .6s steps(2) infinite}
+    linear-gradient(160deg,rgba(255,255,255,.05),transparent 30%)}
+#scr.flicker{animation:flk .12s steps(2) 3}@keyframes flk{50%{opacity:.75}}
+#scr.alarm::before{content:"";position:absolute;inset:0;z-index:19;pointer-events:none;background:rgba(255,60,20,.22);animation:alb .6s steps(2) infinite}
 @keyframes alb{50%{opacity:0}}
 
-.stat{display:flex;justify-content:space-between;align-items:center;gap:6px;
-  padding:7px 12px 6px;font-size:10px;letter-spacing:.12em;color:var(--ph2);
-  border-bottom:1px solid var(--vdim)}
-.stat .fl{display:flex;gap:8px}
-.stat .fl span{opacity:.35}.stat .fl span.on{opacity:1;color:var(--ph)}
-.stat .fl span.am{opacity:1;color:var(--amb);text-shadow:0 0 6px rgba(255,180,40,.6)}
+.stat{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 12px 5px;font-size:10px;
+  letter-spacing:.12em;color:var(--ph2);border-bottom:1px solid var(--vdim);flex:0 0 auto}
+.stat .fl{display:flex;gap:8px}.stat .fl span{opacity:.35}.stat .fl span.on{opacity:1;color:var(--ph)}
+.stat .fl span.am{opacity:1;color:var(--amb)}
 #clk{color:var(--ph)}
 
-.mod{display:none;flex:1;min-height:0;flex-direction:column;padding:8px 12px 10px;gap:6px}
+.mod{display:none;flex:1;min-height:0;flex-direction:column;padding:8px 11px 10px;gap:7px}
 .mod.on{display:flex}
 .cv{flex:1;min-height:0;width:100%;display:block}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
 .lbl{font-size:10px;letter-spacing:.16em;color:var(--ph2)}
-.big{font-size:clamp(38px,13vw,62px);font-weight:700;line-height:1;letter-spacing:.04em}
-.mid{font-size:clamp(20px,6.4vw,30px);font-weight:700;line-height:1.05}
+.big{font-size:clamp(46px,15vw,74px);font-weight:700;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.mid{font-size:clamp(22px,7vw,32px);font-weight:700;line-height:1.05;white-space:nowrap}
 .sm{font-size:11px;line-height:1.35;color:var(--ph2)}
+.u{font-size:.42em;letter-spacing:.1em;color:var(--ph2);margin-left:4px}
+.nil{font-size:16px;letter-spacing:.2em;color:var(--dim);font-weight:700;text-shadow:none;vertical-align:middle}
 .amb{color:var(--amb)!important;text-shadow:0 0 8px rgba(255,180,40,.55)}
 .red{color:var(--red)!important;text-shadow:0 0 8px rgba(255,75,43,.6)}
-.dim{color:var(--dim)}
 .blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.15}}
-.btns{display:flex;flex-wrap:wrap;gap:6px}
-.b{
-  flex:1 1 auto;min-width:0;padding:9px 6px;font:700 11px var(--mono);letter-spacing:.1em;
-  color:var(--ph);background:rgba(140,255,110,.04);border:1px solid var(--dim);border-radius:2px;
-  text-shadow:inherit;cursor:pointer;white-space:nowrap
-}
+.btns{display:flex;gap:7px}
+.b{flex:1 1 0;min-width:0;min-height:50px;padding:8px 6px;font:700 12px var(--mono);letter-spacing:.1em;color:var(--ph);
+  background:rgba(140,255,110,.05);border:1.5px solid var(--dim);border-radius:3px;text-shadow:inherit;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
 .b:active,.b.act{background:var(--ph);color:#041004;text-shadow:none}
-.b.warn{border-color:var(--amb);color:var(--amb)}
-.b.warn:active{background:var(--amb);color:#140b00}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
-.kv{display:flex;justify-content:space-between;gap:6px;font-size:12px;border-bottom:1px dotted var(--vdim);padding:2px 0}
-.kv b{color:var(--ph)}
-.kv span{color:var(--ph2)}
-.log{font-size:11px;color:var(--ph2);line-height:1.4;max-height:4.3em;overflow:hidden}
+.b.warn{border-color:var(--amb);color:var(--amb)}.b.warn:active,.b.warn.act{background:var(--amb);color:#140b00}
+.bb{min-height:62px;font-size:16px;letter-spacing:.14em}
+.mod > .b,.setp > .b,.mod > .btns,.setp > .btns{flex:0 0 auto}
+.b.set{flex:0 0 auto;padding:8px 14px;color:var(--ph2);border-color:var(--vdim)}
+.kv{display:flex;justify-content:space-between;gap:6px;font-size:13px;border-bottom:1px dotted var(--vdim);padding:3px 0}
+.kv b{color:var(--ph)}.kv span{color:var(--ph2)}
+.log{font-size:11px;color:var(--ph2);line-height:1.4;max-height:2.9em;overflow:hidden}
 .bar{height:10px;border:1px solid var(--dim);position:relative;overflow:hidden}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ph);box-shadow:0 0 8px var(--ph)}
 .bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--amb)}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;font-size:10px;letter-spacing:.12em;color:var(--ph2)}
+.note{font-size:10px;letter-spacing:.06em;color:var(--amb);opacity:.85;line-height:1.35}
+.sp{flex:1}
+.hr{border-top:1px solid var(--vdim)}
+
+/* settings panel */
+.setp{position:absolute;left:0;right:0;top:29px;bottom:0;z-index:12;display:none;flex-direction:column;gap:9px;
+  padding:10px 12px 12px;overflow-y:auto;background:radial-gradient(ellipse at 50% 40%,#0a1a09,#020602 80%)}
+.setp.on{display:flex}
+.setp h3{font-size:11px;letter-spacing:.2em;color:var(--amb);font-weight:700;border-bottom:1px solid var(--vdim);padding-bottom:5px}
+.setp .sub{font-size:10px;letter-spacing:.18em;color:var(--ph2);margin-top:3px}
+
+/* menu (dilna) */
+.menu .b{text-align:left;padding:10px 16px;white-space:normal}
+.menu .b small{display:block;font-size:10px;letter-spacing:.08em;font-weight:400;opacity:.8;margin-top:3px}
+
+/* pruzor: video above CRT overlay */
+.vwrap{position:relative;z-index:21;flex:1;min-height:0;border:1px solid var(--dim);overflow:hidden;background:#000;touch-action:none}
+.vwrap video,.vwrap canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.vwrap canvas{display:none}
+.vwrap.frz canvas{display:block}.vwrap.frz video{visibility:hidden}
+.vwrap.f-zelena video,.vwrap.f-zelena canvas{filter:grayscale(1) sepia(1) hue-rotate(55deg) saturate(1.8) brightness(1.2) contrast(1.15)}
+.vwrap.f-jantar video,.vwrap.f-jantar canvas{filter:grayscale(1) sepia(1) saturate(1.6) brightness(1.1) contrast(1.15)}
+.vwrap.f-inverze video,.vwrap.f-inverze canvas{filter:grayscale(1) invert(1) contrast(1.5)}
+#pCnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:700;
+  color:var(--amb);text-shadow:0 0 18px rgba(255,180,40,.8);pointer-events:none;opacity:.7}
+#pMsg{position:absolute;left:12px;right:12px;top:38%;text-align:center;font-size:13px;line-height:1.5;color:var(--amb);pointer-events:none}
+#pTag{position:absolute;left:8px;top:6px;font-size:10px;letter-spacing:.15em;color:#fff;text-shadow:0 0 3px #000;pointer-events:none}
 
 /* boot */
 #boot{position:absolute;inset:0;z-index:15;background:radial-gradient(ellipse at 50% 45%,#0a1a09,#020602 75%);
-  padding:22px 18px;display:flex;flex-direction:column;font-size:12px;line-height:1.55;letter-spacing:.06em}
+  padding:20px 18px;display:flex;flex-direction:column;font-size:12px;line-height:1.55;letter-spacing:.06em}
 #boot pre{font:inherit;white-space:pre-wrap;flex:1;overflow:hidden}
-#boot .b{flex:0 0 auto;padding:14px;font-size:14px;letter-spacing:.2em;margin-top:10px}
+#boot .b{flex:0 0 auto;min-height:64px;font-size:15px;letter-spacing:.2em;margin-top:10px}
 #boot .cur::after{content:"█";animation:bl 1s steps(2) infinite}
 
-/* hardware keys */
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.k{
-  position:relative;padding:9px 4px 7px;border-radius:4px;cursor:pointer;
-  font:800 11px var(--mono);letter-spacing:.14em;color:var(--paint);
-  background:linear-gradient(180deg,#5b5d3f,#3a3c27 55%,#2c2e1d);
-  border:1px solid #121309;
+/* keys 2x3 */
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{position:relative;min-height:62px;padding:10px 6px 8px 22px;border-radius:5px;cursor:pointer;touch-action:manipulation;
+  font:800 16px var(--mono);letter-spacing:.16em;color:var(--paint);
+  background:linear-gradient(180deg,#5b5d3f,#3a3c27 55%,#2c2e1d);border:1px solid #121309;
   box-shadow:inset 0 1px 0 rgba(255,255,220,.18),inset 0 -2px 0 rgba(0,0,0,.35),0 3px 0 #15160d,0 4px 6px rgba(0,0,0,.5);
-  text-shadow:0 -1px 0 rgba(0,0,0,.6);
-}
-.k small{display:block;font-size:7px;letter-spacing:.2em;opacity:.55;margin-top:3px;font-weight:600}
-.k::before{content:"";position:absolute;left:7px;top:7px;width:6px;height:6px;border-radius:50%;
-  background:#1c2618;box-shadow:inset 0 1px 1px #000}
+  text-shadow:0 -1px 0 rgba(0,0,0,.6)}
+.k small{display:block;font-size:8px;letter-spacing:.2em;opacity:.55;margin-top:3px;font-weight:600}
+.k::before{content:"";position:absolute;left:10px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:#1c2618;box-shadow:inset 0 1px 1px #000}
 .k.on{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,220,.1),inset 0 2px 4px rgba(0,0,0,.4),0 1px 0 #15160d}
 .k.on::before{background:#6aff4a;box-shadow:0 0 6px #6aff4a}
 .k.al::before{background:var(--amb);box-shadow:0 0 6px var(--amb);animation:bl 1s steps(2) infinite}
 
-/* new modules */
-.seg{display:flex;gap:4px}.seg .b{padding:7px 4px}
-.bigb{padding:20px 6px!important;font-size:15px!important;letter-spacing:.14em!important}
-.bars{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;font-size:10px;letter-spacing:.12em;color:var(--ph2)}
+footer{display:flex;align-items:center;justify-content:center;font:800 9px var(--mono);letter-spacing:.2em;color:#111;padding:4px 8px;
+  border-radius:2px;background:repeating-linear-gradient(-45deg,#c9a227 0 9px,#18170f 9px 18px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
+.stamp{text-align:center;font:800 8px var(--mono);letter-spacing:.24em;color:#1e2015;padding:2px 0 0;
+  text-shadow:0 1px 0 rgba(255,255,220,.2),0 -1px 0 rgba(0,0,0,.55)}
+
+/* signal overlay */
+#ovl{position:fixed;inset:0;z-index:1000;background:#000;display:none;touch-action:none}
+#ovlC{position:absolute;inset:0;opacity:0}
+#ovlUI{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;align-items:center;gap:18px}
+#ovlR{width:72%;height:36px;accent-color:#600}
+#ovlX{font:700 13px var(--mono);letter-spacing:.3em;color:rgba(255,255,255,.4);background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.25);min-height:56px;padding:10px 34px;border-radius:3px}
 .hold{position:relative;overflow:hidden}
 .hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,179,38,.35);pointer-events:none}
 .hold span{position:relative}
-.sub{font-size:9px;letter-spacing:.2em;color:var(--ph2);border-top:1px solid var(--vdim);padding-top:5px;margin-top:2px}
-.vwrap{position:relative;flex:1;min-height:0;border:1px solid var(--dim);overflow:hidden;background:#000}
-.vwrap .cv{height:100%;touch-action:none}
-#pCnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;font-weight:700;color:var(--amb);
-  text-shadow:0 0 18px rgba(255,180,40,.8);pointer-events:none;opacity:.75}
-#pMsg{position:absolute;left:10px;right:10px;top:40%;text-align:center;font-size:12px;color:var(--amb);pointer-events:none}
-#pVid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
-.cv.f-zelena{filter:grayscale(1) sepia(1) hue-rotate(55deg) saturate(4) brightness(1.45) contrast(1.4)}
-.cv.f-jantar{filter:grayscale(1) sepia(1) saturate(3) contrast(1.9) brightness(1.15)}
-.cv.f-inverze{filter:grayscale(1) invert(1) contrast(3.2)}
-#ovl{position:fixed;inset:0;z-index:1000;background:#000;display:none;touch-action:none}
-#ovlC{position:absolute;inset:0;opacity:0}
-#ovlUI{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;align-items:center;gap:16px}
-#ovlR{width:70%;accent-color:#600}
-#ovlX{font:700 11px var(--mono);letter-spacing:.3em;color:rgba(255,255,255,.35);background:rgba(0,0,0,.35);
-  border:1px solid rgba(255,255,255,.2);padding:10px 22px;border-radius:2px}
-.stamp{text-align:center;font:800 8px var(--mono);letter-spacing:.24em;color:#1e2015;padding:3px 0 1px;
-  text-shadow:0 1px 0 rgba(255,255,220,.2),0 -1px 0 rgba(0,0,0,.55)}
-footer{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  font:800 9px var(--mono);letter-spacing:.2em;color:#111;padding:5px 8px;border-radius:2px;
-  background:repeating-linear-gradient(-45deg,#c9a227 0 9px,#18170f 9px 18px);
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);
-}
-footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
-@media (max-height:740px){.k{padding:8px 4px 6px}.k small{display:none}}
-@media (max-height:640px){.k{padding:7px 4px 5px}.k small{display:none}header{min-height:44px}.brand b{font-size:20px}}
+
+.mod{overflow-y:auto}
+@media (max-height:780px){.note{display:none}.mod{gap:5px;padding-top:6px}.big{font-size:clamp(40px,12.5vw,60px)}
+  .mid{font-size:clamp(19px,6vw,26px)}.kv{padding:2px 0;font-size:12px}#dev{gap:6px}}
+@media (max-height:700px){.k{min-height:56px;padding-top:8px;padding-bottom:6px}.k small{display:none}.bb{min-height:54px;font-size:14px}
+  .b{min-height:46px}.brand b{font-size:19px}header{min-height:38px;padding-top:4px;padding-bottom:4px}
+  #hbGo,#hdGo{min-height:62px!important}.bars{gap:3px 8px}}
 </style>
 </head>
 <body>
@@ -220,190 +198,227 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
       <span id="clk">--:--:--</span>
     </div>
 
-    <!-- KOMPAS -->
-    <section class="mod" id="m-kompas" data-name="KOMPAS">
+    <!-- OTOČKA + TMA -->
+    <section class="mod" id="m-otocka" data-name="OTOČKA">
       <div class="row">
-        <div><div class="lbl">AZIMUT MAG.</div><div class="big" id="kAz">---°</div></div>
-        <div style="text-align:right"><div class="mid" id="kDir">--</div><div class="sm" id="kMil">---- dc</div></div>
+        <div><div class="lbl" id="tHead">DO TMY</div><div class="mid" id="tBig"></div></div>
+        <div style="text-align:right" class="sm"><div id="tSs">ZÁPAD --:--</div><div id="tCd">TMA --:--</div></div>
       </div>
-      <canvas class="cv" id="cK"></canvas>
-      <div class="row sm"><span id="kTgt">CÍL: NENASTAVEN</span><span id="kBack"></span></div>
-      <div class="sm amb" id="kWarn"></div>
-      <div class="btns"><button class="b" id="kLock">[ ZAMKNOUT AZIMUT ]</button><button class="b" id="kClr">[ ZRUŠIT ]</button></div>
+      <div class="bar"><i id="tBar"></i></div>
+      <div class="hr"></div>
+      <div class="lbl" id="oHead">LIMIT UVNITŘ</div>
+      <div class="big" id="oBig"></div>
+      <div class="sm" id="oSub"></div>
+      <div class="kv"><span>VSTUP</span><b id="oIn"></b></div>
+      <div class="kv"><span>OTOČKA</span><b id="oAt"></b></div>
+      <div class="sp"></div>
+      <div class="note">IPHONE: V TICHÉM REŽIMU ALARM NEHRAJE. NECH DISPLEJ ZAPNUTÝ.</div>
+      <button class="b bb" id="oGo">[ START U VCHODU ]</button>
+      <div class="btns"><button class="b" id="oSug">[ DLE TMY ]</button><button class="b set" data-set="sOto">[ NASTAVENÍ ]</button></div>
+      <div class="setp" id="sOto">
+        <h3>NASTAVENÍ // OTOČKA + TMA</h3>
+        <div class="sub">LIMIT UVNITŘ (MINUTY)</div>
+        <div class="btns" id="oPre"><button class="b" data-m="20">20</button><button class="b" data-m="30">30</button><button class="b" data-m="45">45</button><button class="b" data-m="60">60</button><button class="b" data-m="90">90</button></div>
+        <div class="btns"><button class="b" id="oM">[ −5 ]</button><button class="b" id="oP">[ +5 ]</button></div>
+        <div class="sub">SVĚTLO DNES</div>
+        <div class="kv"><span>ZÁPAD SLUNCE</span><b id="tA"></b></div>
+        <div class="kv"><span>KONEC OBČ. SOUMRAKU (TMA)</span><b id="tB"></b></div>
+        <div class="kv"><span>KONEC NÁMOŘ. SOUMRAKU</span><b id="tC"></b></div>
+        <div class="kv"><span>ZÍTRA SVĚTLO OD</span><b id="tD"></b></div>
+        <div class="sm" id="tPos"></div>
+        <button class="b" id="tGps">[ ZAMĚŘIT POLOHU GPS ]</button>
+        <button class="b warn" id="oX">[ ZRUŠIT ČASOVAČ ]</button>
+        <div class="sp"></div>
+        <button class="b bb" data-close>[ HOTOVO ]</button>
+      </div>
     </section>
 
-    <!-- NAVRAT -->
+    <!-- NÁVRAT + KOMPAS -->
     <section class="mod" id="m-navrat" data-name="NÁVRAT">
       <div class="row">
-        <div><div class="lbl">K VCHODU</div><div class="big" id="nDist">-- m</div></div>
-        <div style="text-align:right"><div class="lbl">SMĚR</div><div class="mid" id="nBrg">---°</div><div class="sm" id="nTurn"></div></div>
+        <div><div class="lbl">K VCHODU</div><div class="big" id="nDist"></div></div>
+        <div style="text-align:right"><div class="lbl">AZIMUT</div><div class="mid" id="nAz"></div><div class="sm" id="nAzD"></div></div>
       </div>
       <canvas class="cv" id="cN"></canvas>
-      <div class="grid2">
-        <div class="kv"><span>KROKY</span><b id="nSteps">0</b></div>
-        <div class="kv"><span>UŠLO</span><b id="nWalk">0 m</b></div>
-        <div class="kv"><span>KROK</span><b id="nLen">0.70 m</b></div>
-        <div class="kv"><span>GPS</span><b id="nGps">---</b></div>
-      </div>
-      <div class="btns">
-        <button class="b" id="nRec">[ START U VCHODU ]</button>
-        <button class="b" id="nWp">[ BOD ]</button>
-        <button class="b" id="nSet">[ KROK ± ]</button>
-        <button class="b warn" id="nRst">[ SMAZAT ]</button>
-      </div>
-    </section>
-
-    <!-- SEISMO -->
-    <section class="mod" id="m-seismo" data-name="SEISMO">
-      <div class="row">
-        <div><div class="lbl">OTŘESY</div><div class="big" id="sNow">0.000</div></div>
-        <div style="text-align:right"><div class="mid" id="sLvl">KLID</div><div class="sm">m/s²</div></div>
-      </div>
-      <canvas class="cv" id="cS"></canvas>
-      <div class="grid2">
-        <div class="kv"><span>ŠPIČKA 10s</span><b id="sPk">0.000</b></div>
-        <div class="kv"><span>PRÁH</span><b id="sThr">0.150</b></div>
-      </div>
-      <div class="log" id="sLog">ZÁZNAM UDÁLOSTÍ: ---</div>
-      <div class="btns">
-        <button class="b" id="sArm">[ ODJISTIT POPLACH ]</button>
-        <button class="b" id="sAuto">[ AUTO PRÁH ]</button>
-        <button class="b" id="sDn">[ − ]</button>
-        <button class="b" id="sUp">[ + ]</button>
+      <div class="mid" id="nTurn" style="text-align:center;font-size:clamp(17px,5.4vw,24px)"></div>
+      <div class="row sm"><span id="nTgt"></span><span id="nSt"></span></div>
+      <div class="note">V BETONU A U OCELI KOMPAS UJÍŽDÍ – OVĚŘUJ PODLE CESTY.</div>
+      <div class="btns"><button class="b bb" id="nRec" style="flex:2">[ START U VCHODU ]</button><button class="b bb" id="nWp">[ BOD ]</button></div>
+      <div class="btns"><button class="b" id="nLock">[ ZAMKNOUT AZIMUT ]</button><button class="b set" data-set="sNav">[ NASTAVENÍ ]</button></div>
+      <div class="setp" id="sNav">
+        <h3>NASTAVENÍ // NÁVRAT</h3>
+        <canvas id="cNm" style="width:100%;height:190px;border:1px solid var(--vdim);flex:0 0 auto"></canvas>
+        <div class="kv"><span>KROKY</span><b id="nSteps"></b></div>
+        <div class="kv"><span>UŠLO</span><b id="nWalk"></b></div>
+        <div class="kv"><span>GPS</span><b id="nGps"></b></div>
+        <div class="kv"><span>DÉLKA KROKU</span><b id="nLen"></b></div>
+        <div class="btns"><button class="b" id="nLm">[ KROK − ]</button><button class="b" id="nLp">[ KROK + ]</button></div>
+        <div class="sm">DÉLKA KROKU: UJDI 10 KROKŮ, ZMĚŘ VZDÁLENOST A VYDĚL 10.</div>
+        <button class="b" id="nTclr">[ ZRUŠIT ZAMKNUTÝ AZIMUT ]</button>
+        <button class="b warn" id="nRst">[ SMAZAT TRASU ]</button>
+        <div class="sp"></div>
+        <button class="b bb" data-close>[ HOTOVO ]</button>
       </div>
     </section>
 
-    <!-- TMA -->
-    <section class="mod" id="m-tma" data-name="TMA">
-      <div class="lbl" id="tHead">DO TMY (KONEC OBČ. SOUMRAKU)</div>
-      <div class="big" id="tBig">--:--</div>
-      <div class="sm" id="tSub">&nbsp;</div>
-      <div class="bar" style="margin:8px 0 4px"><i id="tBar"></i><u id="tMark"></u></div>
-      <div class="row sm"><span id="tSr">VÝCHOD --:--</span><span id="tSs">ZÁPAD --:--</span></div>
-      <div style="height:8px"></div>
-      <div class="kv"><span>ZÁPAD SLUNCE</span><b id="tA">--:--</b></div>
-      <div class="kv"><span>OBČANSKÝ SOUMRAK – KONEC</span><b id="tB">--:--</b></div>
-      <div class="kv"><span>NÁMOŘNÍ SOUMRAK – KONEC</span><b id="tC">--:--</b></div>
-      <div class="kv"><span>ZÍTRA SVĚTLO OD</span><b id="tD">--:--</b></div>
-      <div style="flex:1"></div>
-      <div class="sm" id="tPos">POLOHA: ---</div>
-      <div class="btns"><button class="b" id="tGps">[ ZAMĚŘIT POLOHU GPS ]</button></div>
-    </section>
-
-    <!-- OTOCKA -->
-    <section class="mod" id="m-otocka" data-name="OTOČKA">
-      <div class="lbl" id="oHead">ČAS DO OTOČKY</div>
-      <div class="big" id="oBig">40:00</div>
-      <div class="sm" id="oSub">NASTAV LIMIT A STISKNI VSTUP</div>
-      <div style="height:6px"></div>
-      <div class="kv"><span>VSTUP</span><b id="oIn">--:--</b></div>
-      <div class="kv"><span>OTOČKA</span><b id="oAt">--:--</b></div>
-      <div class="kv"><span>UVNITŘ</span><b id="oEl">00:00</b></div>
-      <div class="kv"><span>TMA (OBČ.)</span><b id="oDk">--:--</b></div>
-      <div style="flex:1"></div>
-      <div class="btns" id="oPre">
-        <button class="b" data-m="20">20</button><button class="b" data-m="30">30</button>
-        <button class="b" data-m="45">45</button><button class="b" data-m="60">60</button>
-        <button class="b" data-m="90">90</button>
-      </div>
-      <div class="btns">
-        <button class="b" id="oM">[ −5 ]</button><button class="b" id="oP">[ +5 ]</button>
-        <button class="b" id="oSug">[ DLE TMY ]</button>
-      </div>
-      <div class="btns">
-        <button class="b" id="oGo">[ VSTUP – START ]</button>
-        <button class="b warn" id="oAck" style="display:none">[ BERU NA VĚDOMÍ ]</button>
-        <button class="b warn" id="oX">[ ZRUŠIT ]</button>
+    <!-- SIGNÁL -->
+    <section class="mod" id="m-signal" data-name="SIGNÁL">
+      <div class="lbl">NOČNÍ SVĚTLO</div>
+      <button class="b bb" id="sgRed" style="color:#ff5a48;border-color:#7a1a10;flex:0 0 auto">[ ČERVENÉ SVĚTLO ]</button>
+      <div class="lbl">OPTICKÝ MAJÁK – TICHÝ</div>
+      <button class="b bb" id="sgGo" style="flex:0 0 auto">[ MAJÁK ]</button>
+      <div class="lbl">PÍŠŤALKA 3 kHz</div>
+      <button class="b bb warn hold" id="whGo" style="touch-action:none;flex:0 0 auto"><i id="whBar"></i><span id="whLbl">DRŽ 1,5 s – PÍŠŤALKA</span></button>
+      <div class="sm" id="whSt"></div>
+      <div class="sp"></div>
+      <div class="note">MAJÁK ZAVŘEŠ TLAČÍTKEM ZPĚT NEBO PODRŽENÍM DISPLEJE. IPHONE: V TICHÉM REŽIMU PÍŠŤALKA NEHRAJE.</div>
+      <div class="btns"><button class="b set" data-set="sSig" style="flex:1">[ NASTAVENÍ ]</button></div>
+      <div class="setp" id="sSig">
+        <h3>NASTAVENÍ // SIGNÁL</h3>
+        <div class="sub">BARVA MAJÁKU</div>
+        <div class="btns"><button class="b" id="sgCr">ČERVENÁ</button><button class="b" id="sgCw">BÍLÁ</button></div>
+        <div class="sub">REŽIM MAJÁKU</div>
+        <div class="btns"><button class="b" data-bm="sos">SOS</button><button class="b" data-bm="slow">POMALÝ 1 Hz</button><button class="b" data-bm="fast">RYCHLÝ 4 Hz</button></div>
+        <div class="sub">REŽIM PÍŠŤALKY</div>
+        <div class="btns"><button class="b" data-wm="sos">SOS TÓN</button><button class="b" data-wm="int">PÍPNUTÍ / 2 s</button></div>
+        <div class="sp"></div>
+        <button class="b bb" data-close>[ HOTOVO ]</button>
       </div>
     </section>
 
     <!-- HLUK -->
     <section class="mod" id="m-hluk" data-name="HLUK">
       <div class="row">
-        <div><div class="lbl">HLADINA ZVUKU</div><div class="big"><span id="hDb">--</span><span class="sm"> dB</span></div></div>
-        <div style="text-align:right"><div class="mid" id="hLvl">KLID</div><div class="sm">ORIENTAČNÍ ŠKÁLA</div></div>
+        <div><div class="lbl">HLADINA ZVUKU</div><div class="big" id="hDb"></div></div>
+        <div style="text-align:right"><div class="mid" id="hLvl"></div><div class="sm">ORIENTAČNÍ dB</div></div>
       </div>
-      <div class="bars">
-        <span>NÍZKÉ</span><div class="bar"><i id="hLo"></i></div>
-        <span>HLAS/KROKY</span><div class="bar"><i id="hMid"></i></div>
-      </div>
+      <div class="bars"><span>NÍZKÉ</span><div class="bar"><i id="hLo"></i></div><span>HLAS/KROKY</span><div class="bar"><i id="hMid"></i></div></div>
       <canvas class="cv" id="cH"></canvas>
       <div class="sm amb" id="hErr"></div>
-      <div class="row sm"><span>PRÁH: <b id="hThr">60 dB</b></span></div>
-      <div class="log" id="hLog">UDÁLOSTI: ---</div>
-      <div class="btns">
-        <button class="b" id="hArm">[ ODJISTIT ]</button>
-        <button class="b" id="hAuto">[ AUTO PRÁH ]</button>
-      </div>
-      <div class="btns">
-        <button class="b" id="hDn" style="flex:0 0 22%">[ − ]</button>
-        <button class="b" id="hUp" style="flex:0 0 22%">[ + ]</button>
-        <button class="b" id="hQuiet">[ TICHÝ POHYB ]</button>
+      <div class="log" id="hLog"></div>
+      <button class="b bb" id="hArm">[ ODJISTIT HLÍDÁNÍ ]</button>
+      <div class="btns"><button class="b" id="hQuiet">[ TICHÝ POHYB ]</button><button class="b set" data-set="sHl">[ NASTAVENÍ ]</button></div>
+      <div class="setp" id="sHl">
+        <h3>NASTAVENÍ // HLUK</h3>
+        <div class="sub">PRÁH POPLACHU</div>
+        <div class="big" id="hThr" style="text-align:center"></div>
+        <div class="btns"><button class="b bb" id="hDn">[ − ]</button><button class="b bb" id="hUp">[ + ]</button></div>
+        <button class="b" id="hAuto">[ AUTO PRÁH – ZMĚŘ TICHO 3 s ]</button>
+        <div class="sm">AUTO PRÁH: BUĎ 3 s POTICHU, PŘÍSTROJ NASTAVÍ PRÁH NAD OKOLNÍ ŠUM.</div>
+        <button class="b warn" id="hClr">[ SMAZAT ZÁZNAM UDÁLOSTÍ ]</button>
+        <div class="sp"></div>
+        <button class="b bb" data-close>[ HOTOVO ]</button>
       </div>
     </section>
 
     <!-- HLOUBKA -->
     <section class="mod" id="m-hloubka" data-name="HLOUBKA">
-      <div class="seg"><button class="b" id="hbS">[ ŠACHTA ]</button><button class="b" id="hbD">[ VZDÁLENOST ]</button></div>
-      <div id="hbSa" style="flex:1;min-height:0;flex-direction:column;gap:6px">
+      <div class="btns"><button class="b" id="hbS">ŠACHTA</button><button class="b" id="hbD">VZDÁLENOST</button></div>
+      <div id="hbSa" style="flex:1 0 auto;flex-direction:column;gap:7px;display:flex">
         <div class="lbl">HLOUBKA PÁDEM KAMENE</div>
-        <div class="big" id="hbBig">--.- m</div>
-        <div class="kv"><span>NAMĚŘENÝ ČAS</span><b id="hbT">--</b></div>
-        <div class="kv"><span>RYCHLOST DOPADU</span><b id="hbV">--</b></div>
-        <div class="kv"><span>BEZ KOREKCE ZVUKU</span><b id="hbN">--</b></div>
-        <div class="log" id="hbHist">HISTORIE: ---</div>
-        <div style="flex:1"></div>
+        <div class="big" id="hbBig"></div>
+        <div class="kv"><span>NAMĚŘENÝ ČAS</span><b id="hbT"></b></div>
+        <div class="kv"><span>RYCHLOST DOPADU</span><b id="hbV"></b></div>
+        <div class="log" id="hbHist"></div>
+        <div class="sp"></div>
         <div class="sm" id="hbErr"></div>
-        <button class="b bigb" id="hbGo">▲ START – PUSŤ KÁMEN ▲</button>
-        <div class="btns"><button class="b" id="hbAu">[ AUTO-STOP: VYP ]</button><button class="b warn" id="hbClr">[ SMAZAT ]</button></div>
+        <button class="b bb" id="hbGo" style="min-height:76px;flex:0 0 auto"></button>
       </div>
-      <div id="hbVz" style="flex:1;min-height:0;flex-direction:column;gap:6px;display:none">
+      <div id="hbVz" style="flex:1 0 auto;flex-direction:column;gap:7px;display:none">
         <div class="lbl">VZDÁLENOST ZÁBLESK → ZVUK</div>
-        <div class="big" id="hdBig">-- m</div>
-        <div class="kv"><span>ČAS</span><b id="hdT">--</b></div>
-        <div class="sm">STISKNI PŘI ZÁBLESKU, ZNOVU KDYŽ USLYŠÍŠ ZVUK. 3 s ≈ 1 km. ZVUK 343 m/s.</div>
-        <div style="flex:1"></div>
-        <button class="b bigb" id="hdGo">✶ ZÁBLESK – VIDÍM</button>
+        <div class="big" id="hdBig"></div>
+        <div class="kv"><span>ČAS</span><b id="hdT"></b></div>
+        <div class="sm">STISKNI PŘI ZÁBLESKU, ZNOVU KDYŽ USLYŠÍŠ ZVUK. 3 s ≈ 1 km.</div>
+        <div class="sp"></div>
+        <button class="b bb" id="hdGo" style="min-height:76px;flex:0 0 auto"></button>
+      </div>
+      <div class="btns"><button class="b set" data-set="sHb" style="flex:1">[ NASTAVENÍ ]</button></div>
+      <div class="setp" id="sHb">
+        <h3>NASTAVENÍ // HLOUBKA</h3>
+        <button class="b bb" id="hbAu"></button>
+        <div class="sm">AUTO-STOP: PO STARTU POSLOUCHÁ MIKROFON A ZASTAVÍ STOPKY PŘI DOPADU. RUČNÍ DOPAD FUNGUJE VŽDY.</div>
+        <div class="kv"><span>POSLEDNÍ BEZ KOREKCE ZVUKU</span><b id="hbN"></b></div>
+        <div class="sm">RUČNÍ MĚŘENÍ MÁ CHYBU REAKCE ~0,2 s (U 20 m ŠACHTY ZHRUBA ±3 m).</div>
+        <button class="b warn" id="hbClr">[ SMAZAT HISTORII ]</button>
+        <div class="sp"></div>
+        <button class="b bb" data-close>[ HOTOVO ]</button>
       </div>
     </section>
 
-    <!-- SIGNAL -->
-    <section class="mod" id="m-signal" data-name="SIGNÁL">
-      <div class="sub">NOČNÍ SVĚTLO</div>
-      <button class="b bigb" id="sgRed" style="color:#ff5040;border-color:#7a1a10">[ ČERVENÉ SVĚTLO ]</button>
-      <div class="sub">OPTICKÝ MAJÁK (TICHÝ)</div>
-      <div class="seg"><button class="b" id="sgCr">ČERVENÁ</button><button class="b" id="sgCw">BÍLÁ</button></div>
-      <div class="btns"><button class="b" id="sgSos">[ SOS ]</button><button class="b" id="sgSlow">[ POMALÝ ]</button><button class="b" id="sgFast">[ RYCHLÝ ]</button></div>
-      <div class="sub">AKUSTICKÁ PÍŠŤALKA 3 kHz</div>
-      <div class="seg"><button class="b" id="whSos">SOS TÓN</button><button class="b" id="whInt">INTERVAL 2 s</button></div>
-      <button class="b bigb warn hold" id="whGo" style="touch-action:none"><i id="whBar"></i><span id="whLbl">DRŽ 1,5 s – SPUSTIT PÍŠŤALKU</span></button>
-      <div class="sm" id="whSt">PÍŠŤALKA VYPNUTA</div>
-      <div style="flex:1"></div>
-      <div class="sm">MAJÁK ZAVŘEŠ TLAČÍTKEM ZPĚT NEBO PODRŽENÍM DISPLEJE. IPHONE: V TICHÉM REŽIMU PÍŠŤALKA NEHRAJE.</div>
+    <!-- DÍLNA (menu) -->
+    <section class="mod menu" id="m-dilna" data-name="DÍLNA">
+      <div class="lbl">DÍLNA – DALŠÍ NÁSTROJE</div>
+      <button class="b bb" data-go="seismo" style="flex:1">SEISMO<small>OTŘESY · HLÍDÁNÍ PŘES PODLAHU</small></button>
+      <button class="b bb" data-go="pruzor" style="flex:1">PRŮZOR<small>KAMERA ZA ROH · DO ŠACHTY · ČTENÍ ŠTÍTKŮ</small></button>
+      <button class="b bb" data-go="kompas" style="flex:1">KOMPAS<small>SAMOSTATNÝ AZIMUT · DÍLCE</small></button>
     </section>
 
-    <!-- PRUZOR -->
-    <section class="mod" id="m-pruzor" data-name="PRŮZOR">
-      <div class="row"><div class="lbl" id="pSt">KAMERA</div><div class="sm" id="pInfo"></div></div>
-      <div class="vwrap"><canvas class="cv" id="cP"></canvas><video id="pVid" playsinline muted autoplay></video><div id="pCnt"></div><div id="pMsg"></div></div>
-      <div class="btns" id="pFlt"><button class="b" data-f="normal">NORMÁL</button><button class="b" data-f="zelena">ZELENÁ</button><button class="b" data-f="jantar">JANTAR</button><button class="b" data-f="inverze">INVERZE</button></div>
-      <div class="btns" id="pZm"><button class="b" data-z="1">1×</button><button class="b" data-z="2">2×</button><button class="b" data-z="4">4×</button></div>
-      <div class="btns"><button class="b" id="pShot">[ ZÁBĚR 3 s ]</button><button class="b" id="pLive">[ ŽIVĚ ]</button></div>
+    <!-- SEISMO -->
+    <section class="mod" id="m-seismo" data-name="DÍLNA › SEISMO">
+      <div class="row">
+        <div><div class="lbl">OTŘESY m/s²</div><div class="big" id="sNow"></div></div>
+        <div style="text-align:right"><div class="mid" id="sLvl"></div><div class="sm" id="sPk"></div></div>
+      </div>
+      <canvas class="cv" id="cS"></canvas>
+      <div class="log" id="sLog"></div>
+      <div class="sm">POLOŽ TELEFON NA PEVNOU PLOCHU A NESAHEJ NA NĚJ.</div>
+      <button class="b bb" id="sArm">[ ODJISTIT POPLACH ]</button>
+      <div class="btns"><button class="b" data-go="dilna">[ ◀ DÍLNA ]</button><button class="b set" data-set="sSe">[ NASTAVENÍ ]</button></div>
+      <div class="setp" id="sSe">
+        <h3>NASTAVENÍ // SEISMO</h3>
+        <div class="sub">PRÁH POPLACHU m/s²</div>
+        <div class="big" id="sThr" style="text-align:center"></div>
+        <div class="btns"><button class="b bb" id="sDn">[ − ]</button><button class="b bb" id="sUp">[ + ]</button></div>
+        <button class="b" id="sAuto">[ AUTO PRÁH – ZMĚŘ ŠUM 4 s ]</button>
+        <button class="b warn" id="sClr">[ SMAZAT ZÁZNAM UDÁLOSTÍ ]</button>
+        <div class="sp"></div>
+        <button class="b bb" data-close>[ HOTOVO ]</button>
+      </div>
+    </section>
+
+    <!-- PRŮZOR -->
+    <section class="mod" id="m-pruzor" data-name="DÍLNA › PRŮZOR">
+      <div class="vwrap" id="pWrap"><video id="pVid" playsinline muted autoplay></video><canvas id="pFrz"></canvas><div id="pTag"></div><div id="pCnt"></div><div id="pMsg"></div></div>
+      <button class="b bb" id="pShot">[ ZÁBĚR ZA 3 s ]</button>
+      <div class="btns"><button class="b" id="pTorch">[ SVÍTILNA ]</button><button class="b" id="pZoom">[ ZOOM 1× ]</button><button class="b set" data-set="sPz">[ NASTAVENÍ ]</button></div>
+      <div class="setp" id="sPz">
+        <h3>NASTAVENÍ // PRŮZOR</h3>
+        <div class="sub">FILTR OBRAZU</div>
+        <div class="btns"><button class="b" data-f="normal">NORMÁL</button><button class="b" data-f="zelena">ZELENÁ</button></div>
+        <div class="btns"><button class="b" data-f="jantar">JANTAR</button><button class="b" data-f="inverze">INVERZE</button></div>
+        <div class="sm">ZELENÁ = NOČNÍ VIDĚNÍ. JANTAR = ČTENÍ VYBLEDLÝCH ŠTÍTKŮ. INVERZE = VYRAŽENÉ NÁPISY.</div>
+        <div class="kv"><span>ZOOM</span><b id="pZinfo"></b></div>
+        <div class="kv"><span>ROZLIŠENÍ</span><b id="pRes"></b></div>
+        <div class="sm">NIC SE NEUKLÁDÁ. ZMRAZENÝ ZÁBĚR ZMIZÍ PO STISKU ŽIVĚ NEBO PŘI ODCHODU Z PRŮZORU. ZÁBĚR LZE TAHEM POSOUVAT.</div>
+        <button class="b" data-go="dilna">[ ◀ ZPĚT DO DÍLNY ]</button>
+        <div class="sp"></div>
+        <button class="b bb" data-close>[ HOTOVO ]</button>
+      </div>
+    </section>
+
+    <!-- KOMPAS -->
+    <section class="mod" id="m-kompas" data-name="DÍLNA › KOMPAS">
+      <div class="row">
+        <div><div class="lbl">AZIMUT MAG.</div><div class="big" id="kAz"></div></div>
+        <div style="text-align:right"><div class="mid" id="kDir"></div><div class="sm" id="kMil"></div></div>
+      </div>
+      <canvas class="cv" id="cK"></canvas>
+      <div class="row sm"><span id="kTgt"></span><span id="kBack"></span></div>
+      <div class="note" id="kWarn"></div>
+      <button class="b bb" id="kLock">[ ZAMKNOUT AZIMUT ]</button>
+      <div class="btns"><button class="b" data-go="dilna">[ ◀ DÍLNA ]</button><button class="b" id="kClr">[ ZRUŠIT CÍL ]</button></div>
     </section>
 
     <div id="boot"><pre id="bootTxt"></pre><button class="b" id="bootGo" style="visibility:hidden">[ ZAPNOUT PŘÍSTROJ ]</button></div>
   </div></div>
 
   <nav>
-    <button class="k" data-m="kompas">KOMPAS<small>AZIMUT</small></button>
-    <button class="k" data-m="navrat">NÁVRAT<small>CESTA ZPĚT</small></button>
-    <button class="k" data-m="seismo">SEISMO<small>OTŘESY</small></button>
-    <button class="k" data-m="tma">TMA<small>SOUMRAK</small></button>
-    <button class="k" data-m="otocka">OTOČKA<small>ČASOVAČ</small></button>
-    <button class="k" data-m="hluk">HLUK<small>MIKROFON</small></button>
-    <button class="k" data-m="hloubka">HLOUBKA<small>ŠACHTA</small></button>
-    <button class="k" data-m="signal">SIGNÁL<small>MAJÁK</small></button>
-    <button class="k" data-m="pruzor">PRŮZOR<small>KAMERA</small></button>
+    <button class="k" data-m="otocka">OTOČKA<small>ČASOVAČ · TMA</small></button>
+    <button class="k" data-m="navrat">NÁVRAT<small>CESTA ZPĚT · KOMPAS</small></button>
+    <button class="k" data-m="signal">SIGNÁL<small>SVĚTLO · MAJÁK</small></button>
+    <button class="k" data-m="hluk">HLUK<small>MIKROFON · HLÍDÁNÍ</small></button>
+    <button class="k" data-m="hloubka">HLOUBKA<small>ŠACHTA · VZDÁLENOST</small></button>
+    <button class="k" data-m="dilna">DÍLNA<small>SEISMO · PRŮZOR · KOMPAS</small></button>
   </nav>
   <footer><span>NEOTVÍRAT · OBSLUHA DLE PŘEDPISU CO-6</span></footer>
   <div class="stamp">VYROBENO V D6 // ODDĚLENÍ TAJNÝCH SPISŮ</div>
@@ -416,17 +431,38 @@ const $ = s => document.getElementById(s);
 const D2R = Math.PI/180, R2D = 180/Math.PI;
 const norm = a => ((a % 360) + 360) % 360;
 const pad = n => String(n).padStart(2,'0');
-const hm = d => d ? pad(d.getHours())+':'+pad(d.getMinutes()) : '--:--';
+const pad3 = n => String(Math.round(n) % 360).padStart(3,'0');
+const hm = d => d ? pad(d.getHours())+':'+pad(d.getMinutes()) : 'NEZNÁMO';
 const fmtDur = ms => { ms = Math.max(0, ms); const s = Math.floor(ms/1000), h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
   return h ? h+':'+pad(m)+':'+pad(x) : pad(m)+':'+pad(x); };
 const fmtHM = ms => { const m = Math.round(Math.max(0,ms)/60000); return Math.floor(m/60)+' h '+pad(m%60)+' min'; };
+const NIL = t => '<span class="nil">'+t+'</span>';
+const setH = (id, html) => { const e = $(id); if (e._h !== html){ e.innerHTML = html; e._h = html; } };
+const setT = (id, txt) => { const e = $(id); if (e.textContent !== txt) e.textContent = txt; };
+const U_ = (v, u) => v+'<span class="u">'+u+'</span>';
 const vib = p => { try { navigator.vibrate && navigator.vibrate(p); } catch(e){} };
 const store = (k,v) => { try { localStorage.setItem('sonda.'+k, JSON.stringify(v)); } catch(e){} };
 const load = (k,d) => { try { const v = localStorage.getItem('sonda.'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+const clamp01 = v => Math.max(0, Math.min(1, v));
 
-/* ---------- settings ---------- */
-const S = Object.assign({ stepLen:0.70, stepSens:1.3, seisThr:0.15, pos:null, tab:'kompas', tgt:null }, load('s',{}));
+/* ---------- settings (stejné klíče jako PP-6/PP-9) ---------- */
+const S = Object.assign({ stepLen:0.70, stepSens:1.3, seisThr:0.15, pos:null, tab:'otocka', tgt:null }, load('s',{}));
+if (S.hlThr == null) S.hlThr = 60;
+if (S.hbAuto == null) S.hbAuto = false;
+if (!S.bcnMode) S.bcnMode = 'sos';
+if (!S.bcnCol) S.bcnCol = 'red';
+if (!S.whMode) S.whMode = 'sos';
 const saveS = () => store('s', S);
+
+/* ---------- chyby zařízení ---------- */
+function devErr(dev, e){
+  const n = e && e.name, f = dev === 'KAMERA';
+  if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') return dev+(f?' NEPOVOLENA':' NEPOVOLEN')+' – POVOL PŘÍSTUP V NASTAVENÍ PROHLÍŽEČE';
+  if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError') return dev+(f?' NENALEZENA / NEPOVOLENA':' NENALEZEN / NEPOVOLEN');
+  if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') return dev+' PRÁVĚ POUŽÍVÁ JINÁ APLIKACE – ZAVŘI JI A ZKUS ZNOVU';
+  if (n === 'NOAPI') return dev+' V TOMTO PROHLÍŽEČI NEJDE POUŽÍT';
+  return dev+(f?' NEODPOVÍDÁ':' NEODPOVÍDÁ')+' – ZKUS ZNOVU';
+}
 
 /* ---------- audio / alarm ---------- */
 let actx = null;
@@ -443,7 +479,7 @@ function siren(){ for (let i=0;i<8;i++) beep(i%2?620:980,.22,i*.25,.3); vib([400
 let alarmOn = false;
 function setAlarm(on){ alarmOn = on; $('scr').classList.toggle('alarm', on); }
 
-/* ---------- sensors ---------- */
+/* ---------- senzory ---------- */
 const sen = { heading:null, hx:0, hy:0, beta:null, gamma:null, abs:false, lastOri:0, lastMot:0 };
 function onOri(e, isAbs){
   const now = performance.now();
@@ -508,74 +544,80 @@ function hav(a, b){ const R = 6371000, dLa = (b.lat-a.lat)*D2R, dLo = (b.lon-a.l
   const x = Math.sin(dLa/2)**2 + Math.cos(a.lat*D2R)*Math.cos(b.lat*D2R)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
 function brg(a, b){ const y = Math.sin((b.lon-a.lon)*D2R)*Math.cos(b.lat*D2R);
   const x = Math.cos(a.lat*D2R)*Math.sin(b.lat*D2R) - Math.sin(a.lat*D2R)*Math.cos(b.lat*D2R)*Math.cos((b.lon-a.lon)*D2R); return norm(Math.atan2(y,x)*R2D); }
+let geoMsg = '';
 function locate(user){
-  if (!navigator.geolocation){ if (user) $('tPos').textContent = 'POLOHA: GPS NEDOSTUPNÁ'; return; }
-  if (user) $('tPos').textContent = 'POLOHA: ZAMĚŘUJI…';
+  if (!navigator.geolocation){ geoMsg = 'GPS NENÍ DOSTUPNÁ'; return; }
+  if (user) geoMsg = 'ZAMĚŘUJI…';
   navigator.geolocation.getCurrentPosition(p => {
-    S.pos = { lat:p.coords.latitude, lon:p.coords.longitude, t:Date.now() }; saveS(); if (user) beep(1300,.08);
-  }, () => { if (user) $('tPos').textContent = 'POLOHA: ZAMĚŘENÍ SELHALO'; }, { enableHighAccuracy:false, timeout:15000, maximumAge:600000 });
+    S.pos = { lat:p.coords.latitude, lon:p.coords.longitude, t:Date.now() }; saveS(); geoMsg = ''; if (user) beep(1300,.08);
+  }, e => { if (user) geoMsg = e && e.code === 1 ? 'POLOHA NEPOVOLENA – POVOL V NASTAVENÍ' : 'ZAMĚŘENÍ SELHALO – ZKUS VENKU'; },
+  { enableHighAccuracy:false, timeout:15000, maximumAge:600000 });
 }
 
-/* ---------- KOMPAS ---------- */
+/* ---------- kompas (sdílené kreslení) ---------- */
 const DIRS = ['S','SSV','SV','VSV','V','VJV','JV','JJV','J','JJZ','JZ','ZJZ','Z','ZSZ','SZ','SSZ'];
 const dirName = h => DIRS[Math.round(h/22.5) % 16];
-$('kLock').onclick = () => { if (sen.heading != null){ S.tgt = Math.round(sen.heading); saveS(); beep(1100,.08); } };
-$('kClr').onclick = () => { S.tgt = null; saveS(); click(); };
-function uiKompas(){
-  const h = sen.heading;
-  if (h == null){ $('kAz').textContent = '---°'; $('kDir').textContent = '--'; $('kMil').textContent = '---- dc';
-    $('kWarn').textContent = sen.lastOri ? 'KOMPAS NEHLÁSÍ SEVER – ZAŘÍZENÍ NEMÁ MAGNETOMETR' : 'ČEKÁM NA SIGNÁL SENZORU…'; }
-  else {
-    const r = Math.round(h) % 360;
-    $('kAz').textContent = String(r).padStart(3,'0')+'°'; $('kDir').textContent = dirName(h);
-    $('kMil').textContent = String(Math.round(h/360*6400) % 6400).padStart(4,'0')+' dc';
-    const tilt = Math.max(Math.abs(sen.beta||0), Math.abs(sen.gamma||0));
-    $('kWarn').textContent = tilt > 35 ? '▲ NAKLONĚNO – DRŽ TELEFON VODOROVNĚ' : 'DRŽ VODOROVNĚ · DÁL OD KOVU A TRAFA';
-  }
-  if (S.tgt == null){ $('kTgt').textContent = 'CÍL: NENASTAVEN'; $('kBack').textContent = ''; }
-  else {
-    $('kBack').textContent = 'ZPĚTNÝ: '+String(norm(S.tgt+180)).padStart(3,'0')+'°';
-    if (h == null) $('kTgt').textContent = 'CÍL: '+String(S.tgt).padStart(3,'0')+'°';
-    else { let d = norm(S.tgt - h); if (d > 180) d -= 360; const ad = Math.abs(Math.round(d));
-      $('kTgt').textContent = 'CÍL '+String(S.tgt).padStart(3,'0')+'° · ' + (ad <= 3 ? 'NA KURZU ✓' : ad+'° '+(d>0?'VPRAVO ▶':'◀ VLEVO')); }
-  }
+function lockAz(){ if (sen.heading != null){ S.tgt = Math.round(sen.heading); saveS(); beep(1100,.08); } }
+function tgtText(h){
+  if (S.tgt == null) return 'CÍL: NENASTAVEN';
+  if (h == null) return 'CÍL '+pad3(S.tgt)+'°';
+  let d = norm(S.tgt - h); if (d > 180) d -= 360; const ad = Math.abs(Math.round(d));
+  return 'CÍL '+pad3(S.tgt)+'° · '+(ad <= 3 ? 'NA KURZU' : ad+'° '+(d>0?'VPRAVO ▶':'◀ VLEVO'));
 }
-function drawKompas(c, x){
+function drawDial(c, x, home){
   const w = c.width, hgt = c.height, cx = w/2, cy = hgt/2, R = Math.min(w,hgt)/2 - 10*dpr;
-  x.clearRect(0,0,w,hgt); if (R < 20) return;
-  const h = sen.heading == null ? 0 : sen.heading;
+  x.clearRect(0,0,w,hgt); if (R < 24) return;
+  const hd = sen.heading == null ? 0 : sen.heading;
+  const fs = Math.max(11, Math.min(20, R/7));
   x.save(); x.translate(cx,cy);
   x.strokeStyle = '#2f6b27'; x.lineWidth = 1.5*dpr; x.beginPath(); x.arc(0,0,R,0,7); x.stroke();
-  x.beginPath(); x.arc(0,0,R*.62,0,7); x.stroke();
-  x.rotate(-h*D2R);
+  x.rotate(-hd*D2R);
   x.shadowColor = 'rgba(140,255,110,.6)'; x.shadowBlur = 6*dpr;
   for (let a=0; a<360; a+=5){
     const big = a%30 === 0, mid = a%10 === 0; x.save(); x.rotate(a*D2R);
-    x.strokeStyle = big ? '#8cff6e' : mid ? '#56b845' : '#2f6b27'; x.lineWidth = (big?2.2:1.2)*dpr;
-    x.beginPath(); x.moveTo(0,-R); x.lineTo(0,-R + (big?16:mid?10:6)*dpr); x.stroke(); x.restore();
+    x.strokeStyle = big ? '#8cff6e' : mid ? '#56b845' : '#2f6b27'; x.lineWidth = (big?2.4:1.2)*dpr;
+    x.beginPath(); x.moveTo(0,-R); x.lineTo(0,-R + (big?R*.1:mid?R*.06:R*.035)); x.stroke(); x.restore();
   }
   x.textAlign = 'center'; x.textBaseline = 'middle';
   const lab = {0:'S',90:'V',180:'J',270:'Z'};
-  for (let a=0; a<360; a+=30){
-    x.save(); x.rotate(a*D2R); x.translate(0,-R+30*dpr);
-    if (lab[a]){ x.fillStyle = a === 0 ? '#ffb326' : '#8cff6e'; x.font = '700 '+(19*dpr)+'px ui-monospace,monospace'; x.fillText(lab[a],0,0); }
-    else { x.fillStyle = '#56b845'; x.font = (11*dpr)+'px ui-monospace,monospace'; x.fillText(String(a),0,0); }
+  for (let a=0; a<360; a+=lab[a]===undefined && R < 90 ? 90 : 30){
+    x.save(); x.rotate(a*D2R); x.translate(0,-R+R*.2);
+    if (lab[a]){ x.fillStyle = a === 0 ? '#ffb326' : '#8cff6e'; x.font = '700 '+(fs*1.3*dpr)+'px ui-monospace,monospace'; x.fillText(lab[a],0,0); }
+    else { x.fillStyle = '#56b845'; x.font = (fs*.7*dpr)+'px ui-monospace,monospace'; x.fillText(String(a),0,0); }
     x.restore();
   }
   if (S.tgt != null){ x.save(); x.rotate(S.tgt*D2R); x.fillStyle = '#ffb326'; x.shadowColor = 'rgba(255,180,40,.7)';
-    x.beginPath(); x.moveTo(0,-R+2*dpr); x.lineTo(-8*dpr,-R-8*dpr); x.lineTo(8*dpr,-R-8*dpr); x.closePath(); x.fill();
-    x.strokeStyle = 'rgba(255,179,38,.45)'; x.setLineDash([4*dpr,5*dpr]); x.lineWidth = 1.2*dpr; x.beginPath(); x.moveTo(0,0); x.lineTo(0,-R*.95); x.stroke(); x.restore(); }
+    x.beginPath(); x.moveTo(0,-R+2*dpr); x.lineTo(-8*dpr,-R-8*dpr); x.lineTo(8*dpr,-R-8*dpr); x.closePath(); x.fill(); x.restore(); }
+  if (home != null){
+    x.save(); x.rotate(home*D2R); x.fillStyle = '#ffb326'; x.strokeStyle = '#ffb326'; x.shadowColor = 'rgba(255,180,40,.9)'; x.shadowBlur = 12*dpr;
+    x.lineWidth = R*.09; x.lineCap = 'round'; x.beginPath(); x.moveTo(0,R*.38); x.lineTo(0,-R*.42); x.stroke();
+    x.beginPath(); x.moveTo(0,-R*.74); x.lineTo(-R*.2,-R*.38); x.lineTo(R*.2,-R*.38); x.closePath(); x.fill(); x.restore();
+  }
   x.restore();
-  // fixed lubber line + crosshair
   x.save(); x.translate(cx,cy); x.shadowColor = 'rgba(140,255,110,.6)'; x.shadowBlur = 6*dpr;
-  x.fillStyle = '#8cff6e'; x.beginPath(); x.moveTo(0,-R-2*dpr); x.lineTo(-9*dpr,-R+14*dpr); x.lineTo(9*dpr,-R+14*dpr); x.closePath(); x.fill();
-  x.strokeStyle = '#56b845'; x.lineWidth = 1*dpr; x.beginPath();
-  x.moveTo(-R*.5,0); x.lineTo(-R*.12,0); x.moveTo(R*.12,0); x.lineTo(R*.5,0);
-  x.moveTo(0,-R*.5); x.lineTo(0,-R*.12); x.moveTo(0,R*.12); x.lineTo(0,R*.5); x.stroke();
-  x.beginPath(); x.arc(0,0,R*.06,0,7); x.stroke(); x.restore();
+  x.fillStyle = '#8cff6e'; x.beginPath(); x.moveTo(0,-R-2*dpr); x.lineTo(-10*dpr,-R+15*dpr); x.lineTo(10*dpr,-R+15*dpr); x.closePath(); x.fill();
+  if (home == null){ x.strokeStyle = '#56b845'; x.lineWidth = 1*dpr; x.beginPath();
+    x.moveTo(-R*.45,0); x.lineTo(-R*.1,0); x.moveTo(R*.1,0); x.lineTo(R*.45,0); x.moveTo(0,-R*.45); x.lineTo(0,-R*.1); x.moveTo(0,R*.1); x.lineTo(0,R*.45); x.stroke(); }
+  x.restore();
 }
 
-/* ---------- NAVRAT (dead reckoning) ---------- */
+/* ---------- KOMPAS (dílna) ---------- */
+$('kLock').onclick = lockAz;
+$('kClr').onclick = () => { S.tgt = null; saveS(); click(); };
+function uiKompas(){
+  const h = sen.heading;
+  if (h == null){ setH('kAz', NIL('ČEKÁ NA SIGNÁL')); setT('kDir',''); setT('kMil','');
+    setT('kWarn', sen.lastOri ? 'KOMPAS NEHLÁSÍ SEVER – TELEFON NEMÁ MAGNETOMETR' : 'ČEKÁM NA SENZORY…'); }
+  else {
+    setH('kAz', pad3(h)+'°'); setT('kDir', dirName(h)); setT('kMil', String(Math.round(h/360*6400) % 6400).padStart(4,'0')+' DÍLCŮ');
+    const tilt = Math.max(Math.abs(sen.beta||0), Math.abs(sen.gamma||0));
+    setT('kWarn', tilt > 35 ? 'NAKLONĚNO – DRŽ TELEFON VODOROVNĚ' : 'DRŽ VODOROVNĚ. V BETONU A U OCELI KOMPAS UJÍŽDÍ.');
+  }
+  setT('kTgt', tgtText(h)); setT('kBack', S.tgt == null ? '' : 'ZPĚTNÝ '+pad3(norm(S.tgt+180))+'°');
+}
+const drawKompas = (c, x) => drawDial(c, x, null);
+
+/* ---------- NÁVRAT ---------- */
 const nav = Object.assign({ rec:false, x:0, y:0, pts:[[0,0]], wps:[], steps:0, dist:0, gps0:null, gpsNow:null }, load('nav',{}));
 let gpsWatch = null;
 const saveNav = () => store('nav', { rec:nav.rec, x:nav.x, y:nav.y, pts:nav.pts, wps:nav.wps, steps:nav.steps, dist:nav.dist, gps0:nav.gps0 });
@@ -606,70 +648,58 @@ $('nRec').onclick = () => {
   saveNav();
 };
 $('nWp').onclick = () => { if (!nav.rec) return; nav.wps.push([+nav.x.toFixed(2), +nav.y.toFixed(2)]); saveNav(); beep(1200,.05); beep(1200,.05,.08); };
-$('nSet').onclick = () => { const v = prompt('Délka kroku v metrech (0.4–1.0).\nTip: ujdi 10 kroků, změř vzdálenost a vyděl 10.', S.stepLen.toFixed(2));
-  if (v == null) return; const n = parseFloat(String(v).replace(',','.')); if (n >= .3 && n <= 1.2){ S.stepLen = n; saveS(); } };
+$('nLock').onclick = lockAz;
+$('nTclr').onclick = () => { S.tgt = null; saveS(); click(); };
+$('nLm').onclick = () => { S.stepLen = Math.max(.3, +(S.stepLen - .05).toFixed(2)); saveS(); click(); };
+$('nLp').onclick = () => { S.stepLen = Math.min(1.2, +(S.stepLen + .05).toFixed(2)); saveS(); click(); };
 $('nRst').onclick = () => { if (!confirm('Smazat zaznamenanou trasu?')) return;
   Object.assign(nav, { rec:false, x:0, y:0, pts:[[0,0]], wps:[], steps:0, dist:0, gps0:null, gpsNow:null }); gpsStop(); saveNav(); click(); };
+const homeBrg = () => norm(Math.atan2(-nav.x, -nav.y)*R2D);
 function uiNavrat(){
-  $('nRec').textContent = nav.rec ? '[ PAUZA ]' : (nav.steps ? '[ POKRAČOVAT ]' : '[ START U VCHODU ]');
+  setT('nRec', nav.rec ? '[ PAUZA ]' : (nav.steps ? '[ POKRAČOVAT ]' : '[ START U VCHODU ]'));
   $('nRec').classList.toggle('act', nav.rec);
-  $('nSteps').textContent = nav.steps; $('nWalk').textContent = Math.round(nav.dist)+' m'; $('nLen').textContent = S.stepLen.toFixed(2)+' m';
-  const d = Math.hypot(nav.x, nav.y);
-  if (nav.steps === 0){ $('nDist').textContent = '-- m'; $('nBrg').textContent = '---°'; $('nTurn').textContent = 'STISKNI START U VCHODU'; }
+  const h = sen.heading, d = Math.hypot(nav.x, nav.y);
+  if (h == null){ setH('nAz', NIL('ČEKÁ')); setT('nAzD',''); } else { setH('nAz', pad3(h)+'°'); setT('nAzD', dirName(h)); }
+  if (nav.steps === 0){ setH('nDist', NIL(nav.rec ? 'JDI…' : 'STISKNI START')); setT('nTurn', nav.rec ? 'ZAZNAMENÁVÁM TRASU' : 'U VCHODU STISKNI START'); $('nTurn').className = 'mid'; }
   else {
-    const b = norm(Math.atan2(-nav.x, -nav.y)*R2D);
-    $('nDist').textContent = (d < 100 ? d.toFixed(1) : Math.round(d))+' m';
-    $('nBrg').textContent = String(Math.round(b)%360).padStart(3,'0')+'° '+dirName(b);
-    if (sen.heading != null && d > 1.5){ let r = norm(b - sen.heading); if (r > 180) r -= 360; const ar = Math.abs(Math.round(r));
-      $('nTurn').textContent = ar <= 10 ? 'JDI ROVNĚ ▲' : (r > 0 ? 'OTOČ VPRAVO '+ar+'° ▶' : '◀ OTOČ VLEVO '+ar+'°');
-      $('nTurn').className = 'sm' + (ar > 10 ? ' amb' : ''); }
-    else { $('nTurn').textContent = d <= 1.5 ? 'JSI U VCHODU' : ''; $('nTurn').className = 'sm'; }
+    setH('nDist', U_(d < 100 ? d.toFixed(1) : Math.round(d), 'm'));
+    if (h != null && d > 1.5){ let r = norm(homeBrg() - h); if (r > 180) r -= 360; const ar = Math.abs(Math.round(r));
+      setT('nTurn', ar <= 10 ? '▲ JDI ROVNĚ ▲' : (r > 0 ? 'OTOČ VPRAVO '+ar+'° ▶' : '◀ OTOČ VLEVO '+ar+'°'));
+      $('nTurn').className = 'mid' + (ar > 10 ? ' amb' : ''); }
+    else { setT('nTurn', d <= 1.5 ? 'JSI U VCHODU' : 'ČEKÁM NA KOMPAS'); $('nTurn').className = 'mid'; }
   }
-  const g = nav.gpsNow;
-  if (!nav.rec) $('nGps').textContent = nav.gps0 ? 'VCHOD ULOŽEN' : 'VYP';
-  else if (!g) $('nGps').textContent = 'HLEDÁM';
-  else if (g.acc > 50) $('nGps').textContent = 'SLABÝ ±'+Math.round(g.acc);
-  else if (nav.gps0) $('nGps').textContent = Math.round(hav(g, nav.gps0))+'m '+String(Math.round(brg(g, nav.gps0))).padStart(3,'0')+'°';
-  else $('nGps').textContent = '±'+Math.round(g.acc)+' m';
+  setT('nTgt', tgtText(h)); setT('nSt', nav.rec ? '● REC '+nav.steps+' KR.' : '');
+  if (setOpen === 'sNav'){
+    setT('nSteps', String(nav.steps)); setT('nWalk', Math.round(nav.dist)+' m'); setT('nLen', S.stepLen.toFixed(2)+' m');
+    const g = nav.gpsNow;
+    setT('nGps', !nav.rec ? (nav.gps0 ? 'VCHOD ULOŽEN' : 'VYPNUTO') : !g ? 'HLEDÁM SIGNÁL' : g.acc > 50 ? 'SLABÝ ±'+Math.round(g.acc)+' m'
+      : nav.gps0 ? Math.round(hav(g, nav.gps0))+' m · '+pad3(brg(g, nav.gps0))+'°' : '±'+Math.round(g.acc)+' m');
+  }
 }
 function drawNavrat(c, x){
+  const d = Math.hypot(nav.x, nav.y);
+  drawDial(c, x, nav.steps && d > 1.5 && sen.heading != null ? homeBrg() : null);
+}
+function drawMap(c, x){
   const w = c.width, h = c.height; x.clearRect(0,0,w,h);
   let mnx = 0, mxx = 0, mny = 0, mxy = 0;
   for (const p of nav.pts){ if (p[0]<mnx) mnx=p[0]; if (p[0]>mxx) mxx=p[0]; if (p[1]<mny) mny=p[1]; if (p[1]>mxy) mxy=p[1]; }
-  const span = Math.max(20, mxx-mnx, mxy-mny) * 1.25;
-  const sc = Math.min(w,h) / span, ox = w/2 - (mnx+mxx)/2*sc, oy = h/2 + (mny+mxy)/2*sc;
-  const P = (px,py) => [ox + px*sc, oy - py*sc];
-  // grid
-  const steps = [2,5,10,20,50,100,200,500]; let gs = 5; for (const s of steps){ if (s*sc >= 40*dpr){ gs = s; break; } gs = s; }
-  x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1;
-  const x0 = Math.floor((-ox/sc)/gs)*gs, x1 = (w-ox)/sc, y0 = Math.floor(((oy-h)/sc)/gs)*gs, y1 = oy/sc;
-  x.beginPath(); for (let gx=x0; gx<=x1; gx+=gs){ const X = ox+gx*sc; x.moveTo(X,0); x.lineTo(X,h); }
-  for (let gy=y0; gy<=y1; gy+=gs){ const Y = oy-gy*sc; x.moveTo(0,Y); x.lineTo(w,Y); } x.stroke();
-  x.fillStyle = '#56b845'; x.font = (10*dpr)+'px ui-monospace,monospace'; x.textAlign = 'left'; x.textBaseline = 'top';
-  x.fillText('MŘÍŽ '+gs+' m', 6*dpr, 6*dpr);
-  x.textAlign = 'right'; x.fillText('S ▲', w-6*dpr, 6*dpr);
-  // path
-  x.shadowColor = 'rgba(140,255,110,.6)'; x.shadowBlur = 6*dpr;
-  x.strokeStyle = '#8cff6e'; x.lineWidth = 2*dpr; x.lineJoin = 'round'; x.beginPath();
+  const span = Math.max(20, mxx-mnx, mxy-mny) * 1.25, sc = Math.min(w,h) / span;
+  const ox = w/2 - (mnx+mxx)/2*sc, oy = h/2 + (mny+mxy)/2*sc, P = (px,py) => [ox + px*sc, oy - py*sc];
+  let gs = 5; for (const s of [2,5,10,20,50,100,200,500]){ gs = s; if (s*sc >= 40*dpr) break; }
+  x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1; x.beginPath();
+  for (let gx = Math.floor((-ox/sc)/gs)*gs; gx <= (w-ox)/sc; gx += gs){ const X = ox+gx*sc; x.moveTo(X,0); x.lineTo(X,h); }
+  for (let gy = Math.floor(((oy-h)/sc)/gs)*gs; gy <= oy/sc; gy += gs){ const Y = oy-gy*sc; x.moveTo(0,Y); x.lineTo(w,Y); } x.stroke();
+  x.fillStyle = '#56b845'; x.font = (10*dpr)+'px ui-monospace,monospace'; x.textBaseline = 'top'; x.textAlign = 'left';
+  x.fillText('MAPA TRASY · MŘÍŽ '+gs+' m', 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('S ▲', w-6*dpr, 6*dpr);
+  x.shadowColor = 'rgba(140,255,110,.6)'; x.shadowBlur = 5*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 2*dpr; x.lineJoin = 'round'; x.beginPath();
   nav.pts.forEach((p,i) => { const q = P(p[0],p[1]); i ? x.lineTo(q[0],q[1]) : x.moveTo(q[0],q[1]); }); x.stroke();
-  // waypoints
   x.fillStyle = '#ffb326'; x.textAlign = 'center'; x.textBaseline = 'bottom'; x.font = '700 '+(10*dpr)+'px ui-monospace,monospace';
   nav.wps.forEach((p,i) => { const q = P(p[0],p[1]); x.beginPath(); x.arc(q[0],q[1],3.5*dpr,0,7); x.fill(); x.fillText(String(i+1), q[0], q[1]-5*dpr); });
-  // entrance
   const e = P(0,0); x.strokeStyle = '#ffb326'; x.lineWidth = 2*dpr; x.strokeRect(e[0]-6*dpr, e[1]-6*dpr, 12*dpr, 12*dpr);
-  x.fillStyle = '#ffb326'; x.textBaseline = 'top'; x.fillText('VCHOD', e[0], e[1]+9*dpr);
-  // me
-  const m = P(nav.x, nav.y), hd = (sen.heading||0)*D2R;
-  x.save(); x.translate(m[0],m[1]); x.rotate(hd); x.fillStyle = '#d9ffcc';
-  x.beginPath(); x.moveTo(0,-11*dpr); x.lineTo(-7*dpr,8*dpr); x.lineTo(0,4*dpr); x.lineTo(7*dpr,8*dpr); x.closePath(); x.fill(); x.restore();
-  // homing arrow
-  if (nav.steps && sen.heading != null && Math.hypot(nav.x,nav.y) > 1.5){
-    const b = Math.atan2(-nav.x, -nav.y)*R2D, rel = (b - sen.heading)*D2R, r = 26*dpr, cx = w - r - 8*dpr, cy = h - r - 8*dpr;
-    x.strokeStyle = '#ffb326'; x.lineWidth = 1.5*dpr; x.shadowColor = 'rgba(255,180,40,.7)';
-    x.beginPath(); x.arc(cx,cy,r,0,7); x.stroke();
-    x.save(); x.translate(cx,cy); x.rotate(rel); x.fillStyle = '#ffb326';
-    x.beginPath(); x.moveTo(0,-r+4*dpr); x.lineTo(-8*dpr,4*dpr); x.lineTo(0,-1*dpr); x.lineTo(8*dpr,4*dpr); x.closePath(); x.fill(); x.restore();
-  }
+  x.textBaseline = 'top'; x.fillText('VCHOD', e[0], e[1]+9*dpr);
+  const m = P(nav.x, nav.y); x.save(); x.translate(m[0],m[1]); x.rotate((sen.heading||0)*D2R); x.fillStyle = '#d9ffcc';
+  x.beginPath(); x.moveTo(0,-10*dpr); x.lineTo(-6*dpr,7*dpr); x.lineTo(0,3*dpr); x.lineTo(6*dpr,7*dpr); x.closePath(); x.fill(); x.restore();
   x.shadowBlur = 0;
 }
 
@@ -680,33 +710,32 @@ function seisSample(v, now){
   if (seis.cal && v > seis.calMax) seis.calMax = v;
   if (seis.armed && now > seis.armAt && v > S.seisThr && now - seis.lastAl > 2000){
     seis.lastAl = now; const t = new Date();
-    seis.ev.unshift(hm(t)+':'+pad(t.getSeconds())+'  '+v.toFixed(3)); seis.ev = seis.ev.slice(0,12); store('sev', seis.ev);
+    seis.ev.unshift(hm(t)+':'+pad(t.getSeconds())+' '+v.toFixed(3)); seis.ev = seis.ev.slice(0,12); store('sev', seis.ev);
     for (let k=0;k<4;k++) beep(1050,.12,k*.16,.3); vib([200,80,200]);
     setAlarm(true); setTimeout(() => { if (!otoAlarm()) setAlarm(false); }, 2500);
   }
 }
-$('sArm').onclick = () => { audioInit(); seis.armed = !seis.armed;
-  if (seis.armed){ seis.armAt = performance.now() + 4000; beep(800,.06); } else click(); };
-$('sAuto').onclick = () => { audioInit(); if (seis.cal) return; seis.cal = true; seis.calMax = 0; $('sAuto').textContent = '[ MĚŘÍM ŠUM… ]';
-  setTimeout(() => { seis.cal = false; S.seisThr = Math.max(.02, +(seis.calMax*1.8).toFixed(3)); saveS(); $('sAuto').textContent = '[ AUTO PRÁH ]'; beep(1300,.08); }, 4000); };
+$('sArm').onclick = () => { audioInit(); seis.armed = !seis.armed; if (seis.armed){ seis.armAt = performance.now() + 4000; beep(800,.06); } else click(); };
+$('sAuto').onclick = () => { audioInit(); if (seis.cal) return; seis.cal = true; seis.calMax = 0; setT('sAuto','[ MĚŘÍM ŠUM… ]');
+  setTimeout(() => { seis.cal = false; S.seisThr = Math.max(.02, +(seis.calMax*1.8).toFixed(3)); saveS(); setT('sAuto','[ AUTO PRÁH – ZMĚŘ ŠUM 4 s ]'); beep(1300,.08); }, 4000); };
 $('sDn').onclick = () => { S.seisThr = Math.max(.01, +(S.seisThr/1.25).toFixed(3)); saveS(); click(); };
 $('sUp').onclick = () => { S.seisThr = Math.min(20, +(S.seisThr*1.25).toFixed(3)); saveS(); click(); };
+$('sClr').onclick = () => { seis.ev = []; store('sev', []); click(); };
 function seisPeak(){ let m = 0; for (const v of seis.buf) if (v > m) m = v; return m; }
 function uiSeismo(){
-  const v = seis.now, t = S.seisThr;
-  $('sNow').textContent = v.toFixed(3); $('sPk').textContent = seisPeak().toFixed(3); $('sThr').textContent = t.toFixed(3);
+  const live = performance.now() - sen.lastMot < 3000, v = seis.now, t = S.seisThr;
+  setH('sNow', live ? v.toFixed(3) : NIL('ČEKÁ NA SENZOR')); setT('sPk', 'ŠPIČKA '+seisPeak().toFixed(3)); setT('sThr', t.toFixed(3));
   const r = v / t, el = $('sLvl');
-  el.textContent = r < .3 ? 'KLID' : r < .7 ? 'SLABÉ' : r < 1 ? 'ZVÝŠENÉ' : 'SILNÉ';
+  setT('sLvl', !live ? '' : r < .3 ? 'KLID' : r < .7 ? 'SLABÉ' : r < 1 ? 'ZVÝŠENÉ' : 'SILNÉ');
   el.className = 'mid' + (r >= 1 ? ' red' : r >= .7 ? ' amb' : '');
   const p = performance.now(), b = $('sArm');
-  if (!seis.armed){ b.textContent = '[ ODJISTIT POPLACH ]'; b.classList.remove('act'); }
-  else if (p < seis.armAt){ b.textContent = '[ POLOŽ… '+Math.ceil((seis.armAt-p)/1000)+' ]'; b.classList.add('act'); }
-  else { b.textContent = '[ HLÍDÁ – ZAJISTIT ]'; b.classList.add('act'); }
-  $('sLog').textContent = 'ZÁZNAM UDÁLOSTÍ: ' + (seis.ev.length ? seis.ev.join(' · ') : '---');
+  setT('sArm', !seis.armed ? '[ ODJISTIT POPLACH ]' : p < seis.armAt ? '[ POLOŽ… '+Math.ceil((seis.armAt-p)/1000)+' ]' : '[ HLÍDÁ – ZAJISTIT ]');
+  b.classList.toggle('act', seis.armed);
+  setT('sLog', 'UDÁLOSTI: ' + (seis.ev.length ? seis.ev.join(' · ') : 'ŽÁDNÉ'));
 }
 function drawSeismo(c, x){
   const w = c.width, h = c.height, mid = h/2, n = seis.buf.length; x.clearRect(0,0,w,h);
-  const peak = seisPeak(), scale = Math.max(S.seisThr*1.6, peak*1.15, .02);
+  const scale = Math.max(S.seisThr*1.6, seisPeak()*1.15, .02);
   x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1; x.beginPath();
   for (let i=1;i<6;i++){ const X = w*i/6; x.moveTo(X,0); x.lineTo(X,h); }
   for (let i=1;i<4;i++){ const Y = h*i/4; x.moveTo(0,Y); x.lineTo(w,Y); } x.stroke();
@@ -714,16 +743,14 @@ function drawSeismo(c, x){
   x.strokeStyle = 'rgba(255,179,38,.8)'; x.setLineDash([6*dpr,5*dpr]); x.beginPath();
   x.moveTo(0,mid-ty); x.lineTo(w,mid-ty); x.moveTo(0,mid+ty); x.lineTo(w,mid+ty); x.stroke(); x.setLineDash([]);
   x.shadowColor = 'rgba(140,255,110,.7)'; x.shadowBlur = 5*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 1.3*dpr; x.beginPath();
-  for (let k=0;k<n;k++){
-    const v = seis.buf[(seis.i + k) % n], X = k/(n-1)*w, a = Math.min(1, v/scale)*(h/2-4*dpr), s = k%2 ? 1 : -1;
-    k ? x.lineTo(X, mid + s*a) : x.moveTo(X, mid + s*a);
-  }
+  for (let k=0;k<n;k++){ const v = seis.buf[(seis.i + k) % n], X = k/(n-1)*w, a = Math.min(1, v/scale)*(h/2-4*dpr), s = k%2 ? 1 : -1;
+    k ? x.lineTo(X, mid + s*a) : x.moveTo(X, mid + s*a); }
   x.stroke(); x.shadowBlur = 0;
   x.fillStyle = '#56b845'; x.font = (10*dpr)+'px ui-monospace,monospace'; x.textAlign = 'left'; x.textBaseline = 'top';
-  x.fillText('±'+scale.toFixed(3)+' m/s²', 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('−12 s', w-6*dpr, 6*dpr);
+  x.fillText('±'+scale.toFixed(3), 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('−12 s', w-6*dpr, 6*dpr);
 }
 
-/* ---------- TMA (sun) ---------- */
+/* ---------- TMA ---------- */
 function sunEvent(date, lat, lon, zen, rising){
   const md = (a,b) => ((a % b) + b) % b;
   const start = new Date(date.getFullYear(),0,0), N = Math.floor((new Date(date.getFullYear(),date.getMonth(),date.getDate()) - start)/864e5);
@@ -741,28 +768,25 @@ function sunEvent(date, lat, lon, zen, rising){
 function sunDay(d){ const p = S.pos || { lat:50.08, lon:14.43 };
   return { sr:sunEvent(d,p.lat,p.lon,90.833,true), ss:sunEvent(d,p.lat,p.lon,90.833,false),
     cd:sunEvent(d,p.lat,p.lon,96,false), cdw:sunEvent(d,p.lat,p.lon,96,true), nd:sunEvent(d,p.lat,p.lon,102,false) }; }
-function duskInfo(){
-  const now = new Date(), td = sunDay(now), tm = sunDay(new Date(now.getTime()+864e5));
-  return { now, td, tm };
-}
+function duskInfo(){ const now = new Date(); return { now, td:sunDay(now), tm:sunDay(new Date(now.getTime()+864e5)) }; }
 $('tGps').onclick = () => { audioInit(); locate(true); };
 function uiTma(){
   const { now, td, tm } = duskInfo();
-  $('tA').textContent = hm(td.ss); $('tB').textContent = hm(td.cd); $('tC').textContent = hm(td.nd); $('tD').textContent = hm(tm.cdw);
-  $('tSr').textContent = 'VÝCHOD '+hm(td.sr); $('tSs').textContent = 'ZÁPAD '+hm(td.ss);
-  const big = $('tBig'), sub = $('tSub'), head = $('tHead');
-  if (!td.cd || !td.cdw){ head.textContent = 'POLÁRNÍ PODMÍNKY'; big.textContent = '--'; sub.textContent = ''; }
-  else if (now < td.cdw){ head.textContent = 'TMA – SVĚTLO ZA'; big.textContent = fmtHM(td.cdw-now); big.className = 'big amb'; sub.textContent = 'OBČANSKÉ SVÍTÁNÍ '+hm(td.cdw); }
-  else if (now < td.cd){ const left = td.cd - now; head.textContent = 'DO TMY (KONEC OBČ. SOUMRAKU)'; big.textContent = fmtHM(left);
-    big.className = 'big' + (left < 36e5 ? ' amb' : ''); sub.textContent = now < td.ss ? 'SLUNCE ZAPADNE ZA '+fmtHM(td.ss-now) : 'SLUNCE JE POD OBZOREM – SOUMRAK'; }
-  else { head.textContent = 'TMA – SVĚTLO ZA'; big.textContent = fmtHM(tm.cdw-now); big.className = 'big amb'; sub.textContent = 'ZÍTRA OBČANSKÉ SVÍTÁNÍ '+hm(tm.cdw); }
-  if (td.cdw && td.cd){ const a = td.cdw.getTime(), b = td.cd.getTime(), f = (now < a || now > b) ? 1 : (now-a)/(b-a);
-    $('tBar').style.width = ((1-f)*100)+'%'; $('tMark').style.left = 'calc('+((1-f)*100)+'% - 1px)'; }
-  $('tPos').textContent = S.pos ? 'POLOHA: '+S.pos.lat.toFixed(3)+'N '+S.pos.lon.toFixed(3)+'E · '+(S.pos.t ? new Date(S.pos.t).toLocaleDateString('cs-CZ') : '')
-    : 'POLOHA: VÝCHOZÍ PRAHA – ZAMĚŘ GPS';
+  setT('tSs', 'ZÁPAD '+hm(td.ss)); setT('tCd', 'TMA '+hm(td.cd));
+  const big = $('tBig');
+  if (!td.cd || !td.cdw){ setT('tHead','POLÁRNÍ PODMÍNKY'); setH('tBig', NIL('NELZE SPOČÍTAT')); }
+  else if (now < td.cdw){ setT('tHead','TMA – SVĚTLO ZA'); setH('tBig', fmtHM(td.cdw-now)); big.className = 'mid amb'; }
+  else if (now < td.cd){ const left = td.cd - now; setT('tHead', now < td.ss ? 'DO TMY' : 'SOUMRAK – DO TMY'); setH('tBig', fmtHM(left)); big.className = 'mid' + (left < 36e5 ? ' amb' : ''); }
+  else { setT('tHead','TMA – SVĚTLO ZA'); setH('tBig', fmtHM(tm.cdw-now)); big.className = 'mid amb'; }
+  if (td.cdw && td.cd){ const a = td.cdw.getTime(), b = td.cd.getTime(), f = (now < a || now > b) ? 1 : (now-a)/(b-a); $('tBar').style.width = ((1-f)*100)+'%'; }
+  if (setOpen === 'sOto'){
+    setT('tA', hm(td.ss)); setT('tB', hm(td.cd)); setT('tC', hm(td.nd)); setT('tD', hm(tm.cdw));
+    setT('tPos', geoMsg ? 'POLOHA: '+geoMsg : S.pos ? 'POLOHA: '+S.pos.lat.toFixed(3)+'N '+S.pos.lon.toFixed(3)+'E · '+(S.pos.t ? new Date(S.pos.t).toLocaleDateString('cs-CZ') : '')
+      : 'POLOHA: VÝCHOZÍ PRAHA – ZAMĚŘ GPS');
+  }
 }
 
-/* ---------- OTOCKA ---------- */
+/* ---------- OTOČKA ---------- */
 const oto = Object.assign({ mins:40, start:null, end:null, warned:false, ack:false }, load('oto',{}));
 const saveOto = () => store('oto', oto);
 let lastSiren = 0;
@@ -772,14 +796,15 @@ document.querySelectorAll('#oPre .b').forEach(b => b.onclick = () => setMins(+b.
 $('oM').onclick = () => setMins(oto.mins - 5);
 $('oP').onclick = () => setMins(oto.mins + 5);
 $('oSug').onclick = () => {
-  if (oto.start) return; const { now, td, tm } = duskInfo();
-  let dusk = td.cd && now < td.cd ? td.cd : null;
+  if (oto.start) return; const { now, td } = duskInfo();
+  const dusk = td.cd && now < td.cd && now > (td.cdw || 0) ? td.cd : null;
   if (!dusk){ alert('Už je tma – limit podle soumraku nejde navrhnout.'); return; }
-  const avail = (dusk - now)/60000 - 15; setMins(Math.max(5, Math.floor(avail/2/5)*5));
+  const avail = (dusk - now)/60000 - 15; setMins(Math.max(5, Math.floor(avail/2/5)*5)); beep(1200,.06);
 };
-$('oGo').onclick = () => { audioInit(); if (oto.start) return;
+$('oGo').onclick = () => { audioInit();
+  if (otoAlarm()){ oto.ack = true; saveOto(); setAlarm(false); beep(600,.1); return; }
+  if (oto.start){ if (!confirm('Zrušit časovač?')) return; oto.start = oto.end = null; oto.ack = false; saveOto(); setAlarm(false); click(); return; }
   oto.start = Date.now(); oto.end = oto.start + oto.mins*60000; oto.warned = false; oto.ack = false; saveOto(); beep(1000,.08); beep(1400,.12,.1); };
-$('oAck').onclick = () => { oto.ack = true; saveOto(); setAlarm(false); beep(600,.1); };
 $('oX').onclick = () => { if (oto.start && !confirm('Zrušit časovač?')) return; oto.start = oto.end = null; oto.ack = false; saveOto(); setAlarm(false); click(); };
 function otoTick(){
   if (!oto.end) return; const now = Date.now(), rem = oto.end - now;
@@ -787,25 +812,24 @@ function otoTick(){
   if (otoAlarm()){ setAlarm(true); if (now - lastSiren > 20000){ lastSiren = now; siren(); } }
 }
 function uiOtocka(){
-  const now = Date.now(), { td } = duskInfo();
-  $('oDk').textContent = hm(td.cd);
-  const run = !!oto.start;
-  $('oGo').style.display = run ? 'none' : ''; $('oAck').style.display = otoAlarm() ? '' : 'none';
+  uiTma();
+  const now = Date.now(), run = !!oto.start, g = $('oGo');
+  $('oSug').style.display = run ? 'none' : '';
   document.querySelectorAll('#oPre .b').forEach(b => b.classList.toggle('act', +b.dataset.m === oto.mins && !run));
-  const big = $('oBig'), sub = $('oSub'), head = $('oHead');
-  if (!run){ head.textContent = 'LIMIT UVNITŘ'; big.textContent = fmtDur(oto.mins*60000); big.className = 'big';
-    sub.textContent = 'NASTAV LIMIT A U VCHODU STISKNI START'; $('oIn').textContent = '--:--'; $('oAt').textContent = '--:--'; $('oEl').textContent = '00:00'; return; }
-  $('oIn').textContent = hm(new Date(oto.start)); $('oAt').textContent = hm(new Date(oto.end)); $('oEl').textContent = fmtDur(now - oto.start);
+  if (!run){ setT('oHead','LIMIT UVNITŘ'); setH('oBig', fmtDur(oto.mins*60000)); $('oBig').className = 'big';
+    setT('oSub','LIMIT ZMĚNÍŠ V NASTAVENÍ NEBO DLE TMY'); setH('oIn', NIL('—')); setH('oAt', NIL('—'));
+    setT('oGo','[ START U VCHODU ]'); g.className = 'b bb'; return; }
+  setT('oIn', hm(new Date(oto.start))+' · UVNITŘ '+fmtDur(now - oto.start)); setT('oAt', hm(new Date(oto.end)));
   const rem = oto.end - now;
-  if (rem > 0){ head.textContent = 'ČAS DO OTOČKY'; big.textContent = fmtDur(rem); big.className = 'big' + (rem < 5*60000 ? ' amb' : '');
-    sub.textContent = rem < 5*60000 ? 'PŘIPRAV SE NA NÁVRAT' : 'NECH DISPLEJ ZAPNUTÝ – V POZADÍ MŮŽE ALARM SELHAT'; }
-  else { head.textContent = 'ČAS SE OTOČIT'; big.textContent = '+'+fmtDur(-rem); big.className = 'big red' + (oto.ack ? '' : ' blink');
-    sub.textContent = oto.ack ? 'PŘEKROČENO – VRACEJ SE' : '▲ VRAŤ SE K VCHODU ▲'; }
+  if (rem > 0){ setT('oHead','ČAS DO OTOČKY'); setH('oBig', fmtDur(rem)); $('oBig').className = 'big' + (rem < 5*60000 ? ' amb' : '');
+    setT('oSub', rem < 5*60000 ? 'PŘIPRAV SE NA NÁVRAT' : 'BĚŽÍ · NECH DISPLEJ ZAPNUTÝ'); setT('oGo','[ ZRUŠIT ČASOVAČ ]'); g.className = 'b bb warn'; }
+  else { setT('oHead','ČAS SE OTOČIT'); setH('oBig', '+'+fmtDur(-rem)); $('oBig').className = 'big red' + (oto.ack ? '' : ' blink');
+    setT('oSub', oto.ack ? 'PŘEKROČENO – VRACEJ SE' : '▲ VRAŤ SE K VCHODU ▲');
+    if (otoAlarm()){ setT('oGo','[ BERU NA VĚDOMÍ ]'); g.className = 'b bb warn act'; } else { setT('oGo','[ UKONČIT ČASOVAČ ]'); g.className = 'b bb warn'; } }
 }
 
-/* ---------- MIKROFON (sdílený: HLUK + HLOUBKA auto-stop) ---------- */
+/* ---------- MIKROFON (HLUK + HLOUBKA) ---------- */
 const DB_OFF = 100;
-const clamp01 = v => Math.max(0, Math.min(1, v));
 const mic = { stream:null, src:null, an:null, sink:null, time:null, freq:null, users:new Set(), pend:null, err:'' };
 function micAcquire(u){
   audioInit(); mic.users.add(u);
@@ -822,12 +846,8 @@ function micAcquire(u){
       mic.src.connect(mic.an); mic.an.connect(mic.sink); mic.sink.connect(actx.destination);
       mic.time = new Float32Array(mic.an.fftSize); mic.freq = new Float32Array(mic.an.frequencyBinCount); mic.err = '';
       return true;
-    } catch(e){
-      const n = e && e.name;
-      mic.err = n === 'NotAllowedError' || n === 'SecurityError' ? 'PŘÍSTUP K MIKROFONU ZAMÍTNUT – POVOL HO V NASTAVENÍ PROHLÍŽEČE'
-        : n === 'NOAPI' ? 'MIKROFON NENÍ V TOMTO PROHLÍŽEČI DOSTUPNÝ' : 'MIKROFON NEODPOVÍDÁ ('+(n||'CHYBA')+')';
-      mic.users.clear(); return false;
-    } finally { mic.pend = null; }
+    } catch(e){ mic.err = devErr('MIKROFON', e); mic.users.clear(); return false; }
+    finally { mic.pend = null; }
   })();
   return mic.pend;
 }
@@ -859,7 +879,6 @@ setInterval(micTick, 33);
 
 /* ---------- HLUK ---------- */
 const hl = { buf:new Float32Array(360).fill(20), i:0, db:0, lo:0, mid:0, armed:false, armAt:0, lastAl:0, cal:false, calMax:0, ev:load('hev',[]), quiet:false };
-if (S.hlThr == null) S.hlThr = 60;
 function hlukSample(db, lo, mid, now){
   hl.db = hl.db ? hl.db*.55 + db*.45 : db;
   hl.lo = hl.lo*.7 + clamp01((lo+100)/70)*.3; hl.mid = hl.mid*.7 + clamp01((mid+100)/70)*.3;
@@ -867,7 +886,7 @@ function hlukSample(db, lo, mid, now){
   if (hl.cal && db > hl.calMax) hl.calMax = db;
   if (hl.armed && now > hl.armAt && db > S.hlThr && now - hl.lastAl > 2500){
     hl.lastAl = now; const t = new Date();
-    hl.ev.unshift(hm(t)+':'+pad(t.getSeconds())+'  '+Math.round(db)+' dB'); hl.ev = hl.ev.slice(0,12); store('hev', hl.ev);
+    hl.ev.unshift(hm(t)+':'+pad(t.getSeconds())+' '+Math.round(db)+' dB'); hl.ev = hl.ev.slice(0,12); store('hev', hl.ev);
     for (let k=0;k<4;k++) beep(1250,.11,k*.15,.3); vib([200,80,200]);
     setAlarm(true); setTimeout(() => { if (!otoAlarm()) setAlarm(false); }, 2500);
   }
@@ -879,38 +898,38 @@ $('hArm').onclick = async () => { audioInit();
   if (!(await micAcquire('hluk'))) return;
   hl.armed = true; hl.armAt = performance.now() + 4000; beep(800,.06); };
 $('hAuto').onclick = async () => { audioInit(); if (hl.cal) return; if (!(await micAcquire('hluk'))) return;
-  hl.cal = true; hl.calMax = 0; $('hAuto').textContent = '[ MĚŘÍM… ]';
+  hl.cal = true; hl.calMax = 0; setT('hAuto','[ MĚŘÍM TICHO… ]');
   setTimeout(() => { hl.cal = false; S.hlBase = Math.round(hl.calMax); S.hlThr = Math.min(115, Math.round(hl.calMax + 8)); saveS();
-    $('hAuto').textContent = '[ AUTO PRÁH ]'; }, 3000); };
+    setT('hAuto','[ AUTO PRÁH – ZMĚŘ TICHO 3 s ]'); beep(1300,.08); }, 3000); };
 $('hDn').onclick = () => { S.hlThr = Math.max(25, S.hlThr - 2); saveS(); click(); };
 $('hUp').onclick = () => { S.hlThr = Math.min(115, S.hlThr + 2); saveS(); click(); };
 $('hQuiet').onclick = () => { hl.quiet = !hl.quiet; click(); };
+$('hClr').onclick = () => { hl.ev = []; store('hev', []); click(); };
 function quietLvl(db){ const b = S.hlBase || 40; return db < b + 5 ? 0 : db < b + 15 ? 1 : 2; }
 function uiHluk(){
   const on = !!mic.stream && mic.users.has('hluk');
-  $('hErr').textContent = mic.err && !on ? mic.err : (on ? '' : 'MIKROFON SE PŘIPOJUJE…');
-  $('hDb').textContent = on ? Math.round(hl.db) : '--';
-  $('hThr').textContent = S.hlThr+' dB';
+  setT('hErr', on ? '' : mic.err || 'PŘIPOJUJI MIKROFON…');
+  setH('hDb', on ? U_(Math.round(hl.db), 'dB') : NIL(mic.err ? 'BEZ MIKROFONU' : 'ČEKÁ'));
+  setH('hThr', U_(S.hlThr, 'dB'));
   $('hLo').style.width = (on ? hl.lo*100 : 0)+'%'; $('hMid').style.width = (on ? hl.mid*100 : 0)+'%';
   const r = hl.db - S.hlThr, el = $('hLvl');
-  if (hl.quiet){ const q = quietLvl(hl.db); el.textContent = ['TICHO','SLYŠITELNÉ','HLASITÉ'][q]; el.className = 'mid' + ['',' amb',' red'][q]; }
-  else { el.textContent = r < -12 ? 'KLID' : r < -5 ? 'SLABÉ' : r < 0 ? 'ZVÝŠENÉ' : 'SILNÉ'; el.className = 'mid' + (r >= 0 ? ' red' : r >= -5 ? ' amb' : ''); }
-  const p = performance.now(), b = $('hArm');
-  if (!hl.armed){ b.textContent = '[ ODJISTIT ]'; b.classList.remove('act'); }
-  else if (p < hl.armAt){ b.textContent = '[ POLOŽ… '+Math.ceil((hl.armAt-p)/1000)+' ]'; b.classList.add('act'); }
-  else { b.textContent = '[ HLÍDÁ – ZAJISTIT ]'; b.classList.add('act'); }
-  $('hQuiet').classList.toggle('act', hl.quiet);
-  $('hLog').textContent = 'UDÁLOSTI: ' + (hl.ev.length ? hl.ev.join(' · ') : '---');
+  if (!on){ setT('hLvl',''); }
+  else if (hl.quiet){ const q = quietLvl(hl.db); setT('hLvl', ['TICHO','SLYŠET','HLASITĚ'][q]); el.className = 'mid' + ['',' amb',' red'][q]; }
+  else { setT('hLvl', r < -12 ? 'KLID' : r < -5 ? 'SLABÉ' : r < 0 ? 'ZVÝŠENÉ' : 'SILNÉ'); el.className = 'mid' + (r >= 0 ? ' red' : r >= -5 ? ' amb' : ''); }
+  const p = performance.now();
+  setT('hArm', !hl.armed ? '[ ODJISTIT HLÍDÁNÍ ]' : p < hl.armAt ? '[ POLOŽ… '+Math.ceil((hl.armAt-p)/1000)+' ]' : '[ HLÍDÁ – ZAJISTIT ]');
+  $('hArm').classList.toggle('act', hl.armed); $('hQuiet').classList.toggle('act', hl.quiet);
+  setT('hLog', 'UDÁLOSTI: ' + (hl.ev.length ? hl.ev.join(' · ') : 'ŽÁDNÉ') + ' · PRÁH '+S.hlThr+' dB');
 }
 function drawHluk(c, x){
   const w = c.width, h = c.height, n = hl.buf.length; x.clearRect(0,0,w,h);
-  if (hl.quiet){
+  if (hl.quiet && mic.stream){
     const q = quietLvl(hl.db), col = ['#8cff6e','#ffb326','#ff4b2b'][q];
     x.fillStyle = col; x.globalAlpha = .18; x.fillRect(0,0,w,h); x.globalAlpha = 1;
     x.strokeStyle = col; x.lineWidth = 3*dpr; x.strokeRect(6*dpr,6*dpr,w-12*dpr,h-12*dpr);
     x.fillStyle = col; x.shadowColor = col; x.shadowBlur = 14*dpr; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = '700 '+Math.min(w*.13, h*.3)+'px ui-monospace,monospace'; x.fillText(['TICHO','SLYŠET','HLASITĚ'][q], w/2, h/2);
-    x.shadowBlur = 0; x.font = (10*dpr)+'px ui-monospace,monospace'; x.fillText('TICHÝ POHYB · MĚŘÍ TVŮJ VLASTNÍ HLUK', w/2, h-18*dpr); return;
+    x.font = '700 '+Math.min(w*.14, h*.32)+'px ui-monospace,monospace'; x.fillText(['TICHO','SLYŠET','HLASITĚ'][q], w/2, h/2);
+    x.shadowBlur = 0; x.font = (10*dpr)+'px ui-monospace,monospace'; x.fillText('TICHÝ POHYB · TVŮJ VLASTNÍ HLUK', w/2, h-16*dpr); return;
   }
   const lo = 20, hi = 110, Y = v => h - 4*dpr - (Math.min(hi, Math.max(lo, v)) - lo)/(hi-lo)*(h-8*dpr);
   x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1; x.beginPath();
@@ -926,7 +945,6 @@ function drawHluk(c, x){
 
 /* ---------- HLOUBKA ---------- */
 const hb = { mode:'sachta', run:false, t0:0, last:null, hist:load('hhist',[]), base:0, drun:false, dt0:0, dist:null };
-if (S.hbAuto == null) S.hbAuto = false;
 function depthFrom(t){ const g = 9.81, c = 343, a = 1/c, b = Math.sqrt(2/g); const s = (-b + Math.sqrt(b*b + 4*a*t))/(2*a); return s*s; }
 function hbStop(tEnd){
   if (!hb.run) return; hb.run = false; const t = (tEnd - hb.t0)/1000;
@@ -938,8 +956,7 @@ function hbStop(tEnd){
 }
 function hbAuto(pk, pi, now){
   if (!hb.run || !S.hbAuto) return;
-  const el = now - hb.t0;
-  if (el < 300){ hb.base = hb.base ? hb.base*.7 + pk*.3 : pk; return; }
+  if (now - hb.t0 < 300){ hb.base = hb.base ? hb.base*.7 + pk*.3 : pk; return; }
   if (pk > Math.max(hb.base*4, .06)){ const tp = now - (mic.time.length - pi)/actx.sampleRate*1000; hbStop(Math.max(hb.t0 + 300, tp)); }
 }
 function hbEnter(){ if (S.hbAuto) micAcquire('hloubka'); }
@@ -954,183 +971,209 @@ $('hbClr').onclick = () => { hb.hist = []; hb.last = null; store('hhist', []); c
 $('hdGo').onclick = () => { audioInit(); const now = performance.now();
   if (!hb.drun){ hb.drun = true; hb.dt0 = now; hb.dist = null; beep(1100,.04); }
   else { hb.drun = false; const t = (now - hb.dt0)/1000; hb.dist = { t, d:t*343 }; beep(1400,.06); } };
-const fmtDist = d => d >= 1000 ? (d/1000).toFixed(2)+' km' : Math.round(d)+' m';
+const fmtDist = d => d >= 1000 ? U_((d/1000).toFixed(2),'km') : U_(Math.round(d),'m');
 function uiHloubka(){
   const sa = hb.mode === 'sachta';
   $('hbS').classList.toggle('act', sa); $('hbD').classList.toggle('act', !sa);
   $('hbSa').style.display = sa ? 'flex' : 'none'; $('hbVz').style.display = sa ? 'none' : 'flex';
   const now = performance.now();
+  setT('hbAu', S.hbAuto ? '[ AUTO-STOP MIKROFONEM: ZAP ]' : '[ AUTO-STOP MIKROFONEM: VYP ]'); $('hbAu').classList.toggle('act', S.hbAuto);
   if (sa){
-    $('hbAu').classList.toggle('act', S.hbAuto);
-    $('hbAu').textContent = S.hbAuto ? '[ AUTO-STOP: ZAP ]' : '[ AUTO-STOP: VYP ]';
-    $('hbErr').textContent = S.hbAuto && mic.err && !mic.stream ? mic.err : (S.hbAuto ? 'MIKROFON ZASTAVÍ STOPKY PŘI DOPADU' : 'PUSŤ KÁMEN A STISKNI START, PŘI DOPADU STISKNI ZNOVU');
-    const g = $('hbGo'); g.textContent = hb.run ? '▼ DOPAD ▼' : '▲ START – PUSŤ KÁMEN ▲'; g.classList.toggle('act', hb.run);
-    if (hb.run){ const t = (now - hb.t0)/1000; $('hbBig').textContent = t.toFixed(2)+' s'; $('hbBig').className = 'big amb';
-      $('hbT').textContent = '--'; $('hbV').textContent = '--'; $('hbN').textContent = '--'; }
-    else if (hb.last){ const L = hb.last; $('hbBig').textContent = (L.h < 100 ? L.h.toFixed(1) : Math.round(L.h))+' m'; $('hbBig').className = 'big';
-      $('hbT').textContent = L.t.toFixed(2)+' s'; $('hbV').textContent = Math.round(L.v)+' km/h'; $('hbN').textContent = L.naive.toFixed(1)+' m'; }
-    else { $('hbBig').textContent = '--.- m'; $('hbBig').className = 'big'; $('hbT').textContent = '--'; $('hbV').textContent = '--'; $('hbN').textContent = '--'; }
-    $('hbHist').textContent = 'HISTORIE: ' + (hb.hist.length ? hb.hist.join(' · ') : '---');
+    setT('hbErr', S.hbAuto && mic.err && !mic.stream ? mic.err : S.hbAuto ? 'AUTO-STOP: STOPKY ZASTAVÍ ZVUK DOPADU' : 'PUSŤ KÁMEN = START · USLYŠÍŠ DOPAD = ZNOVU');
+    setT('hbGo', hb.run ? '▼ DOPAD ▼' : '▲ START – PUSŤ KÁMEN ▲'); $('hbGo').classList.toggle('act', hb.run);
+    const L = hb.last;
+    if (hb.run){ setH('hbBig', U_(((now - hb.t0)/1000).toFixed(2),'s')); $('hbBig').className = 'big amb'; setH('hbT', NIL('—')); setH('hbV', NIL('—')); }
+    else if (L){ setH('hbBig', U_(L.h < 100 ? L.h.toFixed(1) : Math.round(L.h),'m')); $('hbBig').className = 'big';
+      setT('hbT', L.t.toFixed(2)+' s'); setT('hbV', Math.round(L.v)+' km/h'); }
+    else { setH('hbBig', NIL('NEMĚŘENO')); $('hbBig').className = 'big'; setH('hbT', NIL('—')); setH('hbV', NIL('—')); }
+    if (L) setT('hbN', L.naive.toFixed(1)+' m'); else setH('hbN', NIL('—'));
+    setT('hbHist', 'HISTORIE: ' + (hb.hist.length ? hb.hist.join(' · ') : 'PRÁZDNÁ'));
   } else {
-    const g = $('hdGo'); g.textContent = hb.drun ? '◉ ZVUK – SLYŠÍM' : '✶ ZÁBLESK – VIDÍM'; g.classList.toggle('act', hb.drun);
-    if (hb.drun){ const t = (now - hb.dt0)/1000; $('hdBig').textContent = t.toFixed(1)+' s'; $('hdBig').className = 'big amb'; $('hdT').textContent = '≈ '+fmtDist(t*343); }
-    else if (hb.dist){ $('hdBig').textContent = fmtDist(hb.dist.d); $('hdBig').className = 'big'; $('hdT').textContent = hb.dist.t.toFixed(2)+' s'; }
-    else { $('hdBig').textContent = '-- m'; $('hdBig').className = 'big'; $('hdT').textContent = '--'; }
+    setT('hdGo', hb.drun ? '◉ ZVUK – SLYŠÍM' : '✶ ZÁBLESK – VIDÍM'); $('hdGo').classList.toggle('act', hb.drun);
+    if (hb.drun){ const t = (now - hb.dt0)/1000; setH('hdBig', U_(t.toFixed(1),'s')); $('hdBig').className = 'big amb'; setT('hdT', '≈ '+(t*343 >= 1000 ? (t*.343).toFixed(2)+' km' : Math.round(t*343)+' m')); }
+    else if (hb.dist){ setH('hdBig', fmtDist(hb.dist.d)); $('hdBig').className = 'big'; setT('hdT', hb.dist.t.toFixed(2)+' s'); }
+    else { setH('hdBig', NIL('NEMĚŘENO')); $('hdBig').className = 'big'; setH('hdT', NIL('—')); }
   }
 }
 
 /* ---------- SIGNÁL ---------- */
-const U = 200, SOS = [U,U,U,U,U,3*U, 3*U,U,3*U,U,3*U,3*U, U,U,U,U,U,7*U];
-const sg = { col:'red', bcn:null, bT:null, ovl:null };
-const wh = { on:false, mode:'sos', T:null, hold:null };
+const UN = 200, SOS = [UN,UN,UN,UN,UN,3*UN, 3*UN,UN,3*UN,UN,3*UN,3*UN, UN,UN,UN,UN,UN,7*UN];
+const sg = { bT:null, ovl:null };
+const wh = { on:false, T:null, hold:null };
 const ovl = $('ovl'), ovlC = $('ovlC');
 function ovlOpen(kind){
   sg.ovl = kind; ovl.style.display = 'block'; $('ovlR').style.display = kind === 'red' ? '' : 'none';
   if (kind === 'red'){ ovlC.style.background = '#ff0000'; ovlC.style.opacity = (S.redLvl || 40)/100; $('ovlR').value = S.redLvl || 40; }
   if (!wl && wantWL) wakeOn();
 }
-function ovlClose(){ sg.ovl = null; clearTimeout(sg.bT); sg.bcn = null; ovl.style.display = 'none'; ovlC.style.opacity = 0; }
+function ovlClose(){ sg.ovl = null; clearTimeout(sg.bT); ovl.style.display = 'none'; ovlC.style.opacity = 0; }
 $('sgRed').onclick = () => { click(); ovlOpen('red'); };
 $('ovlR').oninput = e => { S.redLvl = +e.target.value; ovlC.style.opacity = S.redLvl/100; saveS(); };
 $('ovlX').onclick = ovlClose;
 let ovlHold = null;
 ovl.addEventListener('pointerdown', e => { if (e.target.id === 'ovlR' || e.target.id === 'ovlX') return; ovlHold = setTimeout(ovlClose, 1200); });
 ['pointerup','pointercancel','pointerleave'].forEach(ev => ovl.addEventListener(ev, () => clearTimeout(ovlHold)));
-$('sgCr').onclick = () => { sg.col = 'red'; click(); };
-$('sgCw').onclick = () => { sg.col = 'white'; click(); };
-function beacon(mode){
-  click(); ovlOpen('bcn'); sg.bcn = mode; ovlC.style.background = sg.col === 'red' ? '#ff0000' : '#ffffff';
-  const seq = mode === 'sos' ? SOS : mode === 'slow' ? [500,500] : [125,125]; let i = 0;
+$('sgCr').onclick = () => { S.bcnCol = 'red'; saveS(); click(); };
+$('sgCw').onclick = () => { S.bcnCol = 'white'; saveS(); click(); };
+document.querySelectorAll('[data-bm]').forEach(b => b.onclick = () => { S.bcnMode = b.dataset.bm; saveS(); click(); });
+document.querySelectorAll('[data-wm]').forEach(b => b.onclick = () => { if (wh.on) return; S.whMode = b.dataset.wm; saveS(); click(); });
+$('sgGo').onclick = () => {
+  click(); ovlOpen('bcn'); ovlC.style.background = S.bcnCol === 'white' ? '#ffffff' : '#ff0000';
+  const seq = S.bcnMode === 'sos' ? SOS : S.bcnMode === 'slow' ? [500,500] : [125,125]; let i = 0;
   (function step(){ if (sg.ovl !== 'bcn') return; ovlC.style.opacity = i%2 === 0 ? 1 : 0; const d = seq[i % seq.length]; i++; sg.bT = setTimeout(step, d); })();
-}
-$('sgSos').onclick = () => beacon('sos'); $('sgSlow').onclick = () => beacon('slow'); $('sgFast').onclick = () => beacon('fast');
+};
 function whStart(){
-  audioInit(); wh.on = true; const seq = wh.mode === 'sos' ? SOS.map(d => d*.75) : [150,1850]; let i = 0;
+  audioInit(); wh.on = true; const seq = S.whMode === 'sos' ? SOS.map(d => d*.75) : [150,1850]; let i = 0;
   (function step(){ if (!wh.on) return; const d = seq[i % seq.length]; if (i%2 === 0) beep(3000, d/1000, 0, .55, 'square'); i++; wh.T = setTimeout(step, d); })();
 }
 function whStop(){ wh.on = false; clearTimeout(wh.T); }
-$('whSos').onclick = () => { if (wh.on) return; wh.mode = 'sos'; click(); };
-$('whInt').onclick = () => { if (wh.on) return; wh.mode = 'int'; click(); };
 const whB = $('whGo');
 whB.addEventListener('pointerdown', e => {
   audioInit();
   if (wh.on){ whStop(); return; }
-  const t0 = performance.now(); whB.setPointerCapture && whB.setPointerCapture(e.pointerId);
+  const t0 = performance.now(); try { whB.setPointerCapture(e.pointerId); } catch(_){}
   (function prog(){ const f = (performance.now() - t0)/1500; $('whBar').style.width = Math.min(100, f*100)+'%';
     if (f >= 1){ wh.hold = null; $('whBar').style.width = '0%'; whStart(); return; } wh.hold = requestAnimationFrame(prog); })();
 });
 ['pointerup','pointercancel','pointerleave'].forEach(ev => whB.addEventListener(ev, () => { if (wh.hold){ cancelAnimationFrame(wh.hold); wh.hold = null; $('whBar').style.width = '0%'; } }));
+const BM = { sos:'SOS', slow:'POMALÝ', fast:'RYCHLÝ' };
 function uiSignal(){
-  $('sgCr').classList.toggle('act', sg.col === 'red'); $('sgCw').classList.toggle('act', sg.col === 'white');
-  $('whSos').classList.toggle('act', wh.mode === 'sos'); $('whInt').classList.toggle('act', wh.mode === 'int');
-  $('whLbl').textContent = wh.on ? '■ STOP PÍŠŤALKY' : 'DRŽ 1,5 s – SPUSTIT PÍŠŤALKU';
+  setT('sgGo', '[ MAJÁK · '+BM[S.bcnMode]+' · '+(S.bcnCol === 'white' ? 'BÍLÁ' : 'ČERVENÁ')+' ]');
+  $('sgCr').classList.toggle('act', S.bcnCol !== 'white'); $('sgCw').classList.toggle('act', S.bcnCol === 'white');
+  document.querySelectorAll('[data-bm]').forEach(b => b.classList.toggle('act', b.dataset.bm === S.bcnMode));
+  document.querySelectorAll('[data-wm]').forEach(b => b.classList.toggle('act', b.dataset.wm === S.whMode));
+  setT('whLbl', wh.on ? '■ STOP PÍŠŤALKY' : 'DRŽ 1,5 s – PÍŠŤALKA '+(S.whMode === 'sos' ? 'SOS' : '/ 2 s'));
   whB.classList.toggle('act', wh.on);
-  $('whSt').textContent = wh.on ? (wh.mode === 'sos' ? 'VYSÍLÁ SOS · 3 kHz' : 'PÍPÁ KAŽDÉ 2 s · 3 kHz') : 'PÍŠŤALKA VYPNUTA';
+  setT('whSt', wh.on ? (S.whMode === 'sos' ? 'VYSÍLÁ SOS · 3 kHz' : 'PÍPÁ KAŽDÉ 2 s · 3 kHz') : 'PÍŠŤALKA VYPNUTA');
   $('whSt').className = 'sm' + (wh.on ? ' amb blink' : '');
 }
 
 /* ---------- PRŮZOR ---------- */
-const pz = { stream:null, frozen:false, frz:document.createElement('canvas'), cnt:0, cT:null, zoom:1, px:0, py:0, flt:'normal', err:'', drag:null };
-const pVid = $('pVid'), cP = $('cP');
+const pVid = $('pVid'), pFrz = $('pFrz'), pWrap = $('pWrap');
+const pz = { stream:null, track:null, caps:{}, frozen:false, cnt:0, cT:null, dz:1, hz:null, torch:false, flt:load('pflt','normal'), err:'', ox:50, oy:50, drag:null };
 async function camStart(){
   if (pz.stream) return; pz.err = '';
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name:'NOAPI' };
-    const st = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' }, width:{ ideal:1920 }, height:{ ideal:1080 } }, audio:false });
+    let st;
+    try { st = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:{ ideal:'environment' }, width:{ ideal:1920 }, height:{ ideal:1080 } } }); }
+    catch(e){ if (e && e.name === 'OverconstrainedError') st = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:'environment' } }); else throw e; }
     if (curTab !== 'pruzor'){ st.getTracks().forEach(t => t.stop()); return; }
-    pz.stream = st; pVid.srcObject = st; await pVid.play().catch(()=>{});
-  } catch(e){
-    const n = e && e.name;
-    pz.err = n === 'NotAllowedError' || n === 'SecurityError' ? 'PŘÍSTUP KE KAMEŘE ZAMÍTNUT – POVOL HO V NASTAVENÍ PROHLÍŽEČE'
-      : n === 'NOAPI' ? 'KAMERA NENÍ V TOMTO PROHLÍŽEČI DOSTUPNÁ' : 'KAMERA NEODPOVÍDÁ ('+(n||'CHYBA')+')';
-  }
+    pz.stream = st; pz.track = st.getVideoTracks()[0];
+    try { pz.caps = pz.track.getCapabilities ? pz.track.getCapabilities() : {}; } catch(_){ pz.caps = {}; }
+    if (pz.caps.focusMode && pz.caps.focusMode.indexOf('continuous') >= 0) pz.track.applyConstraints({ advanced:[{ focusMode:'continuous' }] }).catch(()=>{});
+    pz.hz = pz.caps.zoom && pz.caps.zoom.max > pz.caps.zoom.min ? pz.caps.zoom : null;
+    pz.dz = 1; pz.torch = false;
+    pVid.srcObject = st; await pVid.play().catch(()=>{});
+  } catch(e){ pz.err = devErr('KAMERA', e); }
 }
-function frzClear(){ pz.frozen = false; pz.frz.width = pz.frz.height = 0; }
+function frzClear(){ pz.frozen = false; pWrap.classList.remove('frz'); pFrz.width = pFrz.height = 0; }
 function camStop(){
   clearInterval(pz.cT); pz.cT = null; pz.cnt = 0; frzClear();
-  if (pz.stream){ pz.stream.getTracks().forEach(t => t.stop()); pz.stream = null; }
-  pVid.srcObject = null;
+  if (pz.stream){ pz.stream.getTracks().forEach(t => t.stop()); pz.stream = null; pz.track = null; }
+  pz.torch = false; pVid.srcObject = null;
 }
+function zoomLevels(){
+  if (pz.hz){ const lv = [Math.max(1, pz.hz.min)]; [2,4,8].forEach(v => { if (v <= pz.hz.max) lv.push(v); }); return lv; }
+  return [1,2];
+}
+function curZoom(){ if (pz.hz && pz.track){ try { const z = pz.track.getSettings().zoom; if (z) return z; } catch(_){} } return pz.dz; }
+$('pZoom').onclick = () => {
+  click(); const lv = zoomLevels(), cur = curZoom();
+  let i = lv.findIndex(v => Math.abs(v - cur) < .05); const nx = lv[(i+1) % lv.length];
+  if (pz.hz && !pz.frozen && pz.track){ pz.track.applyConstraints({ advanced:[{ zoom:nx }] }).then(() => { pz.dz = 1; }).catch(() => { pz.hz = null; pz.dz = Math.min(2, nx); }); }
+  else { pz.dz = Math.min(2, nx); pz.ox = pz.oy = 50; }
+};
+$('pTorch').onclick = () => {
+  if (!pz.track || !pz.caps.torch) return; pz.torch = !pz.torch; click();
+  pz.track.applyConstraints({ advanced:[{ torch:pz.torch }] }).catch(() => { pz.torch = false; });
+};
 $('pShot').onclick = () => {
-  if (!pz.stream || pz.cT) return; frzClear(); pz.cnt = 3;
+  if (pz.frozen){ frzClear(); pz.dz = 1; pz.ox = pz.oy = 50; click(); return; }
+  if (!pz.stream || pz.cT) return; pz.cnt = 3;
   pz.cT = setInterval(() => { pz.cnt--;
     if (pz.cnt <= 0){ clearInterval(pz.cT); pz.cT = null;
-      if (pVid.videoWidth){ pz.frz.width = pVid.videoWidth; pz.frz.height = pVid.videoHeight; pz.frz.getContext('2d').drawImage(pVid,0,0); pz.frozen = true; pz.px = pz.py = 0; } } }, 1000);
+      if (pVid.videoWidth){ pFrz.width = pVid.videoWidth; pFrz.height = pVid.videoHeight; pFrz.getContext('2d').drawImage(pVid,0,0);
+        pz.frozen = true; pWrap.classList.add('frz'); } } }, 1000);
 };
-$('pLive').onclick = () => { clearInterval(pz.cT); pz.cT = null; pz.cnt = 0; frzClear(); click(); };
-document.querySelectorAll('#pFlt .b').forEach(b => b.onclick = () => { pz.flt = b.dataset.f; click(); });
-document.querySelectorAll('#pZm .b').forEach(b => b.onclick = () => { pz.zoom = +b.dataset.z; pz.px = pz.py = 0; click(); });
-cP.addEventListener('pointerdown', e => { pz.drag = { x:e.clientX, y:e.clientY, px:pz.px, py:pz.py }; });
-cP.addEventListener('pointermove', e => { if (!pz.drag || pz.zoom === 1) return; const r = cP.getBoundingClientRect();
-  pz.px = Math.max(-1, Math.min(1, pz.drag.px - (e.clientX - pz.drag.x)/r.width*2/(pz.zoom-1)*1.5));
-  pz.py = Math.max(-1, Math.min(1, pz.drag.py - (e.clientY - pz.drag.y)/r.height*2/(pz.zoom-1)*1.5)); });
-['pointerup','pointercancel','pointerleave'].forEach(ev => cP.addEventListener(ev, () => pz.drag = null));
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { pz.flt = b.dataset.f; store('pflt', pz.flt); click(); });
+pWrap.addEventListener('pointerdown', e => { pz.drag = { x:e.clientX, y:e.clientY, ox:pz.ox, oy:pz.oy }; });
+pWrap.addEventListener('pointermove', e => { if (!pz.drag || pz.dz <= 1) return; const r = pWrap.getBoundingClientRect();
+  pz.ox = Math.max(0, Math.min(100, pz.drag.ox - (e.clientX - pz.drag.x)/r.width*100*1.5));
+  pz.oy = Math.max(0, Math.min(100, pz.drag.oy - (e.clientY - pz.drag.y)/r.height*100*1.5)); });
+['pointerup','pointercancel','pointerleave'].forEach(ev => pWrap.addEventListener(ev, () => pz.drag = null));
 function uiPruzor(){
-  $('pSt').textContent = pz.err ? 'KAMERA: CHYBA' : !pz.stream ? 'KAMERA: PŘIPOJUJI…' : pz.frozen ? '■ ZMRAZENÝ ZÁBĚR' : pz.cT ? 'ZÁBĚR ZA '+pz.cnt+' s' : '● ŽIVĚ';
-  $('pSt').className = 'lbl' + (pz.frozen || pz.cT ? ' amb' : '');
-  $('pInfo').textContent = 'ZOOM '+pz.zoom+'× · NIC SE NEUKLÁDÁ';
-  $('pMsg').textContent = pz.err; $('pCnt').textContent = pz.cT ? pz.cnt : '';
-  cP.className = 'cv f-'+pz.flt;
-  document.querySelectorAll('#pFlt .b').forEach(b => b.classList.toggle('act', b.dataset.f === pz.flt));
-  document.querySelectorAll('#pZm .b').forEach(b => b.classList.toggle('act', +b.dataset.z === pz.zoom));
-  $('pLive').classList.toggle('act', !pz.frozen && !pz.cT);
-}
-function drawPruzor(c, x){
-  const w = c.width, h = c.height; x.fillStyle = '#000'; x.fillRect(0,0,w,h);
-  const src = pz.frozen ? pz.frz : pVid, sw0 = pz.frozen ? pz.frz.width : pVid.videoWidth, sh0 = pz.frozen ? pz.frz.height : pVid.videoHeight;
-  if (!sw0 || !sh0 || (!pz.frozen && pVid.readyState < 2)) return;
-  const ar = w/h; let cw, ch;
-  if (sw0/sh0 > ar){ ch = sh0/pz.zoom; cw = ch*ar; } else { cw = sw0/pz.zoom; ch = cw/ar; }
-  const sx = (sw0-cw)/2*(1+pz.px), sy = (sh0-ch)/2*(1+pz.py);
-  x.drawImage(src, sx, sy, cw, ch, 0, 0, w, h);
+  const tf = 'scale('+pz.dz+')', to = pz.ox+'% '+pz.oy+'%';
+  [pVid, pFrz].forEach(el => { if (el.style.transform !== tf) el.style.transform = tf; if (el.style.transformOrigin !== to) el.style.transformOrigin = to; });
+  pWrap.className = 'vwrap f-'+pz.flt + (pz.frozen ? ' frz' : '');
+  setT('pTag', pz.err ? '' : !pz.stream ? '' : pz.frozen ? '■ ZMRAZENO' : pz.cT ? 'ZÁBĚR ZA '+pz.cnt+' s' : '● ŽIVĚ');
+  setT('pMsg', pz.err || (!pz.stream ? 'PŘIPOJUJI KAMERU…' : ''));
+  setT('pCnt', pz.cT ? String(pz.cnt) : '');
+  setT('pShot', pz.frozen ? '[ ● ŽIVĚ ]' : pz.cT ? '[ ODPOČET '+pz.cnt+' ]' : '[ ZÁBĚR ZA 3 s ]');
+  $('pShot').classList.toggle('act', !!pz.cT || pz.frozen);
+  const z = pz.hz && !pz.frozen ? curZoom() : pz.dz;
+  setT('pZoom', '[ ZOOM '+(Math.round(z*10)/10)+'× ]');
+  $('pTorch').style.display = pz.caps && pz.caps.torch ? '' : 'none'; $('pTorch').classList.toggle('act', pz.torch);
+  document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('act', b.dataset.f === pz.flt));
+  if (setOpen === 'sPz'){
+    setT('pZinfo', pz.hz ? 'OPTICKÝ/SENZOROVÝ DO '+pz.hz.max+'×' : 'DIGITÁLNÍ VÝŘEZ MAX 2×');
+    setT('pRes', pVid.videoWidth ? pVid.videoWidth+' × '+pVid.videoHeight : 'NEZNÁMÉ');
+  }
 }
 
-/* ---------- tabs / render ---------- */
-let curTab = S.tab, dpr = Math.min(2, window.devicePixelRatio || 1);
+/* ---------- panely NASTAVENÍ ---------- */
+let setOpen = null;
+document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { click(); setOpen = b.dataset.set; $(setOpen).classList.add('on'); });
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { click(); closeSet(); });
+function closeSet(){ if (setOpen){ $(setOpen).classList.remove('on'); setOpen = null; } }
+
+/* ---------- moduly / klávesy ---------- */
+let curTab = 'otocka', dpr = Math.min(2, window.devicePixelRatio || 1);
 const MODS = {
-  kompas:{ ui:uiKompas, cv:'cK', draw:drawKompas }, navrat:{ ui:uiNavrat, cv:'cN', draw:drawNavrat }, seismo:{ ui:uiSeismo, cv:'cS', draw:drawSeismo },
-  tma:{ ui:uiTma }, otocka:{ ui:uiOtocka },
-  hluk:{ ui:uiHluk, cv:'cH', draw:drawHluk, enter:hlukEnter, leave:hlukLeave },
-  hloubka:{ ui:uiHloubka, enter:hbEnter, leave:hbLeave },
-  signal:{ ui:uiSignal },
-  pruzor:{ ui:uiPruzor, cv:'cP', draw:drawPruzor, enter:camStart, leave:camStop } };
+  otocka:{ ui:uiOtocka }, navrat:{ ui:uiNavrat, cv:'cN', draw:drawNavrat },
+  signal:{ ui:uiSignal }, hluk:{ ui:uiHluk, cv:'cH', draw:drawHluk, enter:hlukEnter, leave:hlukLeave },
+  hloubka:{ ui:uiHloubka, enter:hbEnter, leave:hbLeave }, dilna:{ ui:() => {} },
+  seismo:{ ui:uiSeismo, cv:'cS', draw:drawSeismo }, pruzor:{ ui:uiPruzor, enter:camStart, leave:camStop },
+  kompas:{ ui:uiKompas, cv:'cK', draw:drawKompas } };
+const KEYOF = t => ({ seismo:'dilna', pruzor:'dilna', kompas:'dilna' })[t] || t;
+const LEGACY = { tma:'otocka', sklon:'otocka' };
 function fit(c){ const r = c.getBoundingClientRect(), W = Math.round(r.width*dpr), H = Math.round(r.height*dpr);
-  if (c.width !== W || c.height !== H){ c.width = W; c.height = H; } }
+  if (W && H && (c.width !== W || c.height !== H)){ c.width = W; c.height = H; } }
 let prevTab = null;
 function setTab(t){
-  if (!MODS[t]) t = 'kompas';
+  t = LEGACY[t] || t; if (!MODS[t]) t = 'otocka';
+  closeSet();
   if (prevTab && prevTab !== t && MODS[prevTab].leave) MODS[prevTab].leave();
   curTab = t; S.tab = t; saveS();
   document.querySelectorAll('.mod').forEach(m => m.classList.toggle('on', m.id === 'm-'+t));
-  document.querySelectorAll('.k').forEach(k => k.classList.toggle('on', k.dataset.m === t));
-  $('mname').textContent = 'PP-9 // '+$('m-'+t).dataset.name;
+  document.querySelectorAll('.k').forEach(k => k.classList.toggle('on', k.dataset.m === KEYOF(t)));
+  setT('mname', 'PP-9 // '+$('m-'+t).dataset.name);
   const s = $('scr'); s.classList.remove('flicker'); void s.offsetWidth; s.classList.add('flicker');
   if (prevTab !== t && booted && MODS[t].enter) MODS[t].enter();
   prevTab = t;
+  MODS[t].ui();
 }
 document.querySelectorAll('.k').forEach(k => k.onclick = () => { audioInit(); click(); setTab(k.dataset.m); });
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { audioInit(); click(); setTab(b.dataset.go); });
 function frame(){
   const m = MODS[curTab];
-  if (m.cv){ const c = $(m.cv); fit(c); m.draw(c, c.getContext('2d')); }
+  if (m.cv && !setOpen){ const c = $(m.cv); fit(c); m.draw(c, c.getContext('2d')); }
+  if (setOpen === 'sNav'){ const c = $('cNm'); fit(c); drawMap(c, c.getContext('2d')); }
   requestAnimationFrame(frame);
 }
 function tick(){
-  const d = new Date(); $('clk').textContent = hm(d)+':'+pad(d.getSeconds());
+  const d = new Date(); setT('clk', hm(d)+':'+pad(d.getSeconds()));
   otoTick();
   MODS[curTab].ui();
-  const p = performance.now(), live = (p - sen.lastOri < 3000) || (p - sen.lastMot < 3000);
-  const media = !!mic.stream || !!pz.stream;
+  const p = performance.now(), live = (p - sen.lastOri < 3000) || (p - sen.lastMot < 3000), media = !!mic.stream || !!pz.stream;
   $('ledP').className = 'on'; $('ledS').className = (live || media) ? 'on' : (booted ? 'am' : '');
   $('ledA').className = alarmOn ? 'rd' : (seis.armed || oto.start || hl.armed ? 'am' : '');
   $('fREC').className = nav.rec ? 'on' : ''; $('fOTO').className = otoAlarm() ? 'am' : (oto.start ? 'on' : '');
-  $('fDSP').className = wl ? 'on' : (wantWL ? '' : '');
-  const kl = (m, on) => document.querySelector('.k[data-m="'+m+'"]').classList.toggle('al', on);
-  kl('otocka', otoAlarm() || (!!oto.start && curTab !== 'otocka'));
-  kl('seismo', seis.armed && curTab !== 'seismo');
-  kl('navrat', nav.rec && curTab !== 'navrat');
-  kl('hluk', hl.armed && curTab !== 'hluk');
-  kl('signal', wh.on && curTab !== 'signal');
-  if (otoAlarm()) document.title = (d.getSeconds()%2 ? '▲ OTOČKA ▲' : 'SONDA // PP-9'); else document.title = 'SONDA // PP-9';
+  $('fDSP').className = wl ? 'on' : '';
+  const kk = KEYOF(curTab), kl = (m, on) => document.querySelector('.k[data-m="'+m+'"]').classList.toggle('al', on && kk !== m);
+  kl('otocka', otoAlarm() || !!oto.start); kl('navrat', nav.rec); kl('hluk', hl.armed); kl('signal', wh.on); kl('dilna', seis.armed);
+  if (otoAlarm()) document.querySelector('.k[data-m="otocka"]').classList.add('al');
+  document.title = otoAlarm() && d.getSeconds()%2 ? '▲ OTOČKA ▲' : 'SONDA // PP-9';
 }
 
 /* ---------- boot ---------- */
@@ -1162,8 +1205,7 @@ $('bootGo').onclick = activate;
 function bootFinish(){
   const el = $('bootTxt'); el.textContent += '\nAKTIVACE ČIDEL…';
   setTimeout(() => {
-    const p = performance.now();
-    const o = p - sen.lastOri < 2500, mo = p - sen.lastMot < 2500;
+    const p = performance.now(), o = p - sen.lastOri < 2500, mo = p - sen.lastMot < 2500;
     el.textContent += '\nGYRO / ORIENTACE ...... '+(o?'OK':'NENALEZENO')+'\nAKCELEROMETR .......... '+(mo?'OK':'NENALEZENO')+
       '\nKOMPAS ................ '+(sen.abs?'OK':'NENALEZENO')+'\nPODSVIT DISPLEJE ...... '+(wl?'DRŽÍM':'NEPODPOROVÁNO')+'\n\n> PŘÍSTROJ PŘIPRAVEN';
     setTimeout(() => { $('boot').style.display = 'none'; booted = true; beep(1400,.06); beep(1800,.08,.08);
@@ -1172,7 +1214,7 @@ function bootFinish(){
 }
 
 /* ---------- init ---------- */
-setTab(curTab);
+setTab(S.tab);
 if (nav.rec) gpsStart();
 setInterval(tick, 250); tick();
 requestAnimationFrame(frame);
