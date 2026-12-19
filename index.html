@@ -154,6 +154,38 @@ nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #lang{display:flex;border:1px solid #121309;border-radius:3px;overflow:hidden;background:#1d1f13;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,220,.1);cursor:pointer;padding:0;min-height:34px}
 #lang span{font:800 11px var(--mono);letter-spacing:.12em;color:#7d7a62;padding:9px 8px;display:flex;align-items:center}
 #lang span.on{color:#0a1a06;background:linear-gradient(180deg,#9dff7e,#4fcf33);box-shadow:0 0 8px rgba(110,255,80,.6)}
+
+.links{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:-2px}
+.links a,.links button{font:800 9px var(--mono);letter-spacing:.2em;color:#9f9a7c;text-decoration:none;background:none;border:0;padding:6px 8px;min-height:30px;display:flex;align-items:center;cursor:pointer;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.links i{font-style:normal;color:#6d6a52;font-size:9px}
+a.b{text-decoration:none;display:flex;align-items:center;justify-content:center}
+#permHelp > *{margin-bottom:7px}
+.perm{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1px solid var(--vdim);padding:9px 10px}
+.perm div b{display:block;font-size:13px;letter-spacing:.14em;color:var(--ph)}
+.perm div span{display:block;font-size:10px;letter-spacing:.06em;color:var(--ph2);margin-top:2px}
+.perm em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;grid-column:1/3}
+.perm .b{grid-row:1;grid-column:2;min-height:46px;padding:6px 14px;flex:0 0 auto}
+.perm em.ok{color:var(--ph)}.perm em.no{color:var(--red)}.perm em.q{color:var(--amb)}
+#info-btn{min-height:34px;min-width:34px;border:1px solid #121309;border-radius:3px;background:#1d1f13;color:#cfc8a2;font:800 15px var(--mono);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,220,.1);cursor:pointer;padding:0 6px}
+#inst{position:relative;border:1px solid #121309;border-radius:6px;padding:9px 11px;background:radial-gradient(ellipse at 50% 30%,#0a1a09,#020602 85%);
+  box-shadow:inset 0 0 14px rgba(0,0,0,.9);color:var(--ph);text-shadow:0 0 6px rgba(140,255,110,.4);display:flex;flex-direction:column;gap:6px}
+#inst .ih{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#inst .ih b{font-size:14px;letter-spacing:.16em;color:var(--amb)}
+#inst .ih button{font:700 11px var(--mono);letter-spacing:.1em;color:var(--ph2);background:none;border:1px solid var(--dim);border-radius:3px;min-height:36px;padding:0 10px}
+#inst .is,#info .sm{font-size:11px;line-height:1.4;color:var(--ph2)}
+#inst .ib{display:none;flex-direction:column;gap:6px}
+#inst ol,#info ol{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:4px}
+#inst li,#info li{counter-increment:st;font-size:12px;line-height:1.35;padding-left:26px;position:relative}
+#inst li::before,#info li::before{content:counter(st);position:absolute;left:0;top:0;width:18px;height:18px;border:1px solid var(--ph2);border-radius:50%;
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#info{position:absolute;inset:0;z-index:16;overflow-y:auto;padding:14px 14px 16px;display:flex;flex-direction:column;gap:9px;
+  background:radial-gradient(ellipse at 50% 40%,#0a1a09,#020602 80%)}
+#info .ihd{font-size:13px;letter-spacing:.2em;color:var(--amb);font-weight:700;border-bottom:1px solid var(--vdim);padding-bottom:6px}
+#info .lbl{margin-top:4px}
+#info .isub{font-size:11px;letter-spacing:.14em;color:var(--ph);font-weight:700;margin-top:2px}
+#info > .b,#info > .btns{flex:0 0 auto}
+@media (max-width:380px){.brand b{font-size:18px;letter-spacing:.24em}header{gap:7px;padding-left:22px;padding-right:22px}.leds{gap:6px}}
 footer{display:flex;align-items:center;justify-content:center;font:800 9px var(--mono);letter-spacing:.2em;color:#111;padding:4px 8px;
   border-radius:2px;background:repeating-linear-gradient(-45deg,#c9a227 0 9px,#18170f 9px 18px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
 footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
@@ -183,6 +215,23 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
 </head>
 <body>
 <div id="dev">
+  <div id="inst" style="display:none">
+    <div class="ih"><b id="instT">NAINSTALUJ SONDU</b><button id="instX">POZDĚJI</button></div>
+    <div class="is">IKONA NA PLOŠE TELEFONU, SPOUŠTĚNÍ NA CELOU OBRAZOVKU A FUNKCE I BEZ SIGNÁLU (OFFLINE).</div>
+    <div id="instA" class="ib">
+      <button class="b bb" id="instGo">▣ NAINSTALOVAT</button>
+      <ol id="instAman"><li>V CHROME OTEVŘI MENU ⋮ VPRAVO NAHOŘE.</li><li>ZVOL „INSTALOVAT APLIKACI“ NEBO „PŘIDAT NA PLOCHU“.</li><li>POTVRĎ A SPOUŠTĚJ SONDU Z IKONY NA PLOŠE.</li></ol>
+    </div>
+    <div id="instI" class="ib">
+      <ol><li>V SAFARI KLEPNI DOLE NA SDÍLET ⬆.</li><li>ZVOL „PŘIDAT NA PLOCHU“.</li><li>KLEPNI NA „PŘIDAT“.</li></ol>
+      <div class="is">SONDU PAK OTEVÍREJ Z IKONY NA PLOŠE, NE ZE SAFARI.</div>
+    </div>
+    <div id="instW" class="ib">
+      <div class="is amb">JSI VE VESTAVĚNÉM PROHLÍŽEČI APLIKACE. SONDA SE ODTUD NEDÁ NAINSTALOVAT – OTEVŘI JI V PROHLÍŽEČI.</div>
+      <ol><li>ANDROID: MENU ⋮ → „OTEVŘÍT V CHROME“.</li><li>IPHONE: MENU ··· → „OTEVŘÍT V SAFARI“.</li><li>NEBO ZKOPÍRUJ ODKAZ A VLOŽ HO DO PROHLÍŽEČE.</li></ol>
+      <button class="b" id="instCopy">ZKOPÍROVAT ODKAZ</button>
+    </div>
+  </div>
   <header>
     <i class="rv"></i><i class="rv"></i><i class="rv"></i><i class="rv"></i>
     <div class="brand"><b>SONDA</b><span>PP-6 · POLNÍ PŘÍSTROJ CO</span></div>
@@ -311,6 +360,24 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
       <div class="note">MAJÁK ZAVŘEŠ TLAČÍTKEM ZPĚT NEBO PODRŽENÍM DISPLEJE. IPHONE: V TICHÉM REŽIMU PÍŠŤALKA NEHRAJE.</div>
     </section>
 
+    <div id="info" style="display:none">
+      <div class="ihd">NASTAVENÍ – OPRÁVNĚNÍ</div>
+      <div class="sm">SONDA POTŘEBUJE PŘÍSTUP JEN K TOMU, CO POUŽÍVÁŠ. NIC NEODESÍLÁ A NIC NEUKLÁDÁ DO GALERIE.</div>
+      <div class="perm" data-p="camera"><div><b>KAMERA</b><span>PRŮZOR A DÁLKOMĚR</span></div><em></em><button class="b">POVOLIT</button></div>
+      <div class="perm" data-p="microphone"><div><b>MIKROFON</b><span>HLÍDAČ, ODPOSLECH, AUTO-STOP, OZVĚNA</span></div><em></em><button class="b">POVOLIT</button></div>
+      <div class="perm" data-p="geolocation"><div><b>POLOHA</b><span>ČAS DO TMY A GPS VCHODU</span></div><em></em><button class="b">POVOLIT</button></div>
+      <div class="perm" data-p="motion"><div><b>POHYB A ORIENTACE</b><span>KOMPAS, KROKOMĚR, SEISMO, DÁLKOMĚR</span></div><em></em><button class="b">POVOLIT</button></div>
+      <div id="permHelp" style="display:none">
+        <div class="isub">ZAKÁZANÉ OPRÁVNĚNÍ – JAK HO ZAPNOUT</div>
+        <div class="sm">KDYŽ JSI DŘÍV DAL „NEPOVOLIT“, PROHLÍŽEČ SE UŽ SÁM NEZEPTÁ. ZAPNI TO RUČNĚ:</div>
+        <ol id="helpA"><li>SONDA Z IKONY: PODRŽ IKONU → INFORMACE O APLIKACI → OPRÁVNĚNÍ.</li><li>V CHROME: KLEPNI NA ZÁMEK VLEVO OD ADRESY → OPRÁVNĚNÍ.</li><li>ZAPNI KAMERU, MIKROFON NEBO POLOHU A SONDU ZNOVU OTEVŘI.</li></ol>
+        <ol id="helpI"><li>OTEVŘI NASTAVENÍ TELEFONU → APPKY → SAFARI.</li><li>V ČÁSTI „NASTAVENÍ WEBŮ“ ZVOL KAMERA, MIKROFON NEBO POLOHA → „POVOLIT“ ČI „ZEPTAT SE“.</li><li>SONDU ÚPLNĚ ZAVŘI A ZNOVU OTEVŘI.</li></ol>
+      </div>
+      <div class="isub">NÁVOD A PREZENTACE (PDF)</div>
+      <div class="btns"><a class="b" id="lnkN" href="navod-cz.pdf" target="_blank" rel="noopener">NÁVOD</a><a class="b" id="lnkP" href="prezentace-cz.pdf" target="_blank" rel="noopener">PREZENTACE</a></div>
+      <div class="sm">FUNGUJÍ I OFFLINE, KDYŽ JE SONDA NAINSTALOVANÁ.</div>
+      <button class="b bb" id="infoX">[ ZAVŘÍT ]</button>
+    </div>
     <div id="boot"><pre id="bootTxt"></pre><button class="b" id="bootGo" style="visibility:hidden">[ ZAPNOUT PŘÍSTROJ ]</button></div>
   </div></div>
 
@@ -323,6 +390,7 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
     <button class="k" data-m="signal">SIGNÁL<small>SVĚTLO · SOS</small></button>
   </nav>
   <footer><span>NEOTVÍRAT · OBSLUHA DLE PŘEDPISU CO-6</span></footer>
+  <div class="links"><button id="lnkS">NASTAVENÍ</button><i>·</i><button id="lnkI">INSTALACE</button></div>
   <div class="stamp">VYROBENO V D6 // ODDĚLENÍ TAJNÝCH SPISŮ</div>
 </div>
 <div id="ovl"><div id="ovlC"></div><div id="ovlUI"><input type="range" id="ovlR" min="4" max="100" value="40"><button id="ovlX">ZPĚT</button></div></div>
@@ -352,6 +420,73 @@ let LANG = (() => { try { const v = localStorage.getItem('sonda.lang'); if (v) r
   const l = (navigator.language || '').toLowerCase(); return l.startsWith('cs') || l.startsWith('sk') ? 'cs' : 'en'; })();
 const EXACT = { NAP:'PWR', POP:'ALM', OTO:'TRN', SEN:'SEN', BOD:'MARK', MAPA:'MAP', OK:'OK' };
 const PH = [
+["NÁVOD A PREZENTACE (PDF)","MANUAL AND PRESENTATION (PDF)"],
+["FUNGUJÍ I OFFLINE, KDYŽ JE SONDA NAINSTALOVANÁ.","THEY WORK OFFLINE TOO ONCE SONDA IS INSTALLED."],
+["NASTAVENÍ – OPRÁVNĚNÍ","SETTINGS – PERMISSIONS"],
+["SONDA POTŘEBUJE PŘÍSTUP JEN K TOMU, CO POUŽÍVÁŠ. NIC NEODESÍLÁ A NIC NEUKLÁDÁ DO GALERIE.","SONDA ONLY NEEDS ACCESS TO WHAT YOU USE. IT SENDS NOTHING AND SAVES NOTHING TO THE GALLERY."],
+["HLÍDAČ, ODPOSLECH, AUTO-STOP, OZVĚNA","GUARD, LISTEN, AUTO-STOP, ECHO"],
+["PRŮZOR A DÁLKOMĚR","SCOPE AND RANGEFINDER"],
+["ČAS DO TMY A GPS VCHODU","TIME TO DARK AND ENTRANCE GPS"],
+["POHYB A ORIENTACE","MOTION AND ORIENTATION"],
+["KOMPAS, KROKOMĚR, SEISMO, DÁLKOMĚR","COMPASS, STEP COUNTER, SEISMO, RANGEFINDER"],
+["POLOHA","LOCATION"],
+["POVOLIT","ALLOW"],
+["ZAKÁZANÉ OPRÁVNĚNÍ – JAK HO ZAPNOUT","BLOCKED PERMISSION – HOW TO TURN IT ON"],
+["KDYŽ JSI DŘÍV DAL „NEPOVOLIT“, PROHLÍŽEČ SE UŽ SÁM NEZEPTÁ. ZAPNI TO RUČNĚ:","IF YOU TAPPED “DON’T ALLOW” BEFORE, THE BROWSER WON’T ASK AGAIN. TURN IT ON MANUALLY:"],
+["SONDA Z IKONY: PODRŽ IKONU → INFORMACE O APLIKACI → OPRÁVNĚNÍ.","SONDA FROM THE ICON: HOLD THE ICON → APP INFO → PERMISSIONS."],
+["V CHROME: KLEPNI NA ZÁMEK VLEVO OD ADRESY → OPRÁVNĚNÍ.","IN CHROME: TAP THE LOCK LEFT OF THE ADDRESS → PERMISSIONS."],
+["ZAPNI KAMERU, MIKROFON NEBO POLOHU A SONDU ZNOVU OTEVŘI.","TURN ON CAMERA, MICROPHONE OR LOCATION AND REOPEN SONDA."],
+["OTEVŘI NASTAVENÍ TELEFONU → APPKY → SAFARI.","OPEN PHONE SETTINGS → APPS → SAFARI."],
+["V ČÁSTI „NASTAVENÍ WEBŮ“ ZVOL KAMERA, MIKROFON NEBO POLOHA → „POVOLIT“ ČI „ZEPTAT SE“.","UNDER “SETTINGS FOR WEBSITES” CHOOSE CAMERA, MICROPHONE OR LOCATION → “ALLOW” OR “ASK”."],
+["SONDU ÚPLNĚ ZAVŘI A ZNOVU OTEVŘI.","FULLY CLOSE SONDA AND OPEN IT AGAIN."],
+["✓ POVOLENO","✓ ALLOWED"],
+["✗ ZAKÁZÁNO – VIZ NÁVOD NÍŽE","✗ BLOCKED – SEE STEPS BELOW"],
+["? ZATÍM NEPOVOLENO","? NOT ALLOWED YET"],
+["? STAV NEZNÁMÝ – KLEPNI NA POVOLIT","? STATUS UNKNOWN – TAP ALLOW"],
+["✗ TENTO PROHLÍŽEČ NEPODPORUJE","✗ NOT SUPPORTED BY THIS BROWSER"],
+["✗ TELEFON NEPOSÍLÁ DATA ZE SENZORŮ","✗ PHONE SENDS NO SENSOR DATA"],
+["✗ NEPODAŘILO SE – ZKUS ZNOVU","✗ FAILED – TRY AGAIN"],
+["NASTAVENÍ","SETTINGS"],
+["SONDA JE UŽ NAINSTALOVANÁ – SPOUŠTÍŠ JI Z IKONY.","SONDA IS ALREADY INSTALLED – YOU RUN IT FROM THE ICON."],
+["PREZENTACE","PRESENTATION"],["INSTALACE","INSTALL"],["NÁVOD","MANUAL"],
+["NAINSTALUJ SONDU","INSTALL SONDA"],
+["POZDĚJI","LATER"],
+["IKONA NA PLOŠE TELEFONU, SPOUŠTĚNÍ NA CELOU OBRAZOVKU A FUNKCE I BEZ SIGNÁLU (OFFLINE).","ICON ON YOUR HOME SCREEN, FULL-SCREEN LAUNCH AND IT WORKS WITHOUT SIGNAL (OFFLINE)."],
+["▣ NAINSTALOVAT","▣ INSTALL"],
+["V CHROME OTEVŘI MENU ⋮ VPRAVO NAHOŘE.","IN CHROME OPEN THE ⋮ MENU AT THE TOP RIGHT."],
+["ZVOL „INSTALOVAT APLIKACI“ NEBO „PŘIDAT NA PLOCHU“.","CHOOSE “INSTALL APP” OR “ADD TO HOME SCREEN”."],
+["POTVRĎ A SPOUŠTĚJ SONDU Z IKONY NA PLOŠE.","CONFIRM AND START SONDA FROM THE HOME SCREEN ICON."],
+["V SAFARI KLEPNI DOLE NA SDÍLET ⬆.","IN SAFARI TAP SHARE ⬆ AT THE BOTTOM."],
+["ZVOL „PŘIDAT NA PLOCHU“.","CHOOSE “ADD TO HOME SCREEN”."],
+["KLEPNI NA „PŘIDAT“.","TAP “ADD”."],
+["SONDU PAK OTEVÍREJ Z IKONY NA PLOŠE, NE ZE SAFARI.","THEN OPEN SONDA FROM THE HOME SCREEN ICON, NOT FROM SAFARI."],
+["JSI VE VESTAVĚNÉM PROHLÍŽEČI APLIKACE. SONDA SE ODTUD NEDÁ NAINSTALOVAT – OTEVŘI JI V PROHLÍŽEČI.","YOU ARE IN AN APP’S BUILT-IN BROWSER. SONDA CANNOT BE INSTALLED FROM HERE – OPEN IT IN A BROWSER."],
+["ANDROID: MENU ⋮ → „OTEVŘÍT V CHROME“.","ANDROID: MENU ⋮ → “OPEN IN CHROME”."],
+["IPHONE: MENU ··· → „OTEVŘÍT V SAFARI“.","IPHONE: MENU ··· → “OPEN IN SAFARI”."],
+["NEBO ZKOPÍRUJ ODKAZ A VLOŽ HO DO PROHLÍŽEČE.","OR COPY THE LINK AND PASTE IT INTO A BROWSER."],
+["ZKOPÍROVAT ODKAZ NA SONDU","COPY LINK TO SONDA"],
+["ZKOPÍROVAT ODKAZ","COPY LINK"],
+["ODKAZ ZKOPÍROVÁN ✓","LINK COPIED ✓"],
+["ZKOPÍRUJ ODKAZ:","COPY THE LINK:"],
+["OTEVŘÍT V PROHLÍŽEČI","OPEN IN BROWSER"],
+["NASTAVENÍ A INFO","SETTINGS & INFO"],
+["JAZYK","LANGUAGE"],
+["INSTALACE DO TELEFONU","INSTALL ON YOUR PHONE"],
+["OTEVŘI MENU ⋮ VPRAVO NAHOŘE.","OPEN THE ⋮ MENU AT THE TOP RIGHT."],
+["KLEPNI DOLE NA SDÍLET ⬆.","TAP SHARE ⬆ AT THE BOTTOM."],
+["KLEPNI NA „PŘIDAT“ A OTEVÍREJ SONDU Z IKONY.","TAP “ADD” AND OPEN SONDA FROM THE ICON."],
+["VE VESTAVĚNÉM PROHLÍŽEČI INSTALACE NEJDE.","INSTALLING DOES NOT WORK IN A BUILT-IN BROWSER."],
+["ANDROID: ⋮ → „OTEVŘÍT V CHROME“. IPHONE: ··· → „OTEVŘÍT V SAFARI“.","ANDROID: ⋮ → “OPEN IN CHROME”. IPHONE: ··· → “OPEN IN SAFARI”."],
+["PAK POSTUPUJ PODLE NÁVODU VÝŠE.","THEN FOLLOW THE STEPS ABOVE."],
+["SOUKROMÍ","PRIVACY"],
+["SONDA NIC NEODESÍLÁ A NEMÁ ŽÁDNÝ ÚČET. TRASA, ČASOVAČ A NASTAVENÍ ZŮSTÁVAJÍ JEN V TELEFONU. KAMERA A MIKROFON SE ZAPÍNAJÍ JEN V MODULU, KTERÝ JE POTŘEBUJE, A NIC SE NEUKLÁDÁ DO GALERIE.","SONDA SENDS NOTHING AND HAS NO ACCOUNT. ROUTE, TIMER AND SETTINGS STAY ON YOUR PHONE ONLY. CAMERA AND MIC TURN ON ONLY IN THE MODULE THAT NEEDS THEM, AND NOTHING IS SAVED TO THE GALLERY."],
+["UPOZORNĚNÍ","NOTICE"],
+["SONDA JE POMŮCKA, NE MĚŘIDLO. NENAHRAZUJE ODBORNÍKY ANI IZS. V NOUZI VOLEJ 112.","SONDA IS AN AID, NOT A MEASURING INSTRUMENT. IT DOES NOT REPLACE PROFESSIONALS OR EMERGENCY SERVICES. IN AN EMERGENCY CALL 112."],
+["[ ZAVŘÍT ]","[ CLOSE ]"],
+["STAV: SONDA JE NAINSTALOVANÁ A BĚŽÍ Z IKONY.","STATUS: SONDA IS INSTALLED AND RUNS FROM THE ICON."],
+["STAV: VESTAVĚNÝ PROHLÍŽEČ – OTEVŘI SONDU V CHROME NEBO SAFARI.","STATUS: BUILT-IN BROWSER – OPEN SONDA IN CHROME OR SAFARI."],
+["STAV: SONDA BĚŽÍ V PROHLÍŽEČI – NAINSTALUJ JI PODLE KROKŮ NÍŽE.","STATUS: SONDA RUNS IN THE BROWSER – INSTALL IT WITH THE STEPS BELOW."],
+["SONDA // PP-6 · VERZE 7 · VYROBENO V D6","SONDA // PP-6 · VERSION 7 · MADE IN D6"],
 ['IPHONE: V TICHÉM REŽIMU ALARM NEHRAJE. NECH DISPLEJ ZAPNUTÝ.','IPHONE: NO ALARM SOUND IN SILENT MODE. KEEP THE SCREEN ON.'],
 ['MAJÁK ZAVŘEŠ TLAČÍTKEM ZPĚT NEBO PODRŽENÍM DISPLEJE. IPHONE: V TICHÉM REŽIMU PÍŠŤALKA NEHRAJE.','CLOSE THE BEACON WITH BACK OR BY HOLDING THE SCREEN. IPHONE: NO WHISTLE IN SILENT MODE.'],
 ['PŘILOŽ TELEFON ZADNÍ STRANOU KE ZDI A NEHÝBEJ. POSLECH JEN SE SLUCHÁTKY – BEZ NICH TO PÍSKÁ.','PRESS THE BACK OF THE PHONE TO THE WALL AND KEEP STILL. LISTEN WITH HEADPHONES ONLY – OTHERWISE IT SQUEALS.'],
@@ -1258,6 +1393,92 @@ function drawPruzor(){
   }
 }
 
+
+/* ---------- INSTALACE + INFO ---------- */
+const UA = navigator.userAgent || '';
+const isIOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(UA);
+const isMobile = isIOS || isAndroid;
+const inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|TikTok|musical_ly|Bytedance|Snapchat|Twitter|Pinterest/i.test(UA);
+const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+let bip = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; instUpdate(); });
+addEventListener('appinstalled', () => { bip = null; store('instDone', true); instUpdate(); });
+function instMode(){ if (inApp) return 'w'; if (isIOS) return 'i'; return 'a'; }
+function instUpdate(){
+  const show = instForce || (isMobile && !standalone() && !load('instLater', false) && !load('instDone', false));
+  $('inst').style.display = show ? 'flex' : 'none';
+  const m = instMode();
+  ['A','I','W'].forEach(k => { $('inst'+k).style.display = m === k.toLowerCase() ? 'flex' : 'none'; });
+  $('instGo').style.display = bip ? '' : 'none'; $('instAman').style.display = bip ? 'none' : 'flex';
+  setT('instT', m === 'w' ? 'OTEVŘÍT V PROHLÍŽEČI' : 'NAINSTALUJ SONDU');
+}
+async function doInstall(){ if (!bip) return; bip.prompt(); try { const r = await bip.userChoice; if (r && r.outcome === 'accepted') store('instDone', true); } catch(e){} bip = null; instUpdate(); }
+$('instGo').onclick = doInstall;
+let instForce = false;
+$('instX').onclick = () => { store('instLater', true); instForce = false; instUpdate(); };
+$('lnkI').onclick = () => { audioInit(); click();
+  if (standalone()){ alert(tr('SONDA JE UŽ NAINSTALOVANÁ – SPOUŠTÍŠ JI Z IKONY.')); return; }
+  instForce = true; instUpdate(); scrollTo(0,0); };
+const PERMS = {};
+async function permState(p){
+  if (p === 'motion'){
+    const needs = (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function');
+    if (!needs) return (performance.now() - sen.lastOri < 3000 || performance.now() - sen.lastMot < 3000) ? 'granted' : 'nofeed';
+    return PERMS.motion || ((performance.now() - sen.lastOri < 3000) ? 'granted' : 'prompt');
+  }
+  if (p === 'geolocation' && !navigator.geolocation) return 'unsupported';
+  if ((p === 'camera' || p === 'microphone') && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return 'unsupported';
+  try { const r = await navigator.permissions.query({ name:p }); return r.state; } catch(e){ return PERMS[p] || 'unknown'; }
+}
+async function permAsk(p){
+  audioInit();
+  try {
+    if (p === 'camera' || p === 'microphone'){
+      const st = await navigator.mediaDevices.getUserMedia(p === 'camera' ? { video:true } : { audio:true });
+      st.getTracks().forEach(t => t.stop()); PERMS[p] = 'granted';
+    } else if (p === 'geolocation'){
+      await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(pp => { S.pos = { lat:pp.coords.latitude, lon:pp.coords.longitude, t:Date.now() }; saveS(); res(); }, rej, { timeout:15000, maximumAge:600000 }));
+      PERMS[p] = 'granted';
+    } else if (p === 'motion'){
+      const reqs = [];
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') reqs.push(DeviceOrientationEvent.requestPermission());
+      if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') reqs.push(DeviceMotionEvent.requestPermission());
+      const r = await Promise.all(reqs); PERMS.motion = r.every(x => x === 'granted') ? 'granted' : 'denied';
+    }
+    beep(1300,.06);
+  } catch(e){ const n = e && (e.name || e.code); PERMS[p] = (n === 'NotAllowedError' || n === 'SecurityError' || n === 1) ? 'denied' : 'error'; beep(500,.1); }
+  permUi();
+}
+const PTXT = { granted:'✓ POVOLENO', denied:'✗ ZAKÁZÁNO – VIZ NÁVOD NÍŽE', prompt:'? ZATÍM NEPOVOLENO', unknown:'? STAV NEZNÁMÝ – KLEPNI NA POVOLIT',
+  unsupported:'✗ TENTO PROHLÍŽEČ NEPODPORUJE', nofeed:'✗ TELEFON NEPOSÍLÁ DATA ZE SENZORŮ', error:'✗ NEPODAŘILO SE – ZKUS ZNOVU' };
+async function permUi(){
+  let anyDenied = false;
+  for (const row of document.querySelectorAll('.perm')){
+    const p = row.dataset.p, s = await permState(p), em = row.querySelector('em'), bt = row.querySelector('.b');
+    const txt = tr(PTXT[s] || PTXT.unknown); if (em.textContent !== txt) em.textContent = txt;
+    em.className = s === 'granted' ? 'ok' : (s === 'denied' || s === 'unsupported' || s === 'nofeed' || s === 'error') ? 'no' : 'q';
+    bt.style.display = (s === 'granted' || s === 'unsupported' || (p === 'motion' && s === 'nofeed')) ? 'none' : '';
+    if (s === 'denied') anyDenied = true;
+  }
+  $('permHelp').style.display = anyDenied ? 'block' : 'none';
+  $('helpA').style.display = isIOS ? 'none' : 'block'; $('helpI').style.display = isIOS ? 'block' : 'none';
+}
+document.querySelectorAll('.perm .b').forEach(b => b.onclick = () => { click(); permAsk(b.closest('.perm').dataset.p); });
+function linksUi(){ $('lnkN').href = LANG === 'cs' ? 'navod-cz.pdf' : 'navod-en.pdf'; $('lnkP').href = LANG === 'cs' ? 'prezentace-cz.pdf' : 'prezentace-en.pdf'; }
+$('lnkN').onclick = $('lnkP').onclick = () => click();
+$('lnkS').onclick = () => { linksUi(); audioInit(); click(); $('info').style.display = 'flex'; $('info').scrollTop = 0; permUi(); };
+$('infoX').onclick = () => { click(); $('info').style.display = 'none'; };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && $('info').style.display !== 'none') permUi(); });
+async function copyLink(btn){
+  const url = location.origin + location.pathname; let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; } catch(e){}
+  if (!ok){ try { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch(e){} }
+  if (!ok) prompt(tr('ZKOPÍRUJ ODKAZ:'), url);
+  const old = btn._cz || btn.textContent; btn._cz = old; btn.textContent = tr(ok ? 'ODKAZ ZKOPÍROVÁN ✓' : old); setTimeout(() => { btn.textContent = tr(old); }, 2000);
+}
+$('instCopy').onclick = e => copyLink(e.currentTarget);
+
 /* ---------- moduly / klávesy ---------- */
 let curTab = 'vstup', dpr = Math.min(2, window.devicePixelRatio || 1);
 const MODS = {
@@ -1337,7 +1558,8 @@ function bootFinish(){
   }, 1200);
 }
 i18nInit(); applyLang();
-$('lang').onclick = () => { audioInit(); click(); setLang(LANG === 'cs' ? 'en' : 'cs'); };
+$('lang').onclick = () => { audioInit(); click(); setLang(LANG === 'cs' ? 'en' : 'cs'); instUpdate(); linksUi(); if ($('info').style.display !== 'none') permUi(); };
+instUpdate(); linksUi();
 if (nav.rec && !oto.start){ nav.rec = false; saveNav(); }
 setTab(S.tab);
 if (nav.rec) gpsStart();

@@ -21,6 +21,17 @@ HLOUBKA   SIGNÁL
   - **OZVĚNA**: telefon 3× pípne (chirp 1,5–6 kHz) a změří ozvěnu od stěny nebo dna, 5–150 m. Ukáže vzdálenost, shodu 3 měření a echogram. Hlasitost na maximum.
 - **SIGNÁL** – červené světlo, maják (SOS / pomalý / rychlý, červená / bílá), píšťalka 3 kHz (spuštění podržením 1,5 s).
 
+## Instalace
+- V mobilním prohlížeči se nahoře ukáže panel **NAINSTALUJ SONDU** (EN *INSTALL SONDA*):
+  - Android + Chrome: tlačítko **▣ NAINSTALOVAT** (systémová instalace), jinak kroky ⋮ → „Instalovat aplikaci“ / „Přidat na plochu“.
+  - iPhone + Safari: Sdílet ⬆ → „Přidat na plochu“ → „Přidat“.
+  - Instagram / Facebook / Messenger: **OTEVŘÍT V PROHLÍŽEČI** + tlačítko **ZKOPÍROVAT ODKAZ**.
+- **POZDĚJI** panel schová natrvalo. Po instalaci (spuštění z ikony) ani na PC se panel neukazuje.
+- Dole nad nápisem „VYROBENO V D6“ je řádek **NASTAVENÍ · INSTALACE**.
+- **NASTAVENÍ** = oprávnění: kamera, mikrofon, poloha, pohyb a orientace. U každého stav a tlačítko POVOLIT. Když je něco zakázané, ukáže se postup pro Android nebo iPhone.
+- V NASTAVENÍ jsou i tlačítka **NÁVOD** a **PREZENTACE** (PDF v jazyce appky: navod-cz.pdf, navod-en.pdf, prezentace-cz.pdf, prezentace-en.pdf). Service worker je ukládá do cache, takže fungují offline.
+- **INSTALACE** znovu ukáže instalační panel.
+
 ## Jazyk CZ / EN
 Appka naběhne v jazyce telefonu (čeština nebo slovenština = CZ, cokoliv jiného = EN). Přepínač **CZ | EN** v hlavičce přístroje to kdykoliv změní a volba se uloží.
 
@@ -34,4 +45,4 @@ Appka naběhne v jazyce telefonu (čeština nebo slovenština = CZ, cokoliv jin�
 Trasa, časovač a nastavení zůstávají v telefonu (localStorage, klíče `sonda.*`) i po aktualizaci.
 
 ## Úpravy
-Po změně souborů zvyš verzi v `sw.js` (`sonda-v6` → `sonda-v7`), jinak telefon drží starou verzi z cache.
+Po změně souborů zvyš verzi v `sw.js` (teď `sonda-v10` → příště `sonda-v11`), jinak telefon drží starou verzi z cache.
