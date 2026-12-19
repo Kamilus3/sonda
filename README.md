@@ -1,36 +1,30 @@
-# SONDA // PP-9
+# SONDA // PP-6
 
 Polní přístroj na urbex. Běží celý v telefonu, offline, bez serveru. Nic se nikam neposílá, nic se neukládá do galerie.
 
-## Ovládání – 6 kláves
+## Klávesy
 ```
-OTOČKA   NÁVRAT
-SIGNÁL   HLUK
-HLOUBKA  DÍLNA
+VSTUP     KOMPAS
+PRŮZOR    SEISMO
+HLOUBKA   SIGNÁL
 ```
-V každém modulu jsou 2–3 velká tlačítka. Vedlejší nastavení je pod **[ NASTAVENÍ ]**.
 
-- **OTOČKA** – nahoře čas do tmy (západ, konec soumraku), pod tím limit uvnitř. START U VCHODU, DLE TMY navrhne limit. 5 min předem varování, pak siréna. V nastavení: limit, časy světla, GPS poloha.
-- **NÁVRAT** – START u vchodu. Kroky + kompas = navigace zpět bez GPS. Velká šipka na kompasu míří ke vchodu, pod tím pokyn (OTOČ VPRAVO…). ZAMKNOUT AZIMUT. V nastavení: mapa trasy, délka kroku, GPS, smazání trasy. V betonu a u oceli kompas ujíždí.
-- **SIGNÁL** – červené světlo pro noční vidění, optický maják, píšťalka 3 kHz (spuštění podržením 1,5 s). V nastavení: barva a režim majáku, režim píšťalky.
-- **HLUK** – mikrofon: orientační dB, pásma NÍZKÉ / HLAS-KROKY, hlídání (ODJISTIT), TICHÝ POHYB. V nastavení: práh, AUTO PRÁH.
-- **HLOUBKA** – ŠACHTA: hloubka pádem kamene s korekcí rychlosti zvuku. VZDÁLENOST: záblesk → zvuk. V nastavení: AUTO-STOP mikrofonem.
-- **DÍLNA** – SEISMO (otřesy, hlídání), PRŮZOR (kamera), KOMPAS (samostatný azimut, dílce).
-
-## PRŮZOR
-- Živý obraz přímo z kamery, bez CRT efektu přes video. Rozlišení 1920×1080, když ho kamera dá.
-- ZOOM: opravdový zoom kamery, kde ho telefon podporuje (Android Chrome), jinak digitální výřez max 2×.
-- Průběžné ostření a SVÍTILNA tam, kde je kamera nabízí (Android). Na iPhonu se tlačítko svítilny nezobrazí.
-- ZÁBĚR ZA 3 s zmrazí snímek jen v paměti, ŽIVĚ ho smaže. Filtry NORMÁL / ZELENÁ / JANTAR / INVERZE v nastavení.
+- **VSTUP** – nahoře čas do tmy. U vchodu jedno **[ VSTUP ]**: spustí časovač otočky, záznam cesty zpět a uloží GPS vchodu. Limit −5 / +5 / DLE TMY. 5 min předem varování, pak siréna (BERU NA VĚDOMÍ). Výpravu ukončíš podržením 1,5 s.
+- **KOMPAS** – bez výpravy normální kompas (azimut, světové strany, dílce, zamknutí azimutu). Po VSTUPU velká šipka a vzdálenost ke vchodu, BOD, MAPA trasy, KROK 0,65–0,80 m. V betonu a u oceli kompas ujíždí.
+- **PRŮZOR** – kamera bez CRT efektu. ZÁBĚR ZA 3 s (zmrazí jen v paměti), FILTR (normál / zelená / jantar / inverze), ZOOM (opravdový kde jde, jinak max 2×), SVÍTILNA (jen kde ji prohlížeč ovládá – Android).
+  - **DÁLKOMĚR**: NÁKLON – křížem na patu cíle na zemi, výška očí 1,4–1,8 m, do 30 m. DÍLCE – čárami obejmi věc známé velikosti (dveře, člověk, patro, auto), jednou zkalibruj na dveřích v 5 m.
+- **SEISMO** – graf otřesů. **[ HLÍDAT ]**: 5 s na položení a odchod, 3 s měří ticho, pak poplach při otřesu nebo zvuku. CITLIVOST nízká / střední / vysoká. Zajistíš podržením 1,5 s.
+- **HLOUBKA** – hloubka šachty pádem kamene s korekcí rychlosti zvuku. START / DOPAD, AUTO-STOP mikrofonem.
+- **SIGNÁL** – červené světlo, maják (SOS / pomalý / rychlý, červená / bílá), píšťalka 3 kHz (spuštění podržením 1,5 s).
 
 ## Omezení (prohlížeč)
 - Zamčený displej nebo appka v pozadí = senzory, mikrofon i časovače stojí. Přístroj drží displej rozsvícený (DSP).
-- iPhone: v tichém režimu nehrají alarmy ani píšťalka a nevibruje. Při zapnutém mikrofonu může být zvuk tišší.
-- dB v HLUKU jsou orientační. HLOUBKA ručně: chyba reakce ~0,2 s.
+- iPhone: v tichém režimu nehrají alarmy ani píšťalka a nevibruje. Svítilnu a opravdový zoom ovládá jen Android Chrome.
+- Dálkoměr i krokoměr jsou odhady. Hlídač se sirénou uslyšíš jen v doslechu.
 - Žádný nástroj nenahradí čelovku, zálohu světla a parťáka.
 
 ## Data
-Trasa, časovač a nastavení se ukládají v telefonu (localStorage, klíče `sonda.*`) a přecházejí mezi verzemi.
+Trasa, časovač a nastavení zůstávají v telefonu (localStorage, klíče `sonda.*`) i po aktualizaci.
 
 ## Úpravy
-Po změně souborů zvyš verzi v `sw.js` (`sonda-v3` → `sonda-v4`), jinak telefon drží starou verzi z cache.
+Po změně souborů zvyš verzi v `sw.js` (`sonda-v4` → `sonda-v5`), jinak telefon drží starou verzi z cache.

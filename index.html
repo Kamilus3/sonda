@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SONDA // PP-9</title>
+<title>SONDA // PP-6</title>
 <meta name="theme-color" content="#23251a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -93,11 +93,12 @@ header .rv:nth-of-type(3){left:7px;bottom:6px}header .rv:nth-of-type(4){right:7p
 .btns{display:flex;gap:7px}
 .b{flex:1 1 0;min-width:0;min-height:50px;padding:8px 6px;font:700 12px var(--mono);letter-spacing:.1em;color:var(--ph);
   background:rgba(140,255,110,.05);border:1.5px solid var(--dim);border-radius:3px;text-shadow:inherit;cursor:pointer;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
+  white-space:normal;line-height:1.2;overflow:hidden;touch-action:manipulation}
+.btns .bb{font-size:14px;letter-spacing:.08em}
 .b:active,.b.act{background:var(--ph);color:#041004;text-shadow:none}
 .b.warn{border-color:var(--amb);color:var(--amb)}.b.warn:active,.b.warn.act{background:var(--amb);color:#140b00}
 .bb{min-height:62px;font-size:16px;letter-spacing:.14em}
-.mod > .b,.setp > .b,.mod > .btns,.setp > .btns{flex:0 0 auto}
+.mod > .b,.mod > .btns,.mod > .hold{flex:0 0 auto}
 .b.set{flex:0 0 auto;padding:8px 14px;color:var(--ph2);border-color:var(--vdim)}
 .kv{display:flex;justify-content:space-between;gap:6px;font-size:13px;border-bottom:1px dotted var(--vdim);padding:3px 0}
 .kv b{color:var(--ph)}.kv span{color:var(--ph2)}
@@ -110,25 +111,21 @@ header .rv:nth-of-type(3){left:7px;bottom:6px}header .rv:nth-of-type(4){right:7p
 .sp{flex:1}
 .hr{border-top:1px solid var(--vdim)}
 
-/* settings panel */
-.setp{position:absolute;left:0;right:0;top:29px;bottom:0;z-index:12;display:none;flex-direction:column;gap:9px;
-  padding:10px 12px 12px;overflow-y:auto;background:radial-gradient(ellipse at 50% 40%,#0a1a09,#020602 80%)}
-.setp.on{display:flex}
-.setp h3{font-size:11px;letter-spacing:.2em;color:var(--amb);font-weight:700;border-bottom:1px solid var(--vdim);padding-bottom:5px}
-.setp .sub{font-size:10px;letter-spacing:.18em;color:var(--ph2);margin-top:3px}
 
-/* menu (dilna) */
-.menu .b{text-align:left;padding:10px 16px;white-space:normal}
-.menu .b small{display:block;font-size:10px;letter-spacing:.08em;font-weight:400;opacity:.8;margin-top:3px}
 
 /* pruzor: video above CRT overlay */
 .vwrap{position:relative;z-index:21;flex:1;min-height:0;border:1px solid var(--dim);overflow:hidden;background:#000;touch-action:none}
-.vwrap video,.vwrap canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
-.vwrap canvas{display:none}
-.vwrap.frz canvas{display:block}.vwrap.frz video{visibility:hidden}
-.vwrap.f-zelena video,.vwrap.f-zelena canvas{filter:grayscale(1) sepia(1) hue-rotate(55deg) saturate(1.8) brightness(1.2) contrast(1.15)}
-.vwrap.f-jantar video,.vwrap.f-jantar canvas{filter:grayscale(1) sepia(1) saturate(1.6) brightness(1.1) contrast(1.15)}
-.vwrap.f-inverze video,.vwrap.f-inverze canvas{filter:grayscale(1) invert(1) contrast(1.5)}
+.vwrap video,#pFrz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+#pFrz{display:none}
+.vwrap.frz #pFrz{display:block}.vwrap.frz video{visibility:hidden}
+#pOv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.vwrap.rng #pOv{display:block}
+#pRng{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:40px;font-weight:700;color:#ffb326;text-shadow:0 0 6px #000,0 0 14px rgba(255,180,40,.7);pointer-events:none;display:none}
+#pRng small{display:block;font-size:11px;letter-spacing:.12em;color:#fff;text-shadow:0 0 3px #000}
+.vwrap.rng #pRng{display:block}
+.vwrap.f-zelena video,.vwrap.f-zelena #pFrz{filter:grayscale(1) sepia(1) hue-rotate(55deg) saturate(1.8) brightness(1.2) contrast(1.15)}
+.vwrap.f-jantar video,.vwrap.f-jantar #pFrz{filter:grayscale(1) sepia(1) saturate(1.6) brightness(1.1) contrast(1.15)}
+.vwrap.f-inverze video,.vwrap.f-inverze #pFrz{filter:grayscale(1) invert(1) contrast(1.5)}
 #pCnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:700;
   color:var(--amb);text-shadow:0 0 18px rgba(255,180,40,.8);pointer-events:none;opacity:.7}
 #pMsg{position:absolute;left:12px;right:12px;top:38%;text-align:center;font-size:13px;line-height:1.5;color:var(--amb);pointer-events:none}
@@ -143,7 +140,7 @@ header .rv:nth-of-type(3){left:7px;bottom:6px}header .rv:nth-of-type(4){right:7p
 
 /* keys 2x3 */
 nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.k{position:relative;min-height:62px;padding:10px 6px 8px 22px;border-radius:5px;cursor:pointer;touch-action:manipulation;
+.k{position:relative;min-height:64px;padding:10px 6px 8px 22px;border-radius:5px;cursor:pointer;touch-action:manipulation;
   font:800 16px var(--mono);letter-spacing:.16em;color:var(--paint);
   background:linear-gradient(180deg,#5b5d3f,#3a3c27 55%,#2c2e1d);border:1px solid #121309;
   box-shadow:inset 0 1px 0 rgba(255,255,220,.18),inset 0 -2px 0 rgba(0,0,0,.35),0 3px 0 #15160d,0 4px 6px rgba(0,0,0,.5);
@@ -176,14 +173,16 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
   .mid{font-size:clamp(19px,6vw,26px)}.kv{padding:2px 0;font-size:12px}#dev{gap:6px}}
 @media (max-height:700px){.k{min-height:56px;padding-top:8px;padding-bottom:6px}.k small{display:none}.bb{min-height:54px;font-size:14px}
   .b{min-height:46px}.brand b{font-size:19px}header{min-height:38px;padding-top:4px;padding-bottom:4px}
-  #hbGo,#hdGo{min-height:62px!important}.bars{gap:3px 8px}}
+  #hbGo{min-height:62px!important}#vGo,#sGo{min-height:58px!important}#m-vstup .kv{display:none}.bars{gap:3px 8px}}
+
+#pMain > *,#pRngUI > *{flex:0 0 auto}
 </style>
 </head>
 <body>
 <div id="dev">
   <header>
     <i class="rv"></i><i class="rv"></i><i class="rv"></i><i class="rv"></i>
-    <div class="brand"><b>SONDA</b><span>PP-9 · POLNÍ PŘÍSTROJ CO</span></div>
+    <div class="brand"><b>SONDA</b><span>PP-6 · POLNÍ PŘÍSTROJ CO</span></div>
     <div class="leds">
       <div class="led"><i id="ledP"></i>NAP</div>
       <div class="led"><i id="ledS"></i>SEN</div>
@@ -193,16 +192,16 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
 
   <div class="bezel"><div id="scr">
     <div class="stat">
-      <span id="mname">PP-9 // ---</span>
+      <span id="mname">PP-6 // ---</span>
       <span class="fl"><span id="fREC">REC</span><span id="fOTO">OTO</span><span id="fDSP">DSP</span></span>
       <span id="clk">--:--:--</span>
     </div>
 
-    <!-- OTOČKA + TMA -->
-    <section class="mod" id="m-otocka" data-name="OTOČKA">
+    <!-- VSTUP -->
+    <section class="mod" id="m-vstup" data-name="VSTUP">
       <div class="row">
         <div><div class="lbl" id="tHead">DO TMY</div><div class="mid" id="tBig"></div></div>
-        <div style="text-align:right" class="sm"><div id="tSs">ZÁPAD --:--</div><div id="tCd">TMA --:--</div></div>
+        <div style="text-align:right" class="sm"><div id="tSs"></div><div id="tCd"></div></div>
       </div>
       <div class="bar"><i id="tBar"></i></div>
       <div class="hr"></div>
@@ -213,212 +212,92 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
       <div class="kv"><span>OTOČKA</span><b id="oAt"></b></div>
       <div class="sp"></div>
       <div class="note">IPHONE: V TICHÉM REŽIMU ALARM NEHRAJE. NECH DISPLEJ ZAPNUTÝ.</div>
-      <button class="b bb" id="oGo">[ START U VCHODU ]</button>
-      <div class="btns"><button class="b" id="oSug">[ DLE TMY ]</button><button class="b set" data-set="sOto">[ NASTAVENÍ ]</button></div>
-      <div class="setp" id="sOto">
-        <h3>NASTAVENÍ // OTOČKA + TMA</h3>
-        <div class="sub">LIMIT UVNITŘ (MINUTY)</div>
-        <div class="btns" id="oPre"><button class="b" data-m="20">20</button><button class="b" data-m="30">30</button><button class="b" data-m="45">45</button><button class="b" data-m="60">60</button><button class="b" data-m="90">90</button></div>
-        <div class="btns"><button class="b" id="oM">[ −5 ]</button><button class="b" id="oP">[ +5 ]</button></div>
-        <div class="sub">SVĚTLO DNES</div>
-        <div class="kv"><span>ZÁPAD SLUNCE</span><b id="tA"></b></div>
-        <div class="kv"><span>KONEC OBČ. SOUMRAKU (TMA)</span><b id="tB"></b></div>
-        <div class="kv"><span>KONEC NÁMOŘ. SOUMRAKU</span><b id="tC"></b></div>
-        <div class="kv"><span>ZÍTRA SVĚTLO OD</span><b id="tD"></b></div>
-        <div class="sm" id="tPos"></div>
-        <button class="b" id="tGps">[ ZAMĚŘIT POLOHU GPS ]</button>
-        <button class="b warn" id="oX">[ ZRUŠIT ČASOVAČ ]</button>
-        <div class="sp"></div>
-        <button class="b bb" data-close>[ HOTOVO ]</button>
-      </div>
+      <button class="b bb hold" id="vGo" style="min-height:72px"><i></i><span></span></button>
+      <div class="btns" id="vSet"><button class="b" id="oM">[ −5 ]</button><button class="b" id="oP">[ +5 ]</button><button class="b" id="oSug">[ DLE TMY ]</button></div>
     </section>
 
-    <!-- NÁVRAT + KOMPAS -->
-    <section class="mod" id="m-navrat" data-name="NÁVRAT">
+    <!-- KOMPAS -->
+    <section class="mod" id="m-kompas" data-name="KOMPAS">
       <div class="row">
-        <div><div class="lbl">K VCHODU</div><div class="big" id="nDist"></div></div>
-        <div style="text-align:right"><div class="lbl">AZIMUT</div><div class="mid" id="nAz"></div><div class="sm" id="nAzD"></div></div>
+        <div><div class="lbl" id="kL1"></div><div class="big" id="kBig"></div></div>
+        <div style="text-align:right"><div class="lbl" id="kL2"></div><div class="mid" id="kMid"></div><div class="sm" id="kSm"></div></div>
       </div>
-      <canvas class="cv" id="cN"></canvas>
-      <div class="mid" id="nTurn" style="text-align:center;font-size:clamp(17px,5.4vw,24px)"></div>
-      <div class="row sm"><span id="nTgt"></span><span id="nSt"></span></div>
+      <canvas class="cv" id="cK"></canvas>
+      <div class="mid" id="kTurn" style="text-align:center;font-size:clamp(17px,5.4vw,24px)"></div>
+      <div class="row sm"><span id="kTgt"></span><span id="kBack"></span></div>
       <div class="note">V BETONU A U OCELI KOMPAS UJÍŽDÍ – OVĚŘUJ PODLE CESTY.</div>
-      <div class="btns"><button class="b bb" id="nRec" style="flex:2">[ START U VCHODU ]</button><button class="b bb" id="nWp">[ BOD ]</button></div>
-      <div class="btns"><button class="b" id="nLock">[ ZAMKNOUT AZIMUT ]</button><button class="b set" data-set="sNav">[ NASTAVENÍ ]</button></div>
-      <div class="setp" id="sNav">
-        <h3>NASTAVENÍ // NÁVRAT</h3>
-        <canvas id="cNm" style="width:100%;height:190px;border:1px solid var(--vdim);flex:0 0 auto"></canvas>
-        <div class="kv"><span>KROKY</span><b id="nSteps"></b></div>
-        <div class="kv"><span>UŠLO</span><b id="nWalk"></b></div>
-        <div class="kv"><span>GPS</span><b id="nGps"></b></div>
-        <div class="kv"><span>DÉLKA KROKU</span><b id="nLen"></b></div>
-        <div class="btns"><button class="b" id="nLm">[ KROK − ]</button><button class="b" id="nLp">[ KROK + ]</button></div>
-        <div class="sm">DÉLKA KROKU: UJDI 10 KROKŮ, ZMĚŘ VZDÁLENOST A VYDĚL 10.</div>
-        <button class="b" id="nTclr">[ ZRUŠIT ZAMKNUTÝ AZIMUT ]</button>
-        <button class="b warn" id="nRst">[ SMAZAT TRASU ]</button>
-        <div class="sp"></div>
-        <button class="b bb" data-close>[ HOTOVO ]</button>
-      </div>
+      <div class="btns" id="kTrip"><button class="b bb" id="kWp">BOD</button><button class="b bb" id="kMap">[ MAPA ]</button><button class="b bb" id="kStep"></button></div>
+      <div class="btns"><button class="b" id="kLock">ZAMKNOUT AZIMUT</button><button class="b" id="kClr">ZRUŠIT CÍL</button></div>
     </section>
 
-    <!-- SIGNÁL -->
-    <section class="mod" id="m-signal" data-name="SIGNÁL">
-      <div class="lbl">NOČNÍ SVĚTLO</div>
-      <button class="b bb" id="sgRed" style="color:#ff5a48;border-color:#7a1a10;flex:0 0 auto">[ ČERVENÉ SVĚTLO ]</button>
-      <div class="lbl">OPTICKÝ MAJÁK – TICHÝ</div>
-      <button class="b bb" id="sgGo" style="flex:0 0 auto">[ MAJÁK ]</button>
-      <div class="lbl">PÍŠŤALKA 3 kHz</div>
-      <button class="b bb warn hold" id="whGo" style="touch-action:none;flex:0 0 auto"><i id="whBar"></i><span id="whLbl">DRŽ 1,5 s – PÍŠŤALKA</span></button>
-      <div class="sm" id="whSt"></div>
-      <div class="sp"></div>
-      <div class="note">MAJÁK ZAVŘEŠ TLAČÍTKEM ZPĚT NEBO PODRŽENÍM DISPLEJE. IPHONE: V TICHÉM REŽIMU PÍŠŤALKA NEHRAJE.</div>
-      <div class="btns"><button class="b set" data-set="sSig" style="flex:1">[ NASTAVENÍ ]</button></div>
-      <div class="setp" id="sSig">
-        <h3>NASTAVENÍ // SIGNÁL</h3>
-        <div class="sub">BARVA MAJÁKU</div>
-        <div class="btns"><button class="b" id="sgCr">ČERVENÁ</button><button class="b" id="sgCw">BÍLÁ</button></div>
-        <div class="sub">REŽIM MAJÁKU</div>
-        <div class="btns"><button class="b" data-bm="sos">SOS</button><button class="b" data-bm="slow">POMALÝ 1 Hz</button><button class="b" data-bm="fast">RYCHLÝ 4 Hz</button></div>
-        <div class="sub">REŽIM PÍŠŤALKY</div>
-        <div class="btns"><button class="b" data-wm="sos">SOS TÓN</button><button class="b" data-wm="int">PÍPNUTÍ / 2 s</button></div>
-        <div class="sp"></div>
-        <button class="b bb" data-close>[ HOTOVO ]</button>
+    <!-- PRŮZOR -->
+    <section class="mod" id="m-pruzor" data-name="PRŮZOR">
+      <div class="vwrap" id="pWrap"><video id="pVid" playsinline muted autoplay></video><canvas id="pFrz"></canvas><canvas id="pOv"></canvas>
+        <div id="pTag"></div><div id="pCnt"></div><div id="pMsg"></div><div id="pRng"></div></div>
+      <div id="pMain" style="display:contents">
+        <button class="b bb" id="pShot">[ ZÁBĚR ZA 3 s ]</button>
+        <div class="btns"><button class="b" id="pFlt"></button><button class="b" id="pZoom"></button><button class="b" id="pTorch">[ SVÍTILNA ]</button></div>
+        <button class="b" id="pRngOn">[ DÁLKOMĚR ]</button>
       </div>
-    </section>
-
-    <!-- HLUK -->
-    <section class="mod" id="m-hluk" data-name="HLUK">
-      <div class="row">
-        <div><div class="lbl">HLADINA ZVUKU</div><div class="big" id="hDb"></div></div>
-        <div style="text-align:right"><div class="mid" id="hLvl"></div><div class="sm">ORIENTAČNÍ dB</div></div>
+      <div id="pRngUI" style="display:none;flex-direction:column;gap:7px">
+        <div class="btns"><button class="b" id="rMeth"></button><button class="b" id="rOpt"></button></div>
+        <div class="btns" id="rMil"><button class="b bb" id="rDn">[ − ]</button><button class="b bb" id="rUp">[ + ]</button><button class="b" id="rCal">KALIBRACE 5 m</button></div>
+        <div class="btns" id="rTilt"><button class="b bb" id="rHold">[ ZMĚŘIT ]</button></div>
+        <button class="b" id="pRngOff">[ ◀ ZPĚT NA KAMERU ]</button>
       </div>
-      <div class="bars"><span>NÍZKÉ</span><div class="bar"><i id="hLo"></i></div><span>HLAS/KROKY</span><div class="bar"><i id="hMid"></i></div></div>
-      <canvas class="cv" id="cH"></canvas>
-      <div class="sm amb" id="hErr"></div>
-      <div class="log" id="hLog"></div>
-      <button class="b bb" id="hArm">[ ODJISTIT HLÍDÁNÍ ]</button>
-      <div class="btns"><button class="b" id="hQuiet">[ TICHÝ POHYB ]</button><button class="b set" data-set="sHl">[ NASTAVENÍ ]</button></div>
-      <div class="setp" id="sHl">
-        <h3>NASTAVENÍ // HLUK</h3>
-        <div class="sub">PRÁH POPLACHU</div>
-        <div class="big" id="hThr" style="text-align:center"></div>
-        <div class="btns"><button class="b bb" id="hDn">[ − ]</button><button class="b bb" id="hUp">[ + ]</button></div>
-        <button class="b" id="hAuto">[ AUTO PRÁH – ZMĚŘ TICHO 3 s ]</button>
-        <div class="sm">AUTO PRÁH: BUĎ 3 s POTICHU, PŘÍSTROJ NASTAVÍ PRÁH NAD OKOLNÍ ŠUM.</div>
-        <button class="b warn" id="hClr">[ SMAZAT ZÁZNAM UDÁLOSTÍ ]</button>
-        <div class="sp"></div>
-        <button class="b bb" data-close>[ HOTOVO ]</button>
-      </div>
-    </section>
-
-    <!-- HLOUBKA -->
-    <section class="mod" id="m-hloubka" data-name="HLOUBKA">
-      <div class="btns"><button class="b" id="hbS">ŠACHTA</button><button class="b" id="hbD">VZDÁLENOST</button></div>
-      <div id="hbSa" style="flex:1 0 auto;flex-direction:column;gap:7px;display:flex">
-        <div class="lbl">HLOUBKA PÁDEM KAMENE</div>
-        <div class="big" id="hbBig"></div>
-        <div class="kv"><span>NAMĚŘENÝ ČAS</span><b id="hbT"></b></div>
-        <div class="kv"><span>RYCHLOST DOPADU</span><b id="hbV"></b></div>
-        <div class="log" id="hbHist"></div>
-        <div class="sp"></div>
-        <div class="sm" id="hbErr"></div>
-        <button class="b bb" id="hbGo" style="min-height:76px;flex:0 0 auto"></button>
-      </div>
-      <div id="hbVz" style="flex:1 0 auto;flex-direction:column;gap:7px;display:none">
-        <div class="lbl">VZDÁLENOST ZÁBLESK → ZVUK</div>
-        <div class="big" id="hdBig"></div>
-        <div class="kv"><span>ČAS</span><b id="hdT"></b></div>
-        <div class="sm">STISKNI PŘI ZÁBLESKU, ZNOVU KDYŽ USLYŠÍŠ ZVUK. 3 s ≈ 1 km.</div>
-        <div class="sp"></div>
-        <button class="b bb" id="hdGo" style="min-height:76px;flex:0 0 auto"></button>
-      </div>
-      <div class="btns"><button class="b set" data-set="sHb" style="flex:1">[ NASTAVENÍ ]</button></div>
-      <div class="setp" id="sHb">
-        <h3>NASTAVENÍ // HLOUBKA</h3>
-        <button class="b bb" id="hbAu"></button>
-        <div class="sm">AUTO-STOP: PO STARTU POSLOUCHÁ MIKROFON A ZASTAVÍ STOPKY PŘI DOPADU. RUČNÍ DOPAD FUNGUJE VŽDY.</div>
-        <div class="kv"><span>POSLEDNÍ BEZ KOREKCE ZVUKU</span><b id="hbN"></b></div>
-        <div class="sm">RUČNÍ MĚŘENÍ MÁ CHYBU REAKCE ~0,2 s (U 20 m ŠACHTY ZHRUBA ±3 m).</div>
-        <button class="b warn" id="hbClr">[ SMAZAT HISTORII ]</button>
-        <div class="sp"></div>
-        <button class="b bb" data-close>[ HOTOVO ]</button>
-      </div>
-    </section>
-
-    <!-- DÍLNA (menu) -->
-    <section class="mod menu" id="m-dilna" data-name="DÍLNA">
-      <div class="lbl">DÍLNA – DALŠÍ NÁSTROJE</div>
-      <button class="b bb" data-go="seismo" style="flex:1">SEISMO<small>OTŘESY · HLÍDÁNÍ PŘES PODLAHU</small></button>
-      <button class="b bb" data-go="pruzor" style="flex:1">PRŮZOR<small>KAMERA ZA ROH · DO ŠACHTY · ČTENÍ ŠTÍTKŮ</small></button>
-      <button class="b bb" data-go="kompas" style="flex:1">KOMPAS<small>SAMOSTATNÝ AZIMUT · DÍLCE</small></button>
     </section>
 
     <!-- SEISMO -->
-    <section class="mod" id="m-seismo" data-name="DÍLNA › SEISMO">
+    <section class="mod" id="m-seismo" data-name="SEISMO">
       <div class="row">
         <div><div class="lbl">OTŘESY m/s²</div><div class="big" id="sNow"></div></div>
         <div style="text-align:right"><div class="mid" id="sLvl"></div><div class="sm" id="sPk"></div></div>
       </div>
       <canvas class="cv" id="cS"></canvas>
+      <div class="row sm"><span id="sMic"></span><span id="sThrT"></span></div>
+      <div class="sm amb" id="sErr"></div>
       <div class="log" id="sLog"></div>
-      <div class="sm">POLOŽ TELEFON NA PEVNOU PLOCHU A NESAHEJ NA NĚJ.</div>
-      <button class="b bb" id="sArm">[ ODJISTIT POPLACH ]</button>
-      <div class="btns"><button class="b" data-go="dilna">[ ◀ DÍLNA ]</button><button class="b set" data-set="sSe">[ NASTAVENÍ ]</button></div>
-      <div class="setp" id="sSe">
-        <h3>NASTAVENÍ // SEISMO</h3>
-        <div class="sub">PRÁH POPLACHU m/s²</div>
-        <div class="big" id="sThr" style="text-align:center"></div>
-        <div class="btns"><button class="b bb" id="sDn">[ − ]</button><button class="b bb" id="sUp">[ + ]</button></div>
-        <button class="b" id="sAuto">[ AUTO PRÁH – ZMĚŘ ŠUM 4 s ]</button>
-        <button class="b warn" id="sClr">[ SMAZAT ZÁZNAM UDÁLOSTÍ ]</button>
-        <div class="sp"></div>
-        <button class="b bb" data-close>[ HOTOVO ]</button>
-      </div>
+      <button class="b bb hold" id="sGo" style="min-height:72px"><i></i><span></span></button>
+      <div class="btns"><button class="b" id="sSens"></button><button class="b warn" id="sClr">SMAZAT ZÁZNAM</button></div>
     </section>
 
-    <!-- PRŮZOR -->
-    <section class="mod" id="m-pruzor" data-name="DÍLNA › PRŮZOR">
-      <div class="vwrap" id="pWrap"><video id="pVid" playsinline muted autoplay></video><canvas id="pFrz"></canvas><div id="pTag"></div><div id="pCnt"></div><div id="pMsg"></div></div>
-      <button class="b bb" id="pShot">[ ZÁBĚR ZA 3 s ]</button>
-      <div class="btns"><button class="b" id="pTorch">[ SVÍTILNA ]</button><button class="b" id="pZoom">[ ZOOM 1× ]</button><button class="b set" data-set="sPz">[ NASTAVENÍ ]</button></div>
-      <div class="setp" id="sPz">
-        <h3>NASTAVENÍ // PRŮZOR</h3>
-        <div class="sub">FILTR OBRAZU</div>
-        <div class="btns"><button class="b" data-f="normal">NORMÁL</button><button class="b" data-f="zelena">ZELENÁ</button></div>
-        <div class="btns"><button class="b" data-f="jantar">JANTAR</button><button class="b" data-f="inverze">INVERZE</button></div>
-        <div class="sm">ZELENÁ = NOČNÍ VIDĚNÍ. JANTAR = ČTENÍ VYBLEDLÝCH ŠTÍTKŮ. INVERZE = VYRAŽENÉ NÁPISY.</div>
-        <div class="kv"><span>ZOOM</span><b id="pZinfo"></b></div>
-        <div class="kv"><span>ROZLIŠENÍ</span><b id="pRes"></b></div>
-        <div class="sm">NIC SE NEUKLÁDÁ. ZMRAZENÝ ZÁBĚR ZMIZÍ PO STISKU ŽIVĚ NEBO PŘI ODCHODU Z PRŮZORU. ZÁBĚR LZE TAHEM POSOUVAT.</div>
-        <button class="b" data-go="dilna">[ ◀ ZPĚT DO DÍLNY ]</button>
-        <div class="sp"></div>
-        <button class="b bb" data-close>[ HOTOVO ]</button>
-      </div>
+    <!-- HLOUBKA -->
+    <section class="mod" id="m-hloubka" data-name="HLOUBKA">
+      <div class="lbl">HLOUBKA ŠACHTY PÁDEM KAMENE</div>
+      <div class="big" id="hbBig"></div>
+      <div class="kv"><span>NAMĚŘENÝ ČAS</span><b id="hbT"></b></div>
+      <div class="kv"><span>RYCHLOST DOPADU</span><b id="hbV"></b></div>
+      <div class="log" id="hbHist"></div>
+      <div class="sp"></div>
+      <div class="sm" id="hbErr"></div>
+      <button class="b bb" id="hbGo" style="min-height:84px"></button>
+      <div class="btns"><button class="b" id="hbAu"></button><button class="b warn" id="hbClr">SMAZAT</button></div>
     </section>
 
-    <!-- KOMPAS -->
-    <section class="mod" id="m-kompas" data-name="DÍLNA › KOMPAS">
-      <div class="row">
-        <div><div class="lbl">AZIMUT MAG.</div><div class="big" id="kAz"></div></div>
-        <div style="text-align:right"><div class="mid" id="kDir"></div><div class="sm" id="kMil"></div></div>
-      </div>
-      <canvas class="cv" id="cK"></canvas>
-      <div class="row sm"><span id="kTgt"></span><span id="kBack"></span></div>
-      <div class="note" id="kWarn"></div>
-      <button class="b bb" id="kLock">[ ZAMKNOUT AZIMUT ]</button>
-      <div class="btns"><button class="b" data-go="dilna">[ ◀ DÍLNA ]</button><button class="b" id="kClr">[ ZRUŠIT CÍL ]</button></div>
+    <!-- SIGNÁL -->
+    <section class="mod" id="m-signal" data-name="SIGNÁL">
+      <button class="b bb" id="sgRed" style="color:#ff5a48;border-color:#7a1a10">[ ČERVENÉ SVĚTLO ]</button>
+      <div class="hr"></div>
+      <button class="b bb" id="sgGo">[ MAJÁK ]</button>
+      <div class="btns"><button class="b" id="sgMode"></button><button class="b" id="sgCol"></button></div>
+      <div class="hr"></div>
+      <button class="b bb warn hold" id="whGo" style="touch-action:none"><i></i><span></span></button>
+      <div class="btns"><button class="b" id="whMode"></button></div>
+      <div class="sm" id="whSt"></div>
+      <div class="sp"></div>
+      <div class="note">MAJÁK ZAVŘEŠ TLAČÍTKEM ZPĚT NEBO PODRŽENÍM DISPLEJE. IPHONE: V TICHÉM REŽIMU PÍŠŤALKA NEHRAJE.</div>
     </section>
 
     <div id="boot"><pre id="bootTxt"></pre><button class="b" id="bootGo" style="visibility:hidden">[ ZAPNOUT PŘÍSTROJ ]</button></div>
   </div></div>
 
   <nav>
-    <button class="k" data-m="otocka">OTOČKA<small>ČASOVAČ · TMA</small></button>
-    <button class="k" data-m="navrat">NÁVRAT<small>CESTA ZPĚT · KOMPAS</small></button>
-    <button class="k" data-m="signal">SIGNÁL<small>SVĚTLO · MAJÁK</small></button>
-    <button class="k" data-m="hluk">HLUK<small>MIKROFON · HLÍDÁNÍ</small></button>
-    <button class="k" data-m="hloubka">HLOUBKA<small>ŠACHTA · VZDÁLENOST</small></button>
-    <button class="k" data-m="dilna">DÍLNA<small>SEISMO · PRŮZOR · KOMPAS</small></button>
+    <button class="k" data-m="vstup">VSTUP<small>ČASOVAČ · TMA</small></button>
+    <button class="k" data-m="kompas">KOMPAS<small>CESTA ZPĚT</small></button>
+    <button class="k" data-m="pruzor">PRŮZOR<small>KAMERA · DÁLKOMĚR</small></button>
+    <button class="k" data-m="seismo">SEISMO<small>OTŘESY · HLÍDAČ</small></button>
+    <button class="k" data-m="hloubka">HLOUBKA<small>ŠACHTA</small></button>
+    <button class="k" data-m="signal">SIGNÁL<small>SVĚTLO · SOS</small></button>
   </nav>
   <footer><span>NEOTVÍRAT · OBSLUHA DLE PŘEDPISU CO-6</span></footer>
   <div class="stamp">VYROBENO V D6 // ODDĚLENÍ TAJNÝCH SPISŮ</div>
@@ -443,28 +322,32 @@ const U_ = (v, u) => v+'<span class="u">'+u+'</span>';
 const vib = p => { try { navigator.vibrate && navigator.vibrate(p); } catch(e){} };
 const store = (k,v) => { try { localStorage.setItem('sonda.'+k, JSON.stringify(v)); } catch(e){} };
 const load = (k,d) => { try { const v = localStorage.getItem('sonda.'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
-const clamp01 = v => Math.max(0, Math.min(1, v));
+const cyc = (arr, v) => arr[(arr.indexOf(v) + 1) % arr.length];
+const show = (id, on, disp) => { const e = $(id), d = on ? (disp || '') : 'none'; if (e.style.display !== d) e.style.display = d; };
 
-/* ---------- settings (stejné klíče jako PP-6/PP-9) ---------- */
-const S = Object.assign({ stepLen:0.70, stepSens:1.3, seisThr:0.15, pos:null, tab:'otocka', tgt:null }, load('s',{}));
-if (S.hlThr == null) S.hlThr = 60;
+/* ---------- nastavení (stejné klíče jako dřív) ---------- */
+const S = Object.assign({ stepLen:0.70, stepSens:1.3, seisThr:0.15, pos:null, tab:'vstup', tgt:null }, load('s',{}));
 if (S.hbAuto == null) S.hbAuto = false;
 if (!S.bcnMode) S.bcnMode = 'sos';
 if (!S.bcnCol) S.bcnCol = 'red';
 if (!S.whMode) S.whMode = 'sos';
+if (!S.sens) S.sens = 'mid';
+if (!S.eyeH) S.eyeH = 1.5;
+if (!S.rMeth) S.rMeth = 'tilt';
+if (!S.rSize) S.rSize = 2.0;
+if (!S.milCal) S.milCal = 1;
 const saveS = () => store('s', S);
 
-/* ---------- chyby zařízení ---------- */
 function devErr(dev, e){
   const n = e && e.name, f = dev === 'KAMERA';
   if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') return dev+(f?' NEPOVOLENA':' NEPOVOLEN')+' – POVOL PŘÍSTUP V NASTAVENÍ PROHLÍŽEČE';
   if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError') return dev+(f?' NENALEZENA / NEPOVOLENA':' NENALEZEN / NEPOVOLEN');
   if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') return dev+' PRÁVĚ POUŽÍVÁ JINÁ APLIKACE – ZAVŘI JI A ZKUS ZNOVU';
   if (n === 'NOAPI') return dev+' V TOMTO PROHLÍŽEČI NEJDE POUŽÍT';
-  return dev+(f?' NEODPOVÍDÁ':' NEODPOVÍDÁ')+' – ZKUS ZNOVU';
+  return dev+' NEODPOVÍDÁ – ZKUS ZNOVU';
 }
 
-/* ---------- audio / alarm ---------- */
+/* ---------- zvuk / alarm ---------- */
 let actx = null;
 function audioInit(){ try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); }catch(e){} }
 function beep(f=880, dur=.12, when=0, vol=.22, type='square'){
@@ -479,11 +362,26 @@ function siren(){ for (let i=0;i<8;i++) beep(i%2?620:980,.22,i*.25,.3); vib([400
 let alarmOn = false;
 function setAlarm(on){ alarmOn = on; $('scr').classList.toggle('alarm', on); }
 
+/* ---------- tlačítko s podržením ---------- */
+function holdBtn(btn, cfg){
+  const bar = btn.querySelector('i'); let raf = null;
+  const cancel = () => { if (raf){ cancelAnimationFrame(raf); raf = null; } if (bar) bar.style.width = '0%'; };
+  btn.addEventListener('pointerdown', e => {
+    audioInit(); const c = cfg();
+    if (!c.hold){ c.act(); return; }
+    const t0 = performance.now(); try { btn.setPointerCapture(e.pointerId); } catch(_){}
+    (function prog(){ const f = (performance.now() - t0)/(c.ms || 1500); if (bar) bar.style.width = Math.min(100, f*100)+'%';
+      if (f >= 1){ raf = null; if (bar) bar.style.width = '0%'; c.act(); return; } raf = requestAnimationFrame(prog); })();
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev => btn.addEventListener(ev, cancel));
+}
+const lbl = (btn, txt) => { const s = $(btn).querySelector('span'); if (s.textContent !== txt) s.textContent = txt; };
+
 /* ---------- senzory ---------- */
-const sen = { heading:null, hx:0, hy:0, beta:null, gamma:null, abs:false, lastOri:0, lastMot:0 };
+const sen = { heading:null, hx:0, hy:0, beta:null, gamma:null, bs:null, abs:false, lastOri:0, lastMot:0 };
 function onOri(e, isAbs){
   const now = performance.now();
-  if (e.beta != null){ sen.beta = e.beta; sen.gamma = e.gamma; sen.lastOri = now; }
+  if (e.beta != null){ sen.beta = e.beta; sen.gamma = e.gamma; sen.bs = sen.bs == null ? e.beta : sen.bs*.8 + e.beta*.2; sen.lastOri = now; }
   let h = null;
   if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading) && e.webkitCompassHeading >= 0) h = e.webkitCompassHeading;
   else if (e.alpha != null && (isAbs || e.absolute === true)) h = 360 - e.alpha;
@@ -525,8 +423,7 @@ async function activate(){
   if ('ondeviceorientationabsolute' in window) addEventListener('deviceorientationabsolute', e => onOri(e,true));
   addEventListener('deviceorientation', e => onOri(e,false));
   addEventListener('devicemotion', onMot);
-  wakeOn();
-  if (S.pos == null) locate(false);
+  wakeOn(); locate();
   bootFinish();
 }
 
@@ -539,40 +436,170 @@ async function wakeOn(){
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && wantWL && !wl) wakeOn(); });
 $('fDSP').onclick = () => { wantWL = !wantWL; if (wantWL) wakeOn(); else if (wl) { wl.release(); wl = null; } click(); };
 
-/* ---------- geo ---------- */
+/* ---------- GPS ---------- */
 function hav(a, b){ const R = 6371000, dLa = (b.lat-a.lat)*D2R, dLo = (b.lon-a.lon)*D2R;
   const x = Math.sin(dLa/2)**2 + Math.cos(a.lat*D2R)*Math.cos(b.lat*D2R)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
 function brg(a, b){ const y = Math.sin((b.lon-a.lon)*D2R)*Math.cos(b.lat*D2R);
   const x = Math.cos(a.lat*D2R)*Math.sin(b.lat*D2R) - Math.sin(a.lat*D2R)*Math.cos(b.lat*D2R)*Math.cos((b.lon-a.lon)*D2R); return norm(Math.atan2(y,x)*R2D); }
-let geoMsg = '';
-function locate(user){
-  if (!navigator.geolocation){ geoMsg = 'GPS NENÍ DOSTUPNÁ'; return; }
-  if (user) geoMsg = 'ZAMĚŘUJI…';
-  navigator.geolocation.getCurrentPosition(p => {
-    S.pos = { lat:p.coords.latitude, lon:p.coords.longitude, t:Date.now() }; saveS(); geoMsg = ''; if (user) beep(1300,.08);
-  }, e => { if (user) geoMsg = e && e.code === 1 ? 'POLOHA NEPOVOLENA – POVOL V NASTAVENÍ' : 'ZAMĚŘENÍ SELHALO – ZKUS VENKU'; },
-  { enableHighAccuracy:false, timeout:15000, maximumAge:600000 });
+function locate(){
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(p => { S.pos = { lat:p.coords.latitude, lon:p.coords.longitude, t:Date.now() }; saveS(); },
+    () => {}, { enableHighAccuracy:false, timeout:15000, maximumAge:600000 });
 }
 
-/* ---------- kompas (sdílené kreslení) ---------- */
+/* ---------- TMA ---------- */
+function sunEvent(date, lat, lon, zen, rising){
+  const md = (a,b) => ((a % b) + b) % b;
+  const start = new Date(date.getFullYear(),0,0), N = Math.floor((new Date(date.getFullYear(),date.getMonth(),date.getDate()) - start)/864e5);
+  const lh = lon/15, t = N + ((rising?6:18) - lh)/24, M = .9856*t - 3.289;
+  const L = md(M + 1.916*Math.sin(M*D2R) + .020*Math.sin(2*M*D2R) + 282.634, 360);
+  let RA = md(Math.atan(.91764*Math.tan(L*D2R))*R2D, 360);
+  RA = (RA + Math.floor(L/90)*90 - Math.floor(RA/90)*90)/15;
+  const sD = .39782*Math.sin(L*D2R), cD = Math.cos(Math.asin(sD));
+  const cH = (Math.cos(zen*D2R) - sD*Math.sin(lat*D2R))/(cD*Math.cos(lat*D2R));
+  if (cH > 1 || cH < -1) return null;
+  const H = (rising ? 360 - Math.acos(cH)*R2D : Math.acos(cH)*R2D)/15;
+  const UT = md(H + RA - .06571*t - 6.622 - lh, 24);
+  return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) + UT*36e5);
+}
+function sunDay(d){ const p = S.pos || { lat:50.08, lon:14.43 };
+  return { ss:sunEvent(d,p.lat,p.lon,90.833,false), cd:sunEvent(d,p.lat,p.lon,96,false), cdw:sunEvent(d,p.lat,p.lon,96,true) }; }
+function duskInfo(){ const now = new Date(); return { now, td:sunDay(now), tm:sunDay(new Date(now.getTime()+864e5)) }; }
+function uiTma(){
+  const { now, td, tm } = duskInfo(), big = $('tBig');
+  setT('tSs', 'ZÁPAD '+hm(td.ss)); setT('tCd', 'TMA '+hm(td.cd)+(S.pos ? '' : ' (PRAHA)'));
+  if (!td.cd || !td.cdw){ setT('tHead','POLÁRNÍ PODMÍNKY'); setH('tBig', NIL('NELZE SPOČÍTAT')); }
+  else if (now < td.cdw){ setT('tHead','TMA – SVĚTLO ZA'); setH('tBig', fmtHM(td.cdw-now)); big.className = 'mid amb'; }
+  else if (now < td.cd){ const left = td.cd - now; setT('tHead', now < td.ss ? 'DO TMY' : 'SOUMRAK – DO TMY'); setH('tBig', fmtHM(left)); big.className = 'mid' + (left < 36e5 ? ' amb' : ''); }
+  else { setT('tHead','TMA – SVĚTLO ZA'); setH('tBig', fmtHM(tm.cdw-now)); big.className = 'mid amb'; }
+  if (td.cdw && td.cd){ const a = td.cdw.getTime(), b = td.cd.getTime(), f = (now < a || now > b) ? 1 : (now-a)/(b-a); $('tBar').style.width = ((1-f)*100)+'%'; }
+}
+
+/* ---------- VSTUP (časovač + záznam cesty) ---------- */
+const oto = Object.assign({ mins:40, start:null, end:null, warned:false, ack:false }, load('oto',{}));
+const saveOto = () => store('oto', oto);
+let lastSiren = 0;
+const otoAlarm = () => oto.end && Date.now() >= oto.end && !oto.ack;
+const trip = () => !!oto.start;
+function setMins(m){ if (oto.start) return; oto.mins = Math.max(5, Math.min(600, m)); saveOto(); click(); }
+$('oM').onclick = () => setMins(oto.mins - 5);
+$('oP').onclick = () => setMins(oto.mins + 5);
+$('oSug').onclick = () => {
+  if (oto.start) return; const { now, td } = duskInfo();
+  const dusk = td.cd && now < td.cd && now > (td.cdw || 0) ? td.cd : null;
+  if (!dusk){ alert('Už je tma – limit podle soumraku nejde navrhnout.'); return; }
+  setMins(Math.max(5, Math.floor(((dusk - now)/60000 - 15)/2/5)*5)); beep(1200,.06);
+};
+function tripStart(){
+  audioInit(); locate();
+  oto.start = Date.now(); oto.end = oto.start + oto.mins*60000; oto.warned = false; oto.ack = false; saveOto();
+  Object.assign(nav, { rec:true, x:0, y:0, pts:[[0,0]], wps:[], steps:0, dist:0, gps0:null, gpsNow:null }); saveNav(); gpsStart();
+  beep(1000,.08); beep(1400,.12,.1); vib(80);
+}
+function tripEnd(){
+  oto.start = oto.end = null; oto.ack = false; saveOto(); setAlarm(false);
+  Object.assign(nav, { rec:false, x:0, y:0, pts:[[0,0]], wps:[], steps:0, dist:0, gps0:null, gpsNow:null }); saveNav(); gpsStop();
+  kMap = false; beep(700,.15); vib(120);
+}
+holdBtn($('vGo'), () => {
+  if (!trip()) return { hold:false, act:tripStart };
+  if (otoAlarm()) return { hold:false, act:() => { oto.ack = true; saveOto(); setAlarm(false); beep(600,.1); } };
+  return { hold:true, act:tripEnd };
+});
+function otoTick(){
+  if (!oto.end) return; const now = Date.now(), rem = oto.end - now;
+  if (!oto.warned && rem <= 5*60000 && rem > 0 && oto.mins > 10){ oto.warned = true; saveOto(); beep(900,.15); beep(900,.15,.25); vib([200,100,200]); }
+  if (otoAlarm()){ setAlarm(true); if (now - lastSiren > 20000){ lastSiren = now; siren(); } }
+}
+function uiVstup(){
+  uiTma();
+  const now = Date.now(), g = $('vGo');
+  show('vSet', !trip(), 'flex');
+  if (!trip()){
+    setT('oHead','LIMIT UVNITŘ'); setH('oBig', fmtDur(oto.mins*60000)); $('oBig').className = 'big';
+    setT('oSub','U VCHODU STISKNI VSTUP – SPUSTÍ ČASOVAČ I ZÁZNAM CESTY'); setH('oIn', NIL('—')); setH('oAt', NIL('—'));
+    lbl('vGo','[ VSTUP ]'); g.className = 'b bb hold'; return;
+  }
+  setT('oIn', hm(new Date(oto.start))+' · UVNITŘ '+fmtDur(now - oto.start)); setT('oAt', hm(new Date(oto.end)));
+  const rem = oto.end - now;
+  if (rem > 0){ setT('oHead','ČAS DO OTOČKY'); setH('oBig', fmtDur(rem)); $('oBig').className = 'big' + (rem < 5*60000 ? ' amb' : '');
+    setT('oSub', rem < 5*60000 ? 'PŘIPRAV SE NA NÁVRAT' : 'VÝPRAVA BĚŽÍ · CESTA ZPĚT V KOMPASU'); }
+  else { setT('oHead','ČAS SE OTOČIT'); setH('oBig', '+'+fmtDur(-rem)); $('oBig').className = 'big red' + (oto.ack ? '' : ' blink');
+    setT('oSub', oto.ack ? 'PŘEKROČENO – VRACEJ SE' : '▲ VRAŤ SE K VCHODU ▲'); }
+  if (otoAlarm()){ lbl('vGo','[ BERU NA VĚDOMÍ ]'); g.className = 'b bb hold warn act'; }
+  else { lbl('vGo','UKONČIT – DRŽ 1,5 s'); g.className = 'b bb hold warn'; }
+}
+
+/* ---------- KOMPAS + cesta zpět ---------- */
 const DIRS = ['S','SSV','SV','VSV','V','VJV','JV','JJV','J','JJZ','JZ','ZJZ','Z','ZSZ','SZ','SSZ'];
 const dirName = h => DIRS[Math.round(h/22.5) % 16];
+const nav = Object.assign({ rec:false, x:0, y:0, pts:[[0,0]], wps:[], steps:0, dist:0, gps0:null, gpsNow:null }, load('nav',{}));
+let gpsWatch = null, kMap = false;
+const saveNav = () => store('nav', { rec:nav.rec, x:nav.x, y:nav.y, pts:nav.pts, wps:nav.wps, steps:nav.steps, dist:nav.dist, gps0:nav.gps0 });
+function onStep(){
+  if (!nav.rec) return;
+  const h = sen.heading; if (h == null) return;
+  const L = S.stepLen; nav.x += L*Math.sin(h*D2R); nav.y += L*Math.cos(h*D2R);
+  nav.steps++; nav.dist += L;
+  if (nav.pts.length < 30000) nav.pts.push([+nav.x.toFixed(2), +nav.y.toFixed(2)]);
+  if (nav.steps % 10 === 0) saveNav();
+  if (curTab === 'kompas') beep(700,.015,0,.05);
+}
+function gpsStart(){
+  if (!navigator.geolocation || gpsWatch != null) return;
+  gpsWatch = navigator.geolocation.watchPosition(p => {
+    const g = { lat:p.coords.latitude, lon:p.coords.longitude, acc:p.coords.accuracy };
+    if (!nav.gps0 && g.acc <= 60){ nav.gps0 = g; saveNav(); }
+    nav.gpsNow = g; S.pos = { lat:g.lat, lon:g.lon, t:Date.now() };
+  }, () => {}, { enableHighAccuracy:true, maximumAge:5000, timeout:20000 });
+}
+function gpsStop(){ if (gpsWatch != null){ navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; } }
 function lockAz(){ if (sen.heading != null){ S.tgt = Math.round(sen.heading); saveS(); beep(1100,.08); } }
+$('kLock').onclick = lockAz;
+$('kClr').onclick = () => { S.tgt = null; saveS(); click(); };
+$('kWp').onclick = () => { if (!nav.rec) return; nav.wps.push([+nav.x.toFixed(2), +nav.y.toFixed(2)]); saveNav(); beep(1200,.05); beep(1200,.05,.08); };
+$('kMap').onclick = () => { kMap = !kMap; click(); };
+$('kStep').onclick = () => { S.stepLen = cyc([.65,.7,.75,.8], Math.round(S.stepLen*100)/100) || .7; saveS(); click(); };
+const homeBrg = () => norm(Math.atan2(-nav.x, -nav.y)*R2D);
 function tgtText(h){
   if (S.tgt == null) return 'CÍL: NENASTAVEN';
   if (h == null) return 'CÍL '+pad3(S.tgt)+'°';
   let d = norm(S.tgt - h); if (d > 180) d -= 360; const ad = Math.abs(Math.round(d));
   return 'CÍL '+pad3(S.tgt)+'° · '+(ad <= 3 ? 'NA KURZU' : ad+'° '+(d>0?'VPRAVO ▶':'◀ VLEVO'));
 }
+function uiKompas(){
+  const h = sen.heading, t = nav.rec, d = Math.hypot(nav.x, nav.y);
+  show('kTrip', t, 'flex'); show('kClr', !t || S.tgt != null);
+  setT('kStep', 'KROK '+S.stepLen.toFixed(2).replace('.',',')); setT('kMap', kMap ? 'KOMPAS' : 'MAPA');
+  $('kMap').classList.toggle('act', kMap);
+  if (!t){
+    setT('kL1','AZIMUT MAG.'); setT('kL2','');
+    if (h == null){ setH('kBig', NIL(sen.lastOri ? 'BEZ MAGNETOMETRU' : 'ČEKÁ NA SIGNÁL')); setT('kMid',''); setT('kSm',''); }
+    else { setH('kBig', pad3(h)+'°'); setT('kMid', dirName(h)); setT('kSm', String(Math.round(h/360*6400) % 6400).padStart(4,'0')+' DÍLCŮ'); }
+    const tilt = Math.max(Math.abs(sen.beta||0), Math.abs(sen.gamma||0));
+    setT('kTurn', h != null && tilt > 35 ? 'DRŽ TELEFON VODOROVNĚ' : ''); $('kTurn').className = 'mid amb';
+  } else {
+    setT('kL1','K VCHODU'); setT('kL2','AZIMUT');
+    setH('kBig', nav.steps ? U_(d < 100 ? d.toFixed(1) : Math.round(d), 'm') : NIL('JDI…'));
+    if (h == null){ setH('kMid', NIL('ČEKÁ')); setT('kSm',''); } else { setT('kMid', pad3(h)+'°'); setT('kSm', dirName(h)+' · '+nav.steps+' KROKŮ'); }
+    if (!nav.steps){ setT('kTurn','ZAZNAMENÁVÁM CESTU'); $('kTurn').className = 'mid'; }
+    else if (h != null && d > 1.5){ let r = norm(homeBrg() - h); if (r > 180) r -= 360; const ar = Math.abs(Math.round(r));
+      setT('kTurn', ar <= 10 ? '▲ VCHOD ROVNĚ ▲' : (r > 0 ? 'VCHOD: OTOČ VPRAVO '+ar+'° ▶' : '◀ VCHOD: OTOČ VLEVO '+ar+'°'));
+      $('kTurn').className = 'mid' + (ar > 10 ? ' amb' : ''); }
+    else { setT('kTurn', d <= 1.5 ? 'JSI U VCHODU' : 'ČEKÁM NA KOMPAS'); $('kTurn').className = 'mid'; }
+  }
+  setT('kTgt', tgtText(h));
+  const g = nav.gpsNow;
+  setT('kBack', t && g && nav.gps0 && g.acc <= 50 ? 'GPS '+Math.round(hav(g, nav.gps0))+' m · '+pad3(brg(g, nav.gps0))+'°'
+    : S.tgt != null ? 'ZPĚTNÝ '+pad3(norm(S.tgt+180))+'°' : '');
+}
 function drawDial(c, x, home){
   const w = c.width, hgt = c.height, cx = w/2, cy = hgt/2, R = Math.min(w,hgt)/2 - 10*dpr;
   x.clearRect(0,0,w,hgt); if (R < 24) return;
-  const hd = sen.heading == null ? 0 : sen.heading;
-  const fs = Math.max(11, Math.min(20, R/7));
+  const hd = sen.heading == null ? 0 : sen.heading, fs = Math.max(11, Math.min(20, R/7/dpr*1.6));
   x.save(); x.translate(cx,cy);
   x.strokeStyle = '#2f6b27'; x.lineWidth = 1.5*dpr; x.beginPath(); x.arc(0,0,R,0,7); x.stroke();
-  x.rotate(-hd*D2R);
-  x.shadowColor = 'rgba(140,255,110,.6)'; x.shadowBlur = 6*dpr;
+  x.rotate(-hd*D2R); x.shadowColor = 'rgba(140,255,110,.6)'; x.shadowBlur = 6*dpr;
   for (let a=0; a<360; a+=5){
     const big = a%30 === 0, mid = a%10 === 0; x.save(); x.rotate(a*D2R);
     x.strokeStyle = big ? '#8cff6e' : mid ? '#56b845' : '#2f6b27'; x.lineWidth = (big?2.4:1.2)*dpr;
@@ -580,7 +607,8 @@ function drawDial(c, x, home){
   }
   x.textAlign = 'center'; x.textBaseline = 'middle';
   const lab = {0:'S',90:'V',180:'J',270:'Z'};
-  for (let a=0; a<360; a+=lab[a]===undefined && R < 90 ? 90 : 30){
+  for (let a=0; a<360; a+=30){
+    if (!lab[a] && R < 90*dpr) continue;
     x.save(); x.rotate(a*D2R); x.translate(0,-R+R*.2);
     if (lab[a]){ x.fillStyle = a === 0 ? '#ffb326' : '#8cff6e'; x.font = '700 '+(fs*1.3*dpr)+'px ui-monospace,monospace'; x.fillText(lab[a],0,0); }
     else { x.fillStyle = '#56b845'; x.font = (fs*.7*dpr)+'px ui-monospace,monospace'; x.fillText(String(a),0,0); }
@@ -600,86 +628,6 @@ function drawDial(c, x, home){
     x.moveTo(-R*.45,0); x.lineTo(-R*.1,0); x.moveTo(R*.1,0); x.lineTo(R*.45,0); x.moveTo(0,-R*.45); x.lineTo(0,-R*.1); x.moveTo(0,R*.1); x.lineTo(0,R*.45); x.stroke(); }
   x.restore();
 }
-
-/* ---------- KOMPAS (dílna) ---------- */
-$('kLock').onclick = lockAz;
-$('kClr').onclick = () => { S.tgt = null; saveS(); click(); };
-function uiKompas(){
-  const h = sen.heading;
-  if (h == null){ setH('kAz', NIL('ČEKÁ NA SIGNÁL')); setT('kDir',''); setT('kMil','');
-    setT('kWarn', sen.lastOri ? 'KOMPAS NEHLÁSÍ SEVER – TELEFON NEMÁ MAGNETOMETR' : 'ČEKÁM NA SENZORY…'); }
-  else {
-    setH('kAz', pad3(h)+'°'); setT('kDir', dirName(h)); setT('kMil', String(Math.round(h/360*6400) % 6400).padStart(4,'0')+' DÍLCŮ');
-    const tilt = Math.max(Math.abs(sen.beta||0), Math.abs(sen.gamma||0));
-    setT('kWarn', tilt > 35 ? 'NAKLONĚNO – DRŽ TELEFON VODOROVNĚ' : 'DRŽ VODOROVNĚ. V BETONU A U OCELI KOMPAS UJÍŽDÍ.');
-  }
-  setT('kTgt', tgtText(h)); setT('kBack', S.tgt == null ? '' : 'ZPĚTNÝ '+pad3(norm(S.tgt+180))+'°');
-}
-const drawKompas = (c, x) => drawDial(c, x, null);
-
-/* ---------- NÁVRAT ---------- */
-const nav = Object.assign({ rec:false, x:0, y:0, pts:[[0,0]], wps:[], steps:0, dist:0, gps0:null, gpsNow:null }, load('nav',{}));
-let gpsWatch = null;
-const saveNav = () => store('nav', { rec:nav.rec, x:nav.x, y:nav.y, pts:nav.pts, wps:nav.wps, steps:nav.steps, dist:nav.dist, gps0:nav.gps0 });
-function onStep(){
-  if (!nav.rec) return;
-  const h = sen.heading; if (h == null) return;
-  const L = S.stepLen; nav.x += L*Math.sin(h*D2R); nav.y += L*Math.cos(h*D2R);
-  nav.steps++; nav.dist += L;
-  if (nav.pts.length < 30000) nav.pts.push([+nav.x.toFixed(2), +nav.y.toFixed(2)]);
-  if (nav.steps % 10 === 0) saveNav();
-  if (curTab === 'navrat') beep(700,.015,0,.05);
-}
-function gpsStart(){
-  if (!navigator.geolocation || gpsWatch != null) return;
-  gpsWatch = navigator.geolocation.watchPosition(p => {
-    const g = { lat:p.coords.latitude, lon:p.coords.longitude, acc:p.coords.accuracy };
-    if (!nav.gps0 && g.acc <= 60){ nav.gps0 = g; saveNav(); }
-    nav.gpsNow = g; S.pos = { lat:g.lat, lon:g.lon, t:Date.now() };
-  }, () => {}, { enableHighAccuracy:true, maximumAge:5000, timeout:20000 });
-}
-function gpsStop(){ if (gpsWatch != null){ navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; } }
-$('nRec').onclick = () => {
-  audioInit();
-  if (!nav.rec){
-    if (nav.steps === 0){ nav.x = nav.y = 0; nav.pts = [[0,0]]; nav.wps = []; nav.gps0 = null; }
-    nav.rec = true; gpsStart(); beep(1000,.08); beep(1400,.08,.1);
-  } else { nav.rec = false; gpsStop(); beep(900,.1); }
-  saveNav();
-};
-$('nWp').onclick = () => { if (!nav.rec) return; nav.wps.push([+nav.x.toFixed(2), +nav.y.toFixed(2)]); saveNav(); beep(1200,.05); beep(1200,.05,.08); };
-$('nLock').onclick = lockAz;
-$('nTclr').onclick = () => { S.tgt = null; saveS(); click(); };
-$('nLm').onclick = () => { S.stepLen = Math.max(.3, +(S.stepLen - .05).toFixed(2)); saveS(); click(); };
-$('nLp').onclick = () => { S.stepLen = Math.min(1.2, +(S.stepLen + .05).toFixed(2)); saveS(); click(); };
-$('nRst').onclick = () => { if (!confirm('Smazat zaznamenanou trasu?')) return;
-  Object.assign(nav, { rec:false, x:0, y:0, pts:[[0,0]], wps:[], steps:0, dist:0, gps0:null, gpsNow:null }); gpsStop(); saveNav(); click(); };
-const homeBrg = () => norm(Math.atan2(-nav.x, -nav.y)*R2D);
-function uiNavrat(){
-  setT('nRec', nav.rec ? '[ PAUZA ]' : (nav.steps ? '[ POKRAČOVAT ]' : '[ START U VCHODU ]'));
-  $('nRec').classList.toggle('act', nav.rec);
-  const h = sen.heading, d = Math.hypot(nav.x, nav.y);
-  if (h == null){ setH('nAz', NIL('ČEKÁ')); setT('nAzD',''); } else { setH('nAz', pad3(h)+'°'); setT('nAzD', dirName(h)); }
-  if (nav.steps === 0){ setH('nDist', NIL(nav.rec ? 'JDI…' : 'STISKNI START')); setT('nTurn', nav.rec ? 'ZAZNAMENÁVÁM TRASU' : 'U VCHODU STISKNI START'); $('nTurn').className = 'mid'; }
-  else {
-    setH('nDist', U_(d < 100 ? d.toFixed(1) : Math.round(d), 'm'));
-    if (h != null && d > 1.5){ let r = norm(homeBrg() - h); if (r > 180) r -= 360; const ar = Math.abs(Math.round(r));
-      setT('nTurn', ar <= 10 ? '▲ JDI ROVNĚ ▲' : (r > 0 ? 'OTOČ VPRAVO '+ar+'° ▶' : '◀ OTOČ VLEVO '+ar+'°'));
-      $('nTurn').className = 'mid' + (ar > 10 ? ' amb' : ''); }
-    else { setT('nTurn', d <= 1.5 ? 'JSI U VCHODU' : 'ČEKÁM NA KOMPAS'); $('nTurn').className = 'mid'; }
-  }
-  setT('nTgt', tgtText(h)); setT('nSt', nav.rec ? '● REC '+nav.steps+' KR.' : '');
-  if (setOpen === 'sNav'){
-    setT('nSteps', String(nav.steps)); setT('nWalk', Math.round(nav.dist)+' m'); setT('nLen', S.stepLen.toFixed(2)+' m');
-    const g = nav.gpsNow;
-    setT('nGps', !nav.rec ? (nav.gps0 ? 'VCHOD ULOŽEN' : 'VYPNUTO') : !g ? 'HLEDÁM SIGNÁL' : g.acc > 50 ? 'SLABÝ ±'+Math.round(g.acc)+' m'
-      : nav.gps0 ? Math.round(hav(g, nav.gps0))+' m · '+pad3(brg(g, nav.gps0))+'°' : '±'+Math.round(g.acc)+' m');
-  }
-}
-function drawNavrat(c, x){
-  const d = Math.hypot(nav.x, nav.y);
-  drawDial(c, x, nav.steps && d > 1.5 && sen.heading != null ? homeBrg() : null);
-}
 function drawMap(c, x){
   const w = c.width, h = c.height; x.clearRect(0,0,w,h);
   let mnx = 0, mxx = 0, mny = 0, mxy = 0;
@@ -691,146 +639,26 @@ function drawMap(c, x){
   for (let gx = Math.floor((-ox/sc)/gs)*gs; gx <= (w-ox)/sc; gx += gs){ const X = ox+gx*sc; x.moveTo(X,0); x.lineTo(X,h); }
   for (let gy = Math.floor(((oy-h)/sc)/gs)*gs; gy <= oy/sc; gy += gs){ const Y = oy-gy*sc; x.moveTo(0,Y); x.lineTo(w,Y); } x.stroke();
   x.fillStyle = '#56b845'; x.font = (10*dpr)+'px ui-monospace,monospace'; x.textBaseline = 'top'; x.textAlign = 'left';
-  x.fillText('MAPA TRASY · MŘÍŽ '+gs+' m', 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('S ▲', w-6*dpr, 6*dpr);
+  x.fillText('MAPA · MŘÍŽ '+gs+' m', 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('S ▲', w-6*dpr, 6*dpr);
   x.shadowColor = 'rgba(140,255,110,.6)'; x.shadowBlur = 5*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 2*dpr; x.lineJoin = 'round'; x.beginPath();
   nav.pts.forEach((p,i) => { const q = P(p[0],p[1]); i ? x.lineTo(q[0],q[1]) : x.moveTo(q[0],q[1]); }); x.stroke();
-  x.fillStyle = '#ffb326'; x.textAlign = 'center'; x.textBaseline = 'bottom'; x.font = '700 '+(10*dpr)+'px ui-monospace,monospace';
-  nav.wps.forEach((p,i) => { const q = P(p[0],p[1]); x.beginPath(); x.arc(q[0],q[1],3.5*dpr,0,7); x.fill(); x.fillText(String(i+1), q[0], q[1]-5*dpr); });
+  x.fillStyle = '#ffb326'; x.textAlign = 'center'; x.textBaseline = 'bottom'; x.font = '700 '+(11*dpr)+'px ui-monospace,monospace';
+  nav.wps.forEach((p,i) => { const q = P(p[0],p[1]); x.beginPath(); x.arc(q[0],q[1],4*dpr,0,7); x.fill(); x.fillText(String(i+1), q[0], q[1]-6*dpr); });
   const e = P(0,0); x.strokeStyle = '#ffb326'; x.lineWidth = 2*dpr; x.strokeRect(e[0]-6*dpr, e[1]-6*dpr, 12*dpr, 12*dpr);
   x.textBaseline = 'top'; x.fillText('VCHOD', e[0], e[1]+9*dpr);
   const m = P(nav.x, nav.y); x.save(); x.translate(m[0],m[1]); x.rotate((sen.heading||0)*D2R); x.fillStyle = '#d9ffcc';
-  x.beginPath(); x.moveTo(0,-10*dpr); x.lineTo(-6*dpr,7*dpr); x.lineTo(0,3*dpr); x.lineTo(6*dpr,7*dpr); x.closePath(); x.fill(); x.restore();
+  x.beginPath(); x.moveTo(0,-11*dpr); x.lineTo(-7*dpr,8*dpr); x.lineTo(0,4*dpr); x.lineTo(7*dpr,8*dpr); x.closePath(); x.fill(); x.restore();
   x.shadowBlur = 0;
 }
-
-/* ---------- SEISMO ---------- */
-const seis = { buf:new Float32Array(720), i:0, lp:null, armed:false, armAt:0, lastAl:0, cal:false, calMax:0, ev:load('sev',[]), now:0 };
-function seisSample(v, now){
-  seis.buf[seis.i] = v; seis.i = (seis.i+1) % seis.buf.length; seis.now = v;
-  if (seis.cal && v > seis.calMax) seis.calMax = v;
-  if (seis.armed && now > seis.armAt && v > S.seisThr && now - seis.lastAl > 2000){
-    seis.lastAl = now; const t = new Date();
-    seis.ev.unshift(hm(t)+':'+pad(t.getSeconds())+' '+v.toFixed(3)); seis.ev = seis.ev.slice(0,12); store('sev', seis.ev);
-    for (let k=0;k<4;k++) beep(1050,.12,k*.16,.3); vib([200,80,200]);
-    setAlarm(true); setTimeout(() => { if (!otoAlarm()) setAlarm(false); }, 2500);
-  }
-}
-$('sArm').onclick = () => { audioInit(); seis.armed = !seis.armed; if (seis.armed){ seis.armAt = performance.now() + 4000; beep(800,.06); } else click(); };
-$('sAuto').onclick = () => { audioInit(); if (seis.cal) return; seis.cal = true; seis.calMax = 0; setT('sAuto','[ MĚŘÍM ŠUM… ]');
-  setTimeout(() => { seis.cal = false; S.seisThr = Math.max(.02, +(seis.calMax*1.8).toFixed(3)); saveS(); setT('sAuto','[ AUTO PRÁH – ZMĚŘ ŠUM 4 s ]'); beep(1300,.08); }, 4000); };
-$('sDn').onclick = () => { S.seisThr = Math.max(.01, +(S.seisThr/1.25).toFixed(3)); saveS(); click(); };
-$('sUp').onclick = () => { S.seisThr = Math.min(20, +(S.seisThr*1.25).toFixed(3)); saveS(); click(); };
-$('sClr').onclick = () => { seis.ev = []; store('sev', []); click(); };
-function seisPeak(){ let m = 0; for (const v of seis.buf) if (v > m) m = v; return m; }
-function uiSeismo(){
-  const live = performance.now() - sen.lastMot < 3000, v = seis.now, t = S.seisThr;
-  setH('sNow', live ? v.toFixed(3) : NIL('ČEKÁ NA SENZOR')); setT('sPk', 'ŠPIČKA '+seisPeak().toFixed(3)); setT('sThr', t.toFixed(3));
-  const r = v / t, el = $('sLvl');
-  setT('sLvl', !live ? '' : r < .3 ? 'KLID' : r < .7 ? 'SLABÉ' : r < 1 ? 'ZVÝŠENÉ' : 'SILNÉ');
-  el.className = 'mid' + (r >= 1 ? ' red' : r >= .7 ? ' amb' : '');
-  const p = performance.now(), b = $('sArm');
-  setT('sArm', !seis.armed ? '[ ODJISTIT POPLACH ]' : p < seis.armAt ? '[ POLOŽ… '+Math.ceil((seis.armAt-p)/1000)+' ]' : '[ HLÍDÁ – ZAJISTIT ]');
-  b.classList.toggle('act', seis.armed);
-  setT('sLog', 'UDÁLOSTI: ' + (seis.ev.length ? seis.ev.join(' · ') : 'ŽÁDNÉ'));
-}
-function drawSeismo(c, x){
-  const w = c.width, h = c.height, mid = h/2, n = seis.buf.length; x.clearRect(0,0,w,h);
-  const scale = Math.max(S.seisThr*1.6, seisPeak()*1.15, .02);
-  x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1; x.beginPath();
-  for (let i=1;i<6;i++){ const X = w*i/6; x.moveTo(X,0); x.lineTo(X,h); }
-  for (let i=1;i<4;i++){ const Y = h*i/4; x.moveTo(0,Y); x.lineTo(w,Y); } x.stroke();
-  const ty = S.seisThr/scale*(h/2-4*dpr);
-  x.strokeStyle = 'rgba(255,179,38,.8)'; x.setLineDash([6*dpr,5*dpr]); x.beginPath();
-  x.moveTo(0,mid-ty); x.lineTo(w,mid-ty); x.moveTo(0,mid+ty); x.lineTo(w,mid+ty); x.stroke(); x.setLineDash([]);
-  x.shadowColor = 'rgba(140,255,110,.7)'; x.shadowBlur = 5*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 1.3*dpr; x.beginPath();
-  for (let k=0;k<n;k++){ const v = seis.buf[(seis.i + k) % n], X = k/(n-1)*w, a = Math.min(1, v/scale)*(h/2-4*dpr), s = k%2 ? 1 : -1;
-    k ? x.lineTo(X, mid + s*a) : x.moveTo(X, mid + s*a); }
-  x.stroke(); x.shadowBlur = 0;
-  x.fillStyle = '#56b845'; x.font = (10*dpr)+'px ui-monospace,monospace'; x.textAlign = 'left'; x.textBaseline = 'top';
-  x.fillText('±'+scale.toFixed(3), 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('−12 s', w-6*dpr, 6*dpr);
+function drawKompas(c, x){
+  if (nav.rec && kMap) return drawMap(c, x);
+  const d = Math.hypot(nav.x, nav.y);
+  drawDial(c, x, nav.rec && nav.steps && d > 1.5 && sen.heading != null ? homeBrg() : null);
 }
 
-/* ---------- TMA ---------- */
-function sunEvent(date, lat, lon, zen, rising){
-  const md = (a,b) => ((a % b) + b) % b;
-  const start = new Date(date.getFullYear(),0,0), N = Math.floor((new Date(date.getFullYear(),date.getMonth(),date.getDate()) - start)/864e5);
-  const lh = lon/15, t = N + ((rising?6:18) - lh)/24, M = .9856*t - 3.289;
-  const L = md(M + 1.916*Math.sin(M*D2R) + .020*Math.sin(2*M*D2R) + 282.634, 360);
-  let RA = md(Math.atan(.91764*Math.tan(L*D2R))*R2D, 360);
-  RA = (RA + Math.floor(L/90)*90 - Math.floor(RA/90)*90)/15;
-  const sD = .39782*Math.sin(L*D2R), cD = Math.cos(Math.asin(sD));
-  const cH = (Math.cos(zen*D2R) - sD*Math.sin(lat*D2R))/(cD*Math.cos(lat*D2R));
-  if (cH > 1 || cH < -1) return null;
-  const H = (rising ? 360 - Math.acos(cH)*R2D : Math.acos(cH)*R2D)/15;
-  const UT = md(H + RA - .06571*t - 6.622 - lh, 24);
-  return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) + UT*36e5);
-}
-function sunDay(d){ const p = S.pos || { lat:50.08, lon:14.43 };
-  return { sr:sunEvent(d,p.lat,p.lon,90.833,true), ss:sunEvent(d,p.lat,p.lon,90.833,false),
-    cd:sunEvent(d,p.lat,p.lon,96,false), cdw:sunEvent(d,p.lat,p.lon,96,true), nd:sunEvent(d,p.lat,p.lon,102,false) }; }
-function duskInfo(){ const now = new Date(); return { now, td:sunDay(now), tm:sunDay(new Date(now.getTime()+864e5)) }; }
-$('tGps').onclick = () => { audioInit(); locate(true); };
-function uiTma(){
-  const { now, td, tm } = duskInfo();
-  setT('tSs', 'ZÁPAD '+hm(td.ss)); setT('tCd', 'TMA '+hm(td.cd));
-  const big = $('tBig');
-  if (!td.cd || !td.cdw){ setT('tHead','POLÁRNÍ PODMÍNKY'); setH('tBig', NIL('NELZE SPOČÍTAT')); }
-  else if (now < td.cdw){ setT('tHead','TMA – SVĚTLO ZA'); setH('tBig', fmtHM(td.cdw-now)); big.className = 'mid amb'; }
-  else if (now < td.cd){ const left = td.cd - now; setT('tHead', now < td.ss ? 'DO TMY' : 'SOUMRAK – DO TMY'); setH('tBig', fmtHM(left)); big.className = 'mid' + (left < 36e5 ? ' amb' : ''); }
-  else { setT('tHead','TMA – SVĚTLO ZA'); setH('tBig', fmtHM(tm.cdw-now)); big.className = 'mid amb'; }
-  if (td.cdw && td.cd){ const a = td.cdw.getTime(), b = td.cd.getTime(), f = (now < a || now > b) ? 1 : (now-a)/(b-a); $('tBar').style.width = ((1-f)*100)+'%'; }
-  if (setOpen === 'sOto'){
-    setT('tA', hm(td.ss)); setT('tB', hm(td.cd)); setT('tC', hm(td.nd)); setT('tD', hm(tm.cdw));
-    setT('tPos', geoMsg ? 'POLOHA: '+geoMsg : S.pos ? 'POLOHA: '+S.pos.lat.toFixed(3)+'N '+S.pos.lon.toFixed(3)+'E · '+(S.pos.t ? new Date(S.pos.t).toLocaleDateString('cs-CZ') : '')
-      : 'POLOHA: VÝCHOZÍ PRAHA – ZAMĚŘ GPS');
-  }
-}
-
-/* ---------- OTOČKA ---------- */
-const oto = Object.assign({ mins:40, start:null, end:null, warned:false, ack:false }, load('oto',{}));
-const saveOto = () => store('oto', oto);
-let lastSiren = 0;
-const otoAlarm = () => oto.end && Date.now() >= oto.end && !oto.ack;
-function setMins(m){ if (oto.start) return; oto.mins = Math.max(5, Math.min(600, m)); saveOto(); click(); }
-document.querySelectorAll('#oPre .b').forEach(b => b.onclick = () => setMins(+b.dataset.m));
-$('oM').onclick = () => setMins(oto.mins - 5);
-$('oP').onclick = () => setMins(oto.mins + 5);
-$('oSug').onclick = () => {
-  if (oto.start) return; const { now, td } = duskInfo();
-  const dusk = td.cd && now < td.cd && now > (td.cdw || 0) ? td.cd : null;
-  if (!dusk){ alert('Už je tma – limit podle soumraku nejde navrhnout.'); return; }
-  const avail = (dusk - now)/60000 - 15; setMins(Math.max(5, Math.floor(avail/2/5)*5)); beep(1200,.06);
-};
-$('oGo').onclick = () => { audioInit();
-  if (otoAlarm()){ oto.ack = true; saveOto(); setAlarm(false); beep(600,.1); return; }
-  if (oto.start){ if (!confirm('Zrušit časovač?')) return; oto.start = oto.end = null; oto.ack = false; saveOto(); setAlarm(false); click(); return; }
-  oto.start = Date.now(); oto.end = oto.start + oto.mins*60000; oto.warned = false; oto.ack = false; saveOto(); beep(1000,.08); beep(1400,.12,.1); };
-$('oX').onclick = () => { if (oto.start && !confirm('Zrušit časovač?')) return; oto.start = oto.end = null; oto.ack = false; saveOto(); setAlarm(false); click(); };
-function otoTick(){
-  if (!oto.end) return; const now = Date.now(), rem = oto.end - now;
-  if (!oto.warned && rem <= 5*60000 && rem > 0 && oto.mins > 10){ oto.warned = true; saveOto(); beep(900,.15); beep(900,.15,.25); vib([200,100,200]); }
-  if (otoAlarm()){ setAlarm(true); if (now - lastSiren > 20000){ lastSiren = now; siren(); } }
-}
-function uiOtocka(){
-  uiTma();
-  const now = Date.now(), run = !!oto.start, g = $('oGo');
-  $('oSug').style.display = run ? 'none' : '';
-  document.querySelectorAll('#oPre .b').forEach(b => b.classList.toggle('act', +b.dataset.m === oto.mins && !run));
-  if (!run){ setT('oHead','LIMIT UVNITŘ'); setH('oBig', fmtDur(oto.mins*60000)); $('oBig').className = 'big';
-    setT('oSub','LIMIT ZMĚNÍŠ V NASTAVENÍ NEBO DLE TMY'); setH('oIn', NIL('—')); setH('oAt', NIL('—'));
-    setT('oGo','[ START U VCHODU ]'); g.className = 'b bb'; return; }
-  setT('oIn', hm(new Date(oto.start))+' · UVNITŘ '+fmtDur(now - oto.start)); setT('oAt', hm(new Date(oto.end)));
-  const rem = oto.end - now;
-  if (rem > 0){ setT('oHead','ČAS DO OTOČKY'); setH('oBig', fmtDur(rem)); $('oBig').className = 'big' + (rem < 5*60000 ? ' amb' : '');
-    setT('oSub', rem < 5*60000 ? 'PŘIPRAV SE NA NÁVRAT' : 'BĚŽÍ · NECH DISPLEJ ZAPNUTÝ'); setT('oGo','[ ZRUŠIT ČASOVAČ ]'); g.className = 'b bb warn'; }
-  else { setT('oHead','ČAS SE OTOČIT'); setH('oBig', '+'+fmtDur(-rem)); $('oBig').className = 'big red' + (oto.ack ? '' : ' blink');
-    setT('oSub', oto.ack ? 'PŘEKROČENO – VRACEJ SE' : '▲ VRAŤ SE K VCHODU ▲');
-    if (otoAlarm()){ setT('oGo','[ BERU NA VĚDOMÍ ]'); g.className = 'b bb warn act'; } else { setT('oGo','[ UKONČIT ČASOVAČ ]'); g.className = 'b bb warn'; } }
-}
-
-/* ---------- MIKROFON (HLUK + HLOUBKA) ---------- */
+/* ---------- MIKROFON ---------- */
 const DB_OFF = 100;
-const mic = { stream:null, src:null, an:null, sink:null, time:null, freq:null, users:new Set(), pend:null, err:'' };
+const mic = { stream:null, src:null, an:null, sink:null, time:null, users:new Set(), pend:null, err:'' };
 function micAcquire(u){
   audioInit(); mic.users.add(u);
   if (mic.stream) return Promise.resolve(true);
@@ -844,7 +672,7 @@ function micAcquire(u){
       mic.an = actx.createAnalyser(); mic.an.fftSize = 2048; mic.an.smoothingTimeConstant = .3;
       mic.sink = actx.createGain(); mic.sink.gain.value = 0;
       mic.src.connect(mic.an); mic.an.connect(mic.sink); mic.sink.connect(actx.destination);
-      mic.time = new Float32Array(mic.an.fftSize); mic.freq = new Float32Array(mic.an.frequencyBinCount); mic.err = '';
+      mic.time = new Float32Array(mic.an.fftSize); mic.err = '';
       return true;
     } catch(e){ mic.err = devErr('MIKROFON', e); mic.users.clear(); return false; }
     finally { mic.pend = null; }
@@ -865,92 +693,91 @@ function micTick(){
   let s = 0, pk = 0, pi = 0;
   for (let i=0; i<mic.time.length; i++){ const v = mic.time[i]; s += v*v; const a = Math.abs(v); if (a > pk){ pk = a; pi = i; } }
   const rms = Math.sqrt(s/mic.time.length), now = performance.now();
-  if (mic.users.has('hluk')){
-    mic.an.getFloatFrequencyData(mic.freq);
-    const bw = actx.sampleRate / mic.an.fftSize;
-    const band = (f1, f2) => { let p = 0, n = 0;
-      for (let k = Math.max(1, Math.floor(f1/bw)); k <= Math.min(mic.freq.length-1, Math.ceil(f2/bw)); k++){ p += Math.pow(10, mic.freq[k]/10); n++; }
-      return n ? 10*Math.log10(p/n + 1e-12) : -120; };
-    hlukSample(Math.max(20, Math.min(120, 20*Math.log10(rms+1e-9) + DB_OFF)), band(40,250), band(300,3500), now);
-  }
+  if (mic.users.has('hlidac')) hlSample(Math.max(20, Math.min(120, 20*Math.log10(rms+1e-9) + DB_OFF)), now);
   if (mic.users.has('hloubka')) hbAuto(pk, pi, now);
 }
 setInterval(micTick, 33);
 
-/* ---------- HLUK ---------- */
-const hl = { buf:new Float32Array(360).fill(20), i:0, db:0, lo:0, mid:0, armed:false, armAt:0, lastAl:0, cal:false, calMax:0, ev:load('hev',[]), quiet:false };
-function hlukSample(db, lo, mid, now){
-  hl.db = hl.db ? hl.db*.55 + db*.45 : db;
-  hl.lo = hl.lo*.7 + clamp01((lo+100)/70)*.3; hl.mid = hl.mid*.7 + clamp01((mid+100)/70)*.3;
-  hl.buf[hl.i] = db; hl.i = (hl.i+1) % hl.buf.length;
-  if (hl.cal && db > hl.calMax) hl.calMax = db;
-  if (hl.armed && now > hl.armAt && db > S.hlThr && now - hl.lastAl > 2500){
-    hl.lastAl = now; const t = new Date();
-    hl.ev.unshift(hm(t)+':'+pad(t.getSeconds())+' '+Math.round(db)+' dB'); hl.ev = hl.ev.slice(0,12); store('hev', hl.ev);
-    for (let k=0;k<4;k++) beep(1250,.11,k*.15,.3); vib([200,80,200]);
-    setAlarm(true); setTimeout(() => { if (!otoAlarm()) setAlarm(false); }, 2500);
+/* ---------- SEISMO + HLÍDAČ ---------- */
+const SENS = { low:{ n:'NÍZKÁ', k:3, db:14 }, mid:{ n:'STŘEDNÍ', k:2, db:9 }, high:{ n:'VYSOKÁ', k:1.5, db:5 } };
+const seis = { buf:new Float32Array(720), i:0, lp:null, now:0, ev:load('sev',[]) };
+const hd = { phase:'off', t0:0, calA:0, calDb:0, dbThr:70, db:0, lastAl:0 };
+function alarmHit(kind, val){
+  const now = performance.now(); if (now - hd.lastAl < 4500) return; hd.lastAl = now;
+  const t = new Date(); seis.ev.unshift(hm(t)+':'+pad(t.getSeconds())+' '+kind+' '+val); seis.ev = seis.ev.slice(0,12); store('sev', seis.ev);
+  siren(); setAlarm(true); setTimeout(() => { if (!otoAlarm()) setAlarm(false); }, 3000);
+}
+function seisSample(v, now){
+  seis.buf[seis.i] = v; seis.i = (seis.i+1) % seis.buf.length; seis.now = v;
+  if (hd.phase === 'cal' && v > hd.calA) hd.calA = v;
+  if (hd.phase === 'on' && v > S.seisThr) alarmHit('OTŘES', v.toFixed(2));
+}
+function hlSample(db, now){
+  hd.db = hd.db ? hd.db*.55 + db*.45 : db;
+  if (hd.phase === 'cal' && db > hd.calDb) hd.calDb = db;
+  if (hd.phase === 'on' && db > hd.dbThr) alarmHit('ZVUK', Math.round(db)+' dB');
+}
+async function hlStart(){
+  hd.phase = 'pos'; hd.t0 = performance.now(); hd.calA = 0; hd.calDb = 0; beep(800,.06);
+  await micAcquire('hlidac');
+}
+function hlStop(){ hd.phase = 'off'; micRelease('hlidac'); setAlarm(false); beep(600,.12); }
+function hlTick(){
+  const el = performance.now() - hd.t0;
+  if (hd.phase === 'pos' && el > 5000){ hd.phase = 'cal'; hd.calA = 0; hd.calDb = 0; }
+  else if (hd.phase === 'cal' && el > 8000){
+    const s = SENS[S.sens];
+    S.seisThr = Math.max(.03, +(Math.max(hd.calA, .01)*s.k).toFixed(3)); saveS();
+    hd.dbThr = Math.min(115, Math.round((hd.calDb || 40) + s.db));
+    hd.phase = 'on'; hd.lastAl = performance.now(); beep(1300,.05); beep(1300,.05,.1);
   }
 }
-async function hlukEnter(){ const ok = await micAcquire('hluk'); if (ok && curTab !== 'hluk' && !hl.armed) micRelease('hluk'); }
-function hlukLeave(){ if (!hl.armed) micRelease('hluk'); }
-$('hArm').onclick = async () => { audioInit();
-  if (hl.armed){ hl.armed = false; click(); if (curTab !== 'hluk') micRelease('hluk'); return; }
-  if (!(await micAcquire('hluk'))) return;
-  hl.armed = true; hl.armAt = performance.now() + 4000; beep(800,.06); };
-$('hAuto').onclick = async () => { audioInit(); if (hl.cal) return; if (!(await micAcquire('hluk'))) return;
-  hl.cal = true; hl.calMax = 0; setT('hAuto','[ MĚŘÍM TICHO… ]');
-  setTimeout(() => { hl.cal = false; S.hlBase = Math.round(hl.calMax); S.hlThr = Math.min(115, Math.round(hl.calMax + 8)); saveS();
-    setT('hAuto','[ AUTO PRÁH – ZMĚŘ TICHO 3 s ]'); beep(1300,.08); }, 3000); };
-$('hDn').onclick = () => { S.hlThr = Math.max(25, S.hlThr - 2); saveS(); click(); };
-$('hUp').onclick = () => { S.hlThr = Math.min(115, S.hlThr + 2); saveS(); click(); };
-$('hQuiet').onclick = () => { hl.quiet = !hl.quiet; click(); };
-$('hClr').onclick = () => { hl.ev = []; store('hev', []); click(); };
-function quietLvl(db){ const b = S.hlBase || 40; return db < b + 5 ? 0 : db < b + 15 ? 1 : 2; }
-function uiHluk(){
-  const on = !!mic.stream && mic.users.has('hluk');
-  setT('hErr', on ? '' : mic.err || 'PŘIPOJUJI MIKROFON…');
-  setH('hDb', on ? U_(Math.round(hl.db), 'dB') : NIL(mic.err ? 'BEZ MIKROFONU' : 'ČEKÁ'));
-  setH('hThr', U_(S.hlThr, 'dB'));
-  $('hLo').style.width = (on ? hl.lo*100 : 0)+'%'; $('hMid').style.width = (on ? hl.mid*100 : 0)+'%';
-  const r = hl.db - S.hlThr, el = $('hLvl');
-  if (!on){ setT('hLvl',''); }
-  else if (hl.quiet){ const q = quietLvl(hl.db); setT('hLvl', ['TICHO','SLYŠET','HLASITĚ'][q]); el.className = 'mid' + ['',' amb',' red'][q]; }
-  else { setT('hLvl', r < -12 ? 'KLID' : r < -5 ? 'SLABÉ' : r < 0 ? 'ZVÝŠENÉ' : 'SILNÉ'); el.className = 'mid' + (r >= 0 ? ' red' : r >= -5 ? ' amb' : ''); }
-  const p = performance.now();
-  setT('hArm', !hl.armed ? '[ ODJISTIT HLÍDÁNÍ ]' : p < hl.armAt ? '[ POLOŽ… '+Math.ceil((hl.armAt-p)/1000)+' ]' : '[ HLÍDÁ – ZAJISTIT ]');
-  $('hArm').classList.toggle('act', hl.armed); $('hQuiet').classList.toggle('act', hl.quiet);
-  setT('hLog', 'UDÁLOSTI: ' + (hl.ev.length ? hl.ev.join(' · ') : 'ŽÁDNÉ') + ' · PRÁH '+S.hlThr+' dB');
+holdBtn($('sGo'), () => hd.phase === 'off' ? { hold:false, act:hlStart } : { hold:true, act:hlStop });
+$('sSens').onclick = () => { S.sens = cyc(['low','mid','high'], S.sens); saveS(); click(); };
+$('sClr').onclick = () => { seis.ev = []; store('sev', []); click(); };
+function seisPeak(){ let m = 0; for (const v of seis.buf) if (v > m) m = v; return m; }
+function uiSeismo(){
+  const live = performance.now() - sen.lastMot < 3000, v = seis.now, t = S.seisThr;
+  setH('sNow', live ? v.toFixed(3) : NIL('ČEKÁ NA SENZOR')); setT('sPk', 'ŠPIČKA '+seisPeak().toFixed(3));
+  const r = v / t, el = $('sLvl');
+  setT('sLvl', !live ? '' : r < .3 ? 'KLID' : r < .7 ? 'SLABÉ' : r < 1 ? 'ZVÝŠENÉ' : 'SILNÉ');
+  el.className = 'mid' + (r >= 1 ? ' red' : r >= .7 ? ' amb' : '');
+  const on = hd.phase !== 'off', micOn = !!mic.stream && mic.users.has('hlidac');
+  setT('sMic', on ? (micOn ? 'ZVUK '+Math.round(hd.db)+' dB' : 'ZVUK: BEZ MIKROFONU') : '');
+  setT('sThrT', hd.phase === 'on' ? 'PRÁH '+t.toFixed(2)+' · '+hd.dbThr+' dB' : '');
+  setT('sErr', on && mic.err && !micOn ? mic.err+' – HLÍDÁ JEN OTŘESY' : '');
+  const el2 = (performance.now() - hd.t0)/1000;
+  lbl('sGo', hd.phase === 'off' ? '[ HLÍDAT ]' : hd.phase === 'pos' ? 'POLOŽ A ODEJDI '+Math.ceil(5-el2)+' s' : hd.phase === 'cal' ? 'MĚŘÍM TICHO '+Math.ceil(8-el2)+' s'
+    : 'HLÍDÁ · ZAJISTIT DRŽ 1,5 s');
+  $('sGo').className = 'b bb hold' + (on ? ' warn act' : '');
+  setT('sSens', 'CITLIVOST '+SENS[S.sens].n);
+  setT('sLog', 'POPLACHY: ' + (seis.ev.length ? seis.ev.join(' · ') : 'ŽÁDNÉ'));
 }
-function drawHluk(c, x){
-  const w = c.width, h = c.height, n = hl.buf.length; x.clearRect(0,0,w,h);
-  if (hl.quiet && mic.stream){
-    const q = quietLvl(hl.db), col = ['#8cff6e','#ffb326','#ff4b2b'][q];
-    x.fillStyle = col; x.globalAlpha = .18; x.fillRect(0,0,w,h); x.globalAlpha = 1;
-    x.strokeStyle = col; x.lineWidth = 3*dpr; x.strokeRect(6*dpr,6*dpr,w-12*dpr,h-12*dpr);
-    x.fillStyle = col; x.shadowColor = col; x.shadowBlur = 14*dpr; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = '700 '+Math.min(w*.14, h*.32)+'px ui-monospace,monospace'; x.fillText(['TICHO','SLYŠET','HLASITĚ'][q], w/2, h/2);
-    x.shadowBlur = 0; x.font = (10*dpr)+'px ui-monospace,monospace'; x.fillText('TICHÝ POHYB · TVŮJ VLASTNÍ HLUK', w/2, h-16*dpr); return;
-  }
-  const lo = 20, hi = 110, Y = v => h - 4*dpr - (Math.min(hi, Math.max(lo, v)) - lo)/(hi-lo)*(h-8*dpr);
+function drawSeismo(c, x){
+  const w = c.width, h = c.height, mid = h/2, n = seis.buf.length; x.clearRect(0,0,w,h);
+  const scale = Math.max(S.seisThr*1.6, seisPeak()*1.15, .02);
   x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1; x.beginPath();
   for (let i=1;i<6;i++){ const X = w*i/6; x.moveTo(X,0); x.lineTo(X,h); }
-  for (let v=30; v<hi; v+=20){ const yy = Y(v); x.moveTo(0,yy); x.lineTo(w,yy); } x.stroke();
-  x.strokeStyle = 'rgba(255,179,38,.8)'; x.setLineDash([6*dpr,5*dpr]); x.beginPath(); x.moveTo(0,Y(S.hlThr)); x.lineTo(w,Y(S.hlThr)); x.stroke(); x.setLineDash([]);
-  x.shadowColor = 'rgba(140,255,110,.7)'; x.shadowBlur = 5*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 1.6*dpr; x.beginPath();
-  for (let k=0;k<n;k++){ const X = k/(n-1)*w, yy = Y(hl.buf[(hl.i+k)%n]); k ? x.lineTo(X,yy) : x.moveTo(X,yy); }
+  for (let i=1;i<4;i++){ const Y = h*i/4; x.moveTo(0,Y); x.lineTo(w,Y); } x.stroke();
+  const ty = S.seisThr/scale*(h/2-4*dpr);
+  x.strokeStyle = 'rgba(255,179,38,.8)'; x.setLineDash([6*dpr,5*dpr]); x.beginPath();
+  x.moveTo(0,mid-ty); x.lineTo(w,mid-ty); x.moveTo(0,mid+ty); x.lineTo(w,mid+ty); x.stroke(); x.setLineDash([]);
+  x.shadowColor = 'rgba(140,255,110,.7)'; x.shadowBlur = 5*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 1.3*dpr; x.beginPath();
+  for (let k=0;k<n;k++){ const v = seis.buf[(seis.i + k) % n], X = k/(n-1)*w, a = Math.min(1, v/scale)*(h/2-4*dpr), s = k%2 ? 1 : -1;
+    k ? x.lineTo(X, mid + s*a) : x.moveTo(X, mid + s*a); }
   x.stroke(); x.shadowBlur = 0;
   x.fillStyle = '#56b845'; x.font = (10*dpr)+'px ui-monospace,monospace'; x.textAlign = 'left'; x.textBaseline = 'top';
-  x.fillText('20–110 dB', 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('−12 s', w-6*dpr, 6*dpr);
+  x.fillText('±'+scale.toFixed(3), 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('−12 s', w-6*dpr, 6*dpr);
 }
 
 /* ---------- HLOUBKA ---------- */
-const hb = { mode:'sachta', run:false, t0:0, last:null, hist:load('hhist',[]), base:0, drun:false, dt0:0, dist:null };
+const hb = { run:false, t0:0, last:null, hist:load('hhist',[]), base:0 };
 function depthFrom(t){ const g = 9.81, c = 343, a = 1/c, b = Math.sqrt(2/g); const s = (-b + Math.sqrt(b*b + 4*a*t))/(2*a); return s*s; }
 function hbStop(tEnd){
   if (!hb.run) return; hb.run = false; const t = (tEnd - hb.t0)/1000;
   if (t < .15){ hb.last = null; return; }
   const h = depthFrom(t), tf = Math.sqrt(2*h/9.81);
-  hb.last = { t, h, v:9.81*tf*3.6, naive:.5*9.81*t*t };
+  hb.last = { t, h, v:9.81*tf*3.6 };
   hb.hist.unshift(t.toFixed(2)+' s → '+(h<100?h.toFixed(1):Math.round(h))+' m'); hb.hist = hb.hist.slice(0,5); store('hhist', hb.hist);
   beep(1400,.06);
 }
@@ -960,46 +787,26 @@ function hbAuto(pk, pi, now){
   if (pk > Math.max(hb.base*4, .06)){ const tp = now - (mic.time.length - pi)/actx.sampleRate*1000; hbStop(Math.max(hb.t0 + 300, tp)); }
 }
 function hbEnter(){ if (S.hbAuto) micAcquire('hloubka'); }
-function hbLeave(){ hb.run = false; hb.drun = false; micRelease('hloubka'); }
-$('hbS').onclick = () => { hb.mode = 'sachta'; click(); };
-$('hbD').onclick = () => { hb.mode = 'vzdal'; click(); };
+function hbLeave(){ hb.run = false; micRelease('hloubka'); }
 $('hbGo').onclick = () => { audioInit(); const now = performance.now();
   if (!hb.run){ hb.run = true; hb.t0 = now; hb.base = 0; hb.last = null; } else hbStop(now); };
 $('hbAu').onclick = async () => { audioInit(); S.hbAuto = !S.hbAuto; saveS(); click();
   if (S.hbAuto){ if (!(await micAcquire('hloubka'))){ S.hbAuto = false; saveS(); } } else micRelease('hloubka'); };
 $('hbClr').onclick = () => { hb.hist = []; hb.last = null; store('hhist', []); click(); };
-$('hdGo').onclick = () => { audioInit(); const now = performance.now();
-  if (!hb.drun){ hb.drun = true; hb.dt0 = now; hb.dist = null; beep(1100,.04); }
-  else { hb.drun = false; const t = (now - hb.dt0)/1000; hb.dist = { t, d:t*343 }; beep(1400,.06); } };
-const fmtDist = d => d >= 1000 ? U_((d/1000).toFixed(2),'km') : U_(Math.round(d),'m');
 function uiHloubka(){
-  const sa = hb.mode === 'sachta';
-  $('hbS').classList.toggle('act', sa); $('hbD').classList.toggle('act', !sa);
-  $('hbSa').style.display = sa ? 'flex' : 'none'; $('hbVz').style.display = sa ? 'none' : 'flex';
-  const now = performance.now();
-  setT('hbAu', S.hbAuto ? '[ AUTO-STOP MIKROFONEM: ZAP ]' : '[ AUTO-STOP MIKROFONEM: VYP ]'); $('hbAu').classList.toggle('act', S.hbAuto);
-  if (sa){
-    setT('hbErr', S.hbAuto && mic.err && !mic.stream ? mic.err : S.hbAuto ? 'AUTO-STOP: STOPKY ZASTAVÍ ZVUK DOPADU' : 'PUSŤ KÁMEN = START · USLYŠÍŠ DOPAD = ZNOVU');
-    setT('hbGo', hb.run ? '▼ DOPAD ▼' : '▲ START – PUSŤ KÁMEN ▲'); $('hbGo').classList.toggle('act', hb.run);
-    const L = hb.last;
-    if (hb.run){ setH('hbBig', U_(((now - hb.t0)/1000).toFixed(2),'s')); $('hbBig').className = 'big amb'; setH('hbT', NIL('—')); setH('hbV', NIL('—')); }
-    else if (L){ setH('hbBig', U_(L.h < 100 ? L.h.toFixed(1) : Math.round(L.h),'m')); $('hbBig').className = 'big';
-      setT('hbT', L.t.toFixed(2)+' s'); setT('hbV', Math.round(L.v)+' km/h'); }
-    else { setH('hbBig', NIL('NEMĚŘENO')); $('hbBig').className = 'big'; setH('hbT', NIL('—')); setH('hbV', NIL('—')); }
-    if (L) setT('hbN', L.naive.toFixed(1)+' m'); else setH('hbN', NIL('—'));
-    setT('hbHist', 'HISTORIE: ' + (hb.hist.length ? hb.hist.join(' · ') : 'PRÁZDNÁ'));
-  } else {
-    setT('hdGo', hb.drun ? '◉ ZVUK – SLYŠÍM' : '✶ ZÁBLESK – VIDÍM'); $('hdGo').classList.toggle('act', hb.drun);
-    if (hb.drun){ const t = (now - hb.dt0)/1000; setH('hdBig', U_(t.toFixed(1),'s')); $('hdBig').className = 'big amb'; setT('hdT', '≈ '+(t*343 >= 1000 ? (t*.343).toFixed(2)+' km' : Math.round(t*343)+' m')); }
-    else if (hb.dist){ setH('hdBig', fmtDist(hb.dist.d)); $('hdBig').className = 'big'; setT('hdT', hb.dist.t.toFixed(2)+' s'); }
-    else { setH('hdBig', NIL('NEMĚŘENO')); $('hdBig').className = 'big'; setH('hdT', NIL('—')); }
-  }
+  const now = performance.now(), L = hb.last;
+  setT('hbAu', S.hbAuto ? 'AUTO-STOP ZAP' : 'AUTO-STOP VYP'); $('hbAu').classList.toggle('act', S.hbAuto);
+  setT('hbErr', S.hbAuto && mic.err && !mic.stream ? mic.err : S.hbAuto ? 'AUTO-STOP: STOPKY ZASTAVÍ ZVUK DOPADU' : 'PUSŤ KÁMEN = START · USLYŠÍŠ DOPAD = ZNOVU');
+  setT('hbGo', hb.run ? '▼ DOPAD ▼' : '▲ START – PUSŤ KÁMEN ▲'); $('hbGo').classList.toggle('act', hb.run);
+  if (hb.run){ setH('hbBig', U_(((now - hb.t0)/1000).toFixed(2),'s')); $('hbBig').className = 'big amb'; setH('hbT', NIL('—')); setH('hbV', NIL('—')); }
+  else if (L){ setH('hbBig', U_(L.h < 100 ? L.h.toFixed(1) : Math.round(L.h),'m')); $('hbBig').className = 'big'; setT('hbT', L.t.toFixed(2)+' s'); setT('hbV', Math.round(L.v)+' km/h'); }
+  else { setH('hbBig', NIL('NEMĚŘENO')); $('hbBig').className = 'big'; setH('hbT', NIL('—')); setH('hbV', NIL('—')); }
+  setT('hbHist', 'HISTORIE: ' + (hb.hist.length ? hb.hist.join(' · ') : 'PRÁZDNÁ'));
 }
 
 /* ---------- SIGNÁL ---------- */
 const UN = 200, SOS = [UN,UN,UN,UN,UN,3*UN, 3*UN,UN,3*UN,UN,3*UN,3*UN, UN,UN,UN,UN,UN,7*UN];
-const sg = { bT:null, ovl:null };
-const wh = { on:false, T:null, hold:null };
+const sg = { bT:null, ovl:null }, wh = { on:false, T:null };
 const ovl = $('ovl'), ovlC = $('ovlC');
 function ovlOpen(kind){
   sg.ovl = kind; ovl.style.display = 'block'; $('ovlR').style.display = kind === 'red' ? '' : 'none';
@@ -1013,44 +820,37 @@ $('ovlX').onclick = ovlClose;
 let ovlHold = null;
 ovl.addEventListener('pointerdown', e => { if (e.target.id === 'ovlR' || e.target.id === 'ovlX') return; ovlHold = setTimeout(ovlClose, 1200); });
 ['pointerup','pointercancel','pointerleave'].forEach(ev => ovl.addEventListener(ev, () => clearTimeout(ovlHold)));
-$('sgCr').onclick = () => { S.bcnCol = 'red'; saveS(); click(); };
-$('sgCw').onclick = () => { S.bcnCol = 'white'; saveS(); click(); };
-document.querySelectorAll('[data-bm]').forEach(b => b.onclick = () => { S.bcnMode = b.dataset.bm; saveS(); click(); });
-document.querySelectorAll('[data-wm]').forEach(b => b.onclick = () => { if (wh.on) return; S.whMode = b.dataset.wm; saveS(); click(); });
+const BM = { sos:'SOS', slow:'POMALÝ 1 Hz', fast:'RYCHLÝ 4 Hz' };
+$('sgMode').onclick = () => { S.bcnMode = cyc(['sos','slow','fast'], S.bcnMode); saveS(); click(); };
+$('sgCol').onclick = () => { S.bcnCol = S.bcnCol === 'white' ? 'red' : 'white'; saveS(); click(); };
+$('whMode').onclick = () => { if (wh.on) return; S.whMode = S.whMode === 'sos' ? 'int' : 'sos'; saveS(); click(); };
 $('sgGo').onclick = () => {
   click(); ovlOpen('bcn'); ovlC.style.background = S.bcnCol === 'white' ? '#ffffff' : '#ff0000';
   const seq = S.bcnMode === 'sos' ? SOS : S.bcnMode === 'slow' ? [500,500] : [125,125]; let i = 0;
   (function step(){ if (sg.ovl !== 'bcn') return; ovlC.style.opacity = i%2 === 0 ? 1 : 0; const d = seq[i % seq.length]; i++; sg.bT = setTimeout(step, d); })();
 };
 function whStart(){
-  audioInit(); wh.on = true; const seq = S.whMode === 'sos' ? SOS.map(d => d*.75) : [150,1850]; let i = 0;
+  wh.on = true; const seq = S.whMode === 'sos' ? SOS.map(d => d*.75) : [150,1850]; let i = 0;
   (function step(){ if (!wh.on) return; const d = seq[i % seq.length]; if (i%2 === 0) beep(3000, d/1000, 0, .55, 'square'); i++; wh.T = setTimeout(step, d); })();
 }
 function whStop(){ wh.on = false; clearTimeout(wh.T); }
-const whB = $('whGo');
-whB.addEventListener('pointerdown', e => {
-  audioInit();
-  if (wh.on){ whStop(); return; }
-  const t0 = performance.now(); try { whB.setPointerCapture(e.pointerId); } catch(_){}
-  (function prog(){ const f = (performance.now() - t0)/1500; $('whBar').style.width = Math.min(100, f*100)+'%';
-    if (f >= 1){ wh.hold = null; $('whBar').style.width = '0%'; whStart(); return; } wh.hold = requestAnimationFrame(prog); })();
-});
-['pointerup','pointercancel','pointerleave'].forEach(ev => whB.addEventListener(ev, () => { if (wh.hold){ cancelAnimationFrame(wh.hold); wh.hold = null; $('whBar').style.width = '0%'; } }));
-const BM = { sos:'SOS', slow:'POMALÝ', fast:'RYCHLÝ' };
+holdBtn($('whGo'), () => wh.on ? { hold:false, act:whStop } : { hold:true, act:whStart });
 function uiSignal(){
-  setT('sgGo', '[ MAJÁK · '+BM[S.bcnMode]+' · '+(S.bcnCol === 'white' ? 'BÍLÁ' : 'ČERVENÁ')+' ]');
-  $('sgCr').classList.toggle('act', S.bcnCol !== 'white'); $('sgCw').classList.toggle('act', S.bcnCol === 'white');
-  document.querySelectorAll('[data-bm]').forEach(b => b.classList.toggle('act', b.dataset.bm === S.bcnMode));
-  document.querySelectorAll('[data-wm]').forEach(b => b.classList.toggle('act', b.dataset.wm === S.whMode));
-  setT('whLbl', wh.on ? '■ STOP PÍŠŤALKY' : 'DRŽ 1,5 s – PÍŠŤALKA '+(S.whMode === 'sos' ? 'SOS' : '/ 2 s'));
-  whB.classList.toggle('act', wh.on);
-  setT('whSt', wh.on ? (S.whMode === 'sos' ? 'VYSÍLÁ SOS · 3 kHz' : 'PÍPÁ KAŽDÉ 2 s · 3 kHz') : 'PÍŠŤALKA VYPNUTA');
+  setT('sgGo', '[ MAJÁK ]');
+  setT('sgMode', '[ '+BM[S.bcnMode]+' ]'); setT('sgCol', S.bcnCol === 'white' ? '[ BÍLÁ ]' : '[ ČERVENÁ ]');
+  setT('whMode', S.whMode === 'sos' ? '[ PÍŠŤALKA: SOS TÓN ]' : '[ PÍŠŤALKA: PÍPNUTÍ / 2 s ]');
+  lbl('whGo', wh.on ? '■ STOP PÍŠŤALKY' : 'PÍŠŤALKA – DRŽ 1,5 s');
+  $('whGo').classList.toggle('act', wh.on);
+  setT('whSt', wh.on ? (S.whMode === 'sos' ? 'VYSÍLÁ SOS · 3 kHz' : 'PÍPÁ KAŽDÉ 2 s · 3 kHz') : '');
   $('whSt').className = 'sm' + (wh.on ? ' amb blink' : '');
 }
 
-/* ---------- PRŮZOR ---------- */
-const pVid = $('pVid'), pFrz = $('pFrz'), pWrap = $('pWrap');
-const pz = { stream:null, track:null, caps:{}, frozen:false, cnt:0, cT:null, dz:1, hz:null, torch:false, flt:load('pflt','normal'), err:'', ox:50, oy:50, drag:null };
+/* ---------- PRŮZOR + DÁLKOMĚR ---------- */
+const pVid = $('pVid'), pFrz = $('pFrz'), pWrap = $('pWrap'), pOv = $('pOv');
+const FLT = ['normal','zelena','jantar','inverze'], FLTN = { normal:'NORMÁL', zelena:'ZELENÁ', jantar:'JANTAR', inverze:'INVERZE' };
+const pz = { stream:null, track:null, caps:{}, frozen:false, cnt:0, cT:null, dz:1, hz:null, torch:false, flt:load('pflt','normal'), err:'', ox:50, oy:50, drag:null,
+  rng:false, sep:60, held:null };
+if (FLT.indexOf(pz.flt) < 0) pz.flt = 'normal';
 async function camStart(){
   if (pz.stream) return; pz.err = '';
   try {
@@ -1069,7 +869,7 @@ async function camStart(){
 }
 function frzClear(){ pz.frozen = false; pWrap.classList.remove('frz'); pFrz.width = pFrz.height = 0; }
 function camStop(){
-  clearInterval(pz.cT); pz.cT = null; pz.cnt = 0; frzClear();
+  clearInterval(pz.cT); pz.cT = null; pz.cnt = 0; frzClear(); pz.rng = false;
   if (pz.stream){ pz.stream.getTracks().forEach(t => t.stop()); pz.stream = null; pz.track = null; }
   pz.torch = false; pVid.srcObject = null;
 }
@@ -1080,7 +880,7 @@ function zoomLevels(){
 function curZoom(){ if (pz.hz && pz.track){ try { const z = pz.track.getSettings().zoom; if (z) return z; } catch(_){} } return pz.dz; }
 $('pZoom').onclick = () => {
   click(); const lv = zoomLevels(), cur = curZoom();
-  let i = lv.findIndex(v => Math.abs(v - cur) < .05); const nx = lv[(i+1) % lv.length];
+  const i = lv.findIndex(v => Math.abs(v - cur) < .05), nx = lv[(i+1) % lv.length];
   if (pz.hz && !pz.frozen && pz.track){ pz.track.applyConstraints({ advanced:[{ zoom:nx }] }).then(() => { pz.dz = 1; }).catch(() => { pz.hz = null; pz.dz = Math.min(2, nx); }); }
   else { pz.dz = Math.min(2, nx); pz.ox = pz.oy = 50; }
 };
@@ -1088,6 +888,7 @@ $('pTorch').onclick = () => {
   if (!pz.track || !pz.caps.torch) return; pz.torch = !pz.torch; click();
   pz.track.applyConstraints({ advanced:[{ torch:pz.torch }] }).catch(() => { pz.torch = false; });
 };
+$('pFlt').onclick = () => { pz.flt = cyc(FLT, pz.flt); store('pflt', pz.flt); click(); };
 $('pShot').onclick = () => {
   if (pz.frozen){ frzClear(); pz.dz = 1; pz.ox = pz.oy = 50; click(); return; }
   if (!pz.stream || pz.cT) return; pz.cnt = 3;
@@ -1096,91 +897,144 @@ $('pShot').onclick = () => {
       if (pVid.videoWidth){ pFrz.width = pVid.videoWidth; pFrz.height = pVid.videoHeight; pFrz.getContext('2d').drawImage(pVid,0,0);
         pz.frozen = true; pWrap.classList.add('frz'); } } }, 1000);
 };
-document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { pz.flt = b.dataset.f; store('pflt', pz.flt); click(); });
+$('pRngOn').onclick = () => { pz.rng = true; pz.held = null; click(); };
+$('pRngOff').onclick = () => { pz.rng = false; click(); };
+$('rMeth').onclick = () => { S.rMeth = S.rMeth === 'tilt' ? 'mil' : 'tilt'; pz.held = null; saveS(); click(); };
+const SIZES = [[2.0,'DVEŘE 2,0 m'],[1.75,'ČLOVĚK 1,75 m'],[3.0,'PATRO 3,0 m'],[1.5,'AUTO 1,5 m']];
+const EYES = [1.4,1.5,1.6,1.7,1.8];
+$('rOpt').onclick = () => { click();
+  if (S.rMeth === 'tilt'){ S.eyeH = cyc(EYES, S.eyeH) || 1.5; pz.held = null; }
+  else { const i = SIZES.findIndex(s => s[0] === S.rSize); S.rSize = SIZES[(i+1) % SIZES.length][0]; }
+  saveS(); };
+$('rDn').onclick = () => { pz.sep = Math.max(6, Math.round(pz.sep/1.12)); click(); };
+$('rUp').onclick = () => { pz.sep = Math.min(600, Math.round(pz.sep*1.12)); click(); };
+$('rHold').onclick = () => { if (pz.held){ pz.held = null; click(); return; } const d = tiltDist(); if (d) { pz.held = d; beep(1300,.06); } };
+$('rCal').onclick = () => { const d = milDist(); if (!d) return; S.milCal = S.milCal * 5 / d.raw; saveS(); beep(1300,.08); beep(1300,.08,.12); };
+function milPerPx(){
+  const vw = pVid.videoWidth, vh = pVid.videoHeight, r = pWrap.getBoundingClientRect();
+  if (!vw || !vh || !r.height) return null;
+  const sc = Math.max(r.width/vw, r.height/vh)*pz.dz, z = pz.hz && !pz.frozen ? curZoom() : 1;
+  const fovV = (vh >= vw ? 66 : 66*vh/vw) / z;
+  return (fovV*6400/360) / (vh*sc) * S.milCal;
+}
+function milDist(){
+  const k = milPerPx(); if (!k) return null;
+  const mil = pz.sep*k, ang = mil*2*Math.PI/6400, raw = S.rSize/(2*Math.tan(ang/2));
+  return { mil, raw, d:raw };
+}
+function tiltDist(){
+  if (sen.bs == null) return null;
+  const a = 90 - sen.bs;
+  if (a <= .5) return { err:'MÍŘÍŠ NAD OBZOR – ZAMĚŘ PATU CÍLE NA ZEMI' };
+  if (a >= 85) return { err:'MÍŘÍŠ PŘÍMO DOLŮ' };
+  const d = S.eyeH / Math.tan(a*D2R);
+  return d > 30 ? { err:'PŘÍLIŠ DALEKO (NAD 30 m)', a } : { d, a };
+}
+const fmtM = d => d < 10 ? d.toFixed(1).replace('.',',')+' m' : Math.round(d)+' m';
 pWrap.addEventListener('pointerdown', e => { pz.drag = { x:e.clientX, y:e.clientY, ox:pz.ox, oy:pz.oy }; });
-pWrap.addEventListener('pointermove', e => { if (!pz.drag || pz.dz <= 1) return; const r = pWrap.getBoundingClientRect();
+pWrap.addEventListener('pointermove', e => { if (!pz.drag || pz.dz <= 1 || pz.rng) return; const r = pWrap.getBoundingClientRect();
   pz.ox = Math.max(0, Math.min(100, pz.drag.ox - (e.clientX - pz.drag.x)/r.width*100*1.5));
   pz.oy = Math.max(0, Math.min(100, pz.drag.oy - (e.clientY - pz.drag.y)/r.height*100*1.5)); });
 ['pointerup','pointercancel','pointerleave'].forEach(ev => pWrap.addEventListener(ev, () => pz.drag = null));
 function uiPruzor(){
   const tf = 'scale('+pz.dz+')', to = pz.ox+'% '+pz.oy+'%';
   [pVid, pFrz].forEach(el => { if (el.style.transform !== tf) el.style.transform = tf; if (el.style.transformOrigin !== to) el.style.transformOrigin = to; });
-  pWrap.className = 'vwrap f-'+pz.flt + (pz.frozen ? ' frz' : '');
-  setT('pTag', pz.err ? '' : !pz.stream ? '' : pz.frozen ? '■ ZMRAZENO' : pz.cT ? 'ZÁBĚR ZA '+pz.cnt+' s' : '● ŽIVĚ');
+  const cls = 'vwrap f-'+pz.flt + (pz.frozen ? ' frz' : '') + (pz.rng ? ' rng' : '');
+  if (pWrap.className !== cls) pWrap.className = cls;
+  setT('pTag', pz.err || !pz.stream ? '' : pz.frozen ? '■ ZMRAZENO' : pz.cT ? 'ZÁBĚR ZA '+pz.cnt+' s' : '● ŽIVĚ');
   setT('pMsg', pz.err || (!pz.stream ? 'PŘIPOJUJI KAMERU…' : ''));
   setT('pCnt', pz.cT ? String(pz.cnt) : '');
+  show('pMain', !pz.rng, 'contents'); show('pRngUI', pz.rng, 'flex');
   setT('pShot', pz.frozen ? '[ ● ŽIVĚ ]' : pz.cT ? '[ ODPOČET '+pz.cnt+' ]' : '[ ZÁBĚR ZA 3 s ]');
   $('pShot').classList.toggle('act', !!pz.cT || pz.frozen);
+  setT('pFlt', '[ '+FLTN[pz.flt]+' ]'); $('pFlt').classList.toggle('act', pz.flt !== 'normal');
   const z = pz.hz && !pz.frozen ? curZoom() : pz.dz;
-  setT('pZoom', '[ ZOOM '+(Math.round(z*10)/10)+'× ]');
-  $('pTorch').style.display = pz.caps && pz.caps.torch ? '' : 'none'; $('pTorch').classList.toggle('act', pz.torch);
-  document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('act', b.dataset.f === pz.flt));
-  if (setOpen === 'sPz'){
-    setT('pZinfo', pz.hz ? 'OPTICKÝ/SENZOROVÝ DO '+pz.hz.max+'×' : 'DIGITÁLNÍ VÝŘEZ MAX 2×');
-    setT('pRes', pVid.videoWidth ? pVid.videoWidth+' × '+pVid.videoHeight : 'NEZNÁMÉ');
+  setT('pZoom', '[ ZOOM '+String(Math.round(z*10)/10).replace('.',',')+'× ]');
+  show('pTorch', !!(pz.caps && pz.caps.torch)); $('pTorch').classList.toggle('act', pz.torch);
+  if (pz.rng){
+    const tilt = S.rMeth === 'tilt';
+    setT('rMeth', tilt ? '[ NÁKLON ]' : '[ DÍLCE ]');
+    setT('rOpt', tilt ? '[ OČI '+S.eyeH.toFixed(1).replace('.',',')+' m ]' : '[ '+SIZES.find(s => s[0] === S.rSize)[1]+' ]');
+    show('rMil', !tilt, 'flex'); show('rTilt', tilt, 'flex');
+    let html;
+    if (tilt){
+      const r = pz.held || tiltDist();
+      setT('rHold', pz.held ? '[ UVOLNIT ]' : '[ PODRŽET HODNOTU ]'); $('rHold').classList.toggle('act', !!pz.held);
+      html = !r ? '<small>ČEKÁ NA SENZOR NÁKLONU</small>' : r.err ? '<small>'+r.err+'</small>'
+        : fmtM(r.d)+'<small>KŘÍŽ NA PATU CÍLE · ÚHEL '+r.a.toFixed(1).replace('.',',')+'°</small>';
+    } else {
+      const r = milDist();
+      html = !r ? '<small>ČEKÁ NA KAMERU</small>' : (r.d > 2000 ? '> 2 km' : fmtM(r.d))+'<small>ČÁRY NA SPODEK A VRŠEK CÍLE · '+Math.round(r.mil)+' DÍLCŮ</small>';
+    }
+    if ($('pRng')._h !== html){ $('pRng').innerHTML = html; $('pRng')._h = html; }
+  }
+}
+function drawPruzor(){
+  if (!pz.rng) return;
+  const c = pOv; fit(c); const x = c.getContext('2d'), w = c.width, h = c.height, cx = w/2, cy = h/2; x.clearRect(0,0,w,h);
+  x.strokeStyle = '#ffb326'; x.fillStyle = '#ffb326'; x.lineWidth = 1.5*dpr; x.shadowColor = '#000'; x.shadowBlur = 3*dpr;
+  x.beginPath(); x.moveTo(cx - 40*dpr, cy); x.lineTo(cx - 8*dpr, cy); x.moveTo(cx + 8*dpr, cy); x.lineTo(cx + 40*dpr, cy);
+  x.moveTo(cx, cy - 40*dpr); x.lineTo(cx, cy - 8*dpr); x.moveTo(cx, cy + 8*dpr); x.lineTo(cx, cy + 40*dpr); x.stroke();
+  const k = milPerPx();
+  if (k){
+    const pxPer10 = 10 / k * dpr; x.font = (9*dpr)+'px ui-monospace,monospace'; x.textAlign = 'left'; x.textBaseline = 'middle';
+    if (pxPer10 > 4*dpr) for (let i = -20; i <= 20; i++){ if (!i) continue; const y = cy + i*pxPer10; if (y < 0 || y > h) continue;
+      const big = i % 5 === 0; x.beginPath(); x.moveTo(cx - (big?12:6)*dpr, y); x.lineTo(cx + (big?12:6)*dpr, y); x.stroke();
+      if (big) x.fillText(String(Math.abs(i*10)), cx + 15*dpr, y); }
+  }
+  if (S.rMeth === 'mil'){
+    const s = pz.sep/2*dpr; x.lineWidth = 2.5*dpr;
+    x.beginPath(); x.moveTo(cx - 70*dpr, cy - s); x.lineTo(cx + 70*dpr, cy - s); x.moveTo(cx - 70*dpr, cy + s); x.lineTo(cx + 70*dpr, cy + s); x.stroke();
   }
 }
 
-/* ---------- panely NASTAVENÍ ---------- */
-let setOpen = null;
-document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { click(); setOpen = b.dataset.set; $(setOpen).classList.add('on'); });
-document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { click(); closeSet(); });
-function closeSet(){ if (setOpen){ $(setOpen).classList.remove('on'); setOpen = null; } }
-
 /* ---------- moduly / klávesy ---------- */
-let curTab = 'otocka', dpr = Math.min(2, window.devicePixelRatio || 1);
+let curTab = 'vstup', dpr = Math.min(2, window.devicePixelRatio || 1);
 const MODS = {
-  otocka:{ ui:uiOtocka }, navrat:{ ui:uiNavrat, cv:'cN', draw:drawNavrat },
-  signal:{ ui:uiSignal }, hluk:{ ui:uiHluk, cv:'cH', draw:drawHluk, enter:hlukEnter, leave:hlukLeave },
-  hloubka:{ ui:uiHloubka, enter:hbEnter, leave:hbLeave }, dilna:{ ui:() => {} },
-  seismo:{ ui:uiSeismo, cv:'cS', draw:drawSeismo }, pruzor:{ ui:uiPruzor, enter:camStart, leave:camStop },
-  kompas:{ ui:uiKompas, cv:'cK', draw:drawKompas } };
-const KEYOF = t => ({ seismo:'dilna', pruzor:'dilna', kompas:'dilna' })[t] || t;
-const LEGACY = { tma:'otocka', sklon:'otocka' };
+  vstup:{ ui:uiVstup }, kompas:{ ui:uiKompas, cv:'cK', draw:drawKompas },
+  pruzor:{ ui:uiPruzor, draw:drawPruzor, enter:camStart, leave:camStop },
+  seismo:{ ui:uiSeismo, cv:'cS', draw:drawSeismo }, hloubka:{ ui:uiHloubka, enter:hbEnter, leave:hbLeave }, signal:{ ui:uiSignal } };
+const LEGACY = { otocka:'vstup', tma:'vstup', sklon:'vstup', navrat:'kompas', hluk:'seismo', dilna:'seismo' };
 function fit(c){ const r = c.getBoundingClientRect(), W = Math.round(r.width*dpr), H = Math.round(r.height*dpr);
   if (W && H && (c.width !== W || c.height !== H)){ c.width = W; c.height = H; } }
 let prevTab = null;
 function setTab(t){
-  t = LEGACY[t] || t; if (!MODS[t]) t = 'otocka';
-  closeSet();
+  t = LEGACY[t] || t; if (!MODS[t]) t = 'vstup';
   if (prevTab && prevTab !== t && MODS[prevTab].leave) MODS[prevTab].leave();
   curTab = t; S.tab = t; saveS();
   document.querySelectorAll('.mod').forEach(m => m.classList.toggle('on', m.id === 'm-'+t));
-  document.querySelectorAll('.k').forEach(k => k.classList.toggle('on', k.dataset.m === KEYOF(t)));
-  setT('mname', 'PP-9 // '+$('m-'+t).dataset.name);
+  document.querySelectorAll('.k').forEach(k => k.classList.toggle('on', k.dataset.m === t));
+  setT('mname', 'PP-6 // '+$('m-'+t).dataset.name);
   const s = $('scr'); s.classList.remove('flicker'); void s.offsetWidth; s.classList.add('flicker');
   if (prevTab !== t && booted && MODS[t].enter) MODS[t].enter();
-  prevTab = t;
-  MODS[t].ui();
+  prevTab = t; MODS[t].ui();
 }
 document.querySelectorAll('.k').forEach(k => k.onclick = () => { audioInit(); click(); setTab(k.dataset.m); });
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { audioInit(); click(); setTab(b.dataset.go); });
 function frame(){
   const m = MODS[curTab];
-  if (m.cv && !setOpen){ const c = $(m.cv); fit(c); m.draw(c, c.getContext('2d')); }
-  if (setOpen === 'sNav'){ const c = $('cNm'); fit(c); drawMap(c, c.getContext('2d')); }
+  if (m.cv){ const c = $(m.cv); fit(c); m.draw(c, c.getContext('2d')); } else if (m.draw) m.draw();
   requestAnimationFrame(frame);
 }
 function tick(){
   const d = new Date(); setT('clk', hm(d)+':'+pad(d.getSeconds()));
-  otoTick();
+  otoTick(); if (hd.phase !== 'off') hlTick();
   MODS[curTab].ui();
   const p = performance.now(), live = (p - sen.lastOri < 3000) || (p - sen.lastMot < 3000), media = !!mic.stream || !!pz.stream;
   $('ledP').className = 'on'; $('ledS').className = (live || media) ? 'on' : (booted ? 'am' : '');
-  $('ledA').className = alarmOn ? 'rd' : (seis.armed || oto.start || hl.armed ? 'am' : '');
+  $('ledA').className = alarmOn ? 'rd' : (hd.phase !== 'off' || oto.start ? 'am' : '');
   $('fREC').className = nav.rec ? 'on' : ''; $('fOTO').className = otoAlarm() ? 'am' : (oto.start ? 'on' : '');
   $('fDSP').className = wl ? 'on' : '';
-  const kk = KEYOF(curTab), kl = (m, on) => document.querySelector('.k[data-m="'+m+'"]').classList.toggle('al', on && kk !== m);
-  kl('otocka', otoAlarm() || !!oto.start); kl('navrat', nav.rec); kl('hluk', hl.armed); kl('signal', wh.on); kl('dilna', seis.armed);
-  if (otoAlarm()) document.querySelector('.k[data-m="otocka"]').classList.add('al');
-  document.title = otoAlarm() && d.getSeconds()%2 ? '▲ OTOČKA ▲' : 'SONDA // PP-9';
+  const kl = (m, on) => document.querySelector('.k[data-m="'+m+'"]').classList.toggle('al', on && curTab !== m);
+  kl('vstup', !!oto.start); kl('kompas', nav.rec); kl('seismo', hd.phase !== 'off'); kl('signal', wh.on);
+  if (otoAlarm()) document.querySelector('.k[data-m="vstup"]').classList.add('al');
+  document.title = otoAlarm() && d.getSeconds()%2 ? '▲ OTOČKA ▲' : 'SONDA // PP-6';
 }
 
-/* ---------- boot ---------- */
+/* ---------- start ---------- */
 let booted = false;
 const BOOT = [
-  'PP-9 "SONDA"  POLNÍ PŘÍSTROJ CO',
-  'VÝR. Č. 09-0217 · KRYT CO Č. 6',
+  'PP-6 "SONDA"  POLNÍ PŘÍSTROJ CO',
+  'VÝR. Č. 06-0217 · KRYT CO Č. 6',
   '',
   'TEST PAMĚTI ............ OK',
   'ZDROJ .................. OK',
@@ -1212,8 +1066,7 @@ function bootFinish(){
       if (MODS[curTab].enter) MODS[curTab].enter(); }, 1300);
   }, 1200);
 }
-
-/* ---------- init ---------- */
+if (nav.rec && !oto.start){ nav.rec = false; saveNav(); }
 setTab(S.tab);
 if (nav.rec) gpsStart();
 setInterval(tick, 250); tick();
