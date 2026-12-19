@@ -1,5 +1,5 @@
 // SONDA – offline cache. Po úpravě souborů zvyš číslo verze.
-const V = 'sonda-v10';
+const V = 'sonda-v13';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './navod-cz.pdf', './navod-en.pdf', './prezentace-cz.pdf', './prezentace-en.pdf'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

@@ -293,9 +293,13 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
         <button class="b" id="pRngOn">[ DÁLKOMĚR ]</button>
       </div>
       <div id="pRngUI" style="display:none;flex-direction:column;gap:7px">
-        <div class="btns"><button class="b" id="rMeth"></button><button class="b" id="rOpt"></button></div>
-        <div class="btns" id="rMil"><button class="b bb" id="rDn">[ − ]</button><button class="b bb" id="rUp">[ + ]</button><button class="b" id="rCal">KALIBRACE 5 m</button></div>
-        <div class="btns" id="rTilt"><button class="b bb" id="rHold">[ ZMĚŘIT ]</button></div>
+        <div class="btns" id="rTop"><button class="b" id="rMeth"></button><button class="b" id="rOpt"></button></div>
+        <div class="btns" id="rMil"><button class="b bb" id="rDn">[ − ]</button><button class="b bb" id="rUp">[ + ]</button><button class="b" id="rCal">KALIBRACE</button></div>
+        <div class="btns" id="rTilt"><button class="b bb" id="rHold">[ ZMĚŘIT ]</button><button class="b" id="rCalT">KALIBRACE</button></div>
+        <div id="rCalUI" style="display:none;flex-direction:column;gap:7px">
+          <div class="btns"><button class="b bb" id="rCdDn">[ − ]</button><button class="b" id="rCd" style="pointer-events:none"></button><button class="b bb" id="rCdUp">[ + ]</button></div>
+          <div class="btns"><button class="b bb" id="rCSave">ULOŽIT</button><button class="b warn" id="rCReset">PŮVODNÍ</button><button class="b" id="rCX">ZRUŠIT</button></div>
+        </div>
         <button class="b" id="pRngOff">[ ◀ ZPĚT NA KAMERU ]</button>
       </div>
     </section>
@@ -420,6 +424,20 @@ let LANG = (() => { try { const v = localStorage.getItem('sonda.lang'); if (v) r
   const l = (navigator.language || '').toLowerCase(); return l.startsWith('cs') || l.startsWith('sk') ? 'cs' : 'en'; })();
 const EXACT = { NAP:'PWR', POP:'ALM', OTO:'TRN', SEN:'SEN', BOD:'MARK', MAPA:'MAP', OK:'OK' };
 const PH = [
+["KALIBRACE: STŮJ NA ZAČÁTKU METRU, KŘÍŽ NA JEHO KONEC","CALIBRATION: STAND AT THE START OF THE TAPE, CROSS ON ITS END"],
+["KALIBRACE: CÍL NA KONCI METRU, ČÁRY NA SPODEK A VRŠEK","CALIBRATION: TARGET AT THE END OF THE TAPE, LINES ON BOTTOM AND TOP"],
+["NESEDÍ – ZAMĚŘ KŘÍŽ NA KONEC METRU A ZKONTROLUJ VÝŠKU (OČI)","DOES NOT FIT – AIM THE CROSS AT THE END OF THE TAPE AND CHECK THE HEIGHT (EYES)"],
+["NESEDÍ – ČÁRY NA SPODEK A VRŠEK CÍLE, ZKONTROLUJ VELIKOST","DOES NOT FIT – LINES ON BOTTOM AND TOP OF THE TARGET, CHECK THE SIZE"],
+["KALIBRACE SMAZÁNA – PŮVODNÍ HODNOTY","CALIBRATION CLEARED – DEFAULT VALUES"],
+[" · KALIBROVÁNO"," · CALIBRATED"],
+["METR: ","TAPE: "],
+["[ ULOŽIT ]","[ SAVE ]"],
+["PŮVODNÍ","DEFAULT"],
+["ZRUŠIT","CANCEL"],
+["MIKROFON NEODPOVÍDÁ – ZAVŘI SONDU ÚPLNĚ A OTEVŘI ZNOVU","MIC NOT RESPONDING – FULLY CLOSE SONDA AND OPEN IT AGAIN"],
+["KAMERA NEODPOVÍDÁ – ZAVŘI SONDU ÚPLNĚ A OTEVŘI ZNOVU","CAMERA NOT RESPONDING – FULLY CLOSE SONDA AND OPEN IT AGAIN"],
+["MIKROFON NEBĚŽÍ – KLEPNI 2× NA AUTO-STOP","MIC NOT RUNNING – TAP AUTO-STOP TWICE"],
+["← DOPAD","← IMPACT"],
 ["NÁVOD A PREZENTACE (PDF)","MANUAL AND PRESENTATION (PDF)"],
 ["FUNGUJÍ I OFFLINE, KDYŽ JE SONDA NAINSTALOVANÁ.","THEY WORK OFFLINE TOO ONCE SONDA IS INSTALLED."],
 ["NASTAVENÍ – OPRÁVNĚNÍ","SETTINGS – PERMISSIONS"],
@@ -553,7 +571,7 @@ const PH = [
 ['[ ◀ ZPĚT NA KAMERU ]','[ ◀ BACK TO CAMERA ]'],['[ ZÁBĚR ZA 3 s ]','[ SNAP IN 3 s ]'],['ZÁBĚR ZA ','SNAP IN '],['[ ODPOČET ','[ COUNTDOWN '],
 ['[ ● ŽIVĚ ]','[ ● LIVE ]'],['● ŽIVĚ','● LIVE'],['■ ZMRAZENO','■ FROZEN'],['[ SVÍTILNA ]','[ TORCH ]'],['[ DÁLKOMĚR ]','[ RANGEFINDER ]'],
 ['[ NÁKLON ]','[ TILT ]'],['[ DÍLCE ]','[ MILS ]'],['[ OČI ','[ EYES '],['[ PODRŽET HODNOTU ]','[ HOLD READING ]'],['[ UVOLNIT ]','[ RELEASE ]'],
-['KALIBRACE 5 m','CALIBRATE 5 m'],['DVEŘE 2,0 m','DOOR 2.0 m'],['ČLOVĚK 1,75 m','PERSON 1.75 m'],['PATRO 3,0 m','STOREY 3.0 m'],['AUTO 1,5 m','CAR 1.5 m'],
+['KALIBRACE 5 m','CALIBRATE 5 m'],['KALIBRACE','CALIBRATE'],['DVEŘE 2,0 m','DOOR 2.0 m'],['ČLOVĚK 1,75 m','PERSON 1.75 m'],['PATRO 3,0 m','STOREY 3.0 m'],['AUTO 1,5 m','CAR 1.5 m'],
 ['[ HLÍDAT ]','[ GUARD ]'],['CITLIVOST ','SENSITIVITY '],['NÍZKÁ','LOW'],['STŘEDNÍ','MEDIUM'],['VYSOKÁ','HIGH'],['SMAZAT ZÁZNAM','CLEAR LOG'],
 ['POPLACHY: ','ALARMS: '],['ŽÁDNÉ','NONE'],['OTŘESY m/s²','VIBRATION m/s²'],['OTŘESY','VIBRATION'],['OTŘES','SHOCK'],['ŠPIČKA ','PEAK '],['PRÁH ','THRESHOLD '],
 ['ZVÝŠENÉ','RAISED'],['SILNÉ','STRONG'],['SLABÉ','WEAK'],['KLID','QUIET'],['ZESÍLENÍ ','GAIN '],['HLÍDAČ','GUARD'],['ODPOSLECH','LISTEN'],
@@ -595,6 +613,8 @@ if (!S.eyeH) S.eyeH = 1.5;
 if (!S.rMeth) S.rMeth = 'tilt';
 if (!S.rSize) S.rSize = 2.0;
 if (!S.milCal) S.milCal = 1;
+if (S.tiltOff == null) S.tiltOff = 0;
+if (!S.calD) S.calD = 5;
 const saveS = () => store('s', S);
 
 function devErr(dev, e){
@@ -603,7 +623,8 @@ function devErr(dev, e){
   if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError') return dev+(f?' NENALEZENA / NEPOVOLENA':' NENALEZEN / NEPOVOLEN');
   if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') return dev+' PRÁVĚ POUŽÍVÁ JINÁ APLIKACE – ZAVŘI JI A ZKUS ZNOVU';
   if (n === 'NOAPI') return dev+' V TOMTO PROHLÍŽEČI NEJDE POUŽÍT';
-  return dev+' NEODPOVÍDÁ – ZKUS ZNOVU';
+  if (n === 'TIMEOUT') return dev+' NEODPOVÍDÁ – ZAVŘI SONDU ÚPLNĚ A OTEVŘI ZNOVU';
+  return dev+' NEODPOVÍDÁ – ZKUS ZNOVU' + (n ? ' ('+String(n).toUpperCase()+')' : '');
 }
 
 /* ---------- zvuk / alarm ---------- */
@@ -925,9 +946,12 @@ function micAcquire(u){
   if (!mic.pend) mic.pend = (async () => {
     try {
       if (!actx || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name:'NOAPI' };
-      const st = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:false }, video:false });
+      const gum = c => Promise.race([navigator.mediaDevices.getUserMedia(c), new Promise((_, rej) => setTimeout(() => rej({ name:'TIMEOUT' }), 15000))]);
+      let st;
+      try { st = await gum({ audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:false }, video:false }); }
+      catch(e){ if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError' || e.name === 'TIMEOUT')) throw e; st = await gum({ audio:true, video:false }); }
       if (!mic.users.size){ st.getTracks().forEach(t => t.stop()); return false; }
-      if (actx.state === 'suspended') await actx.resume();
+      if (actx.state !== 'running') actx.resume().catch(() => {});
       mic.stream = st; mic.src = actx.createMediaStreamSource(st);
       mic.an = actx.createAnalyser(); mic.an.fftSize = 2048; mic.an.smoothingTimeConstant = .3;
       mic.sink = actx.createGain(); mic.sink.gain.value = 0;
@@ -1085,22 +1109,28 @@ function hbStop(tEnd){
   beep(1400,.06);
 }
 function hbAuto(pk, pi, now){
-  if (!hb.run || !S.hbAuto) return;
-  if (now - hb.t0 < 300){ hb.base = hb.base ? hb.base*.7 + pk*.3 : pk; return; }
-  if (pk > Math.max(hb.base*4, .06)){ const tp = now - (mic.time.length - pi)/actx.sampleRate*1000; hbStop(Math.max(hb.t0 + 300, tp)); }
+  hb.lvl = pk;
+  if (!hb.run){ hb.floor = hb.floor == null ? pk : (pk < hb.floor*3 ? hb.floor*.95 + pk*.05 : hb.floor); return; }
+  if (!S.hbAuto) return;
+  if (now - hb.t0 < 250) return;
+  hb.thr = Math.max((hb.floor||0)*4, (hb.floor||0) + .015, .02);
+  if (pk > hb.thr){ const tp = now - (mic.time.length - pi)/actx.sampleRate*1000; hbStop(Math.max(hb.t0 + 250, tp)); }
 }
 let hbMicMsg = '';
-function hbEnter(){ if (S.hbAuto || S.hbMode === 'echo') micAcquire('hloubka'); }
+function hbEnter(){
+  if (S.hbMode === 'echo') micAcquire('hloubka');
+  else if (S.hbAuto) micAcquire('hloubka').then(ok => { if (!ok){ S.hbAuto = false; saveS(); hbMicMsg = 'AUTO-STOP NEJDE ZAPNOUT: '+mic.err; } });
+}
 function hbLeave(){ hb.run = false; micRelease('hloubka'); }
 $('hmK').onclick = () => { S.hbMode = 'kamen'; saveS(); click(); if (!S.hbAuto) micRelease('hloubka'); };
 $('hmE').onclick = () => { S.hbMode = 'echo'; saveS(); click(); micAcquire('hloubka'); };
 $('hbGo').onclick = () => { audioInit(); const now = performance.now();
   if (!hb.run){ hb.run = true; hb.t0 = now; hb.base = 0; hb.last = null; } else hbStop(now); };
-$('hbAu').onclick = async () => { audioInit(); click();
+$('hbAu').onclick = async () => { audioInit(); click(); if (mic.pend) return;
   if (S.hbAuto){ S.hbAuto = false; saveS(); hbMicMsg = ''; if (S.hbMode !== 'echo') micRelease('hloubka'); return; }
   hbMicMsg = 'POVOLUJI MIKROFON…';
   const ok = await micAcquire('hloubka');
-  if (ok){ S.hbAuto = true; hbMicMsg = ''; beep(1200,.05); } else { S.hbAuto = false; hbMicMsg = 'AUTO-STOP NEJDE ZAPNOUT: '+mic.err; }
+  if (ok){ S.hbAuto = true; hbMicMsg = ''; hb.floor = null; beep(1200,.05); } else { S.hbAuto = false; hbMicMsg = 'AUTO-STOP NEJDE ZAPNOUT: '+mic.err; }
   saveS(); };
 $('hbClr').onclick = () => { hb.hist = []; hb.last = null; store('hhist', []); click(); };
 /* ozvěna: pípnutí (chirp 1,5–6 kHz) + vzájemná korelace */
@@ -1199,7 +1229,14 @@ function uiHloubka(){
   }
   const now = performance.now(), L = hb.last;
   setT('hbAu', S.hbAuto ? 'AUTO-STOP ZAP' : 'AUTO-STOP VYP'); $('hbAu').classList.toggle('act', S.hbAuto);
-  setT('hbErr', hbMicMsg || (S.hbAuto ? 'AUTO-STOP: STOPKY ZASTAVÍ ZVUK DOPADU' : 'PUSŤ KÁMEN = START · USLYŠÍŠ DOPAD = ZNOVU'));
+  let hbTxt = hbMicMsg;
+  if (!hbTxt && S.hbAuto){
+    if (mic.pend) hbTxt = 'POVOLUJI MIKROFON…';
+    else if (!mic.stream) hbTxt = 'MIKROFON NEBĚŽÍ – KLEPNI 2× NA AUTO-STOP';
+    else { const thr = hb.thr || Math.max((hb.floor||0)*4, (hb.floor||0) + .015, .02), n = Math.max(0, Math.min(10, Math.round((hb.lvl||0)/thr*8)));
+      hbTxt = 'MIKROFON ' + '█'.repeat(n) + '░'.repeat(10-n) + (n >= 8 ? ' ← DOPAD' : '') ; }
+  }
+  setT('hbErr', hbTxt || (S.hbAuto ? 'AUTO-STOP: STOPKY ZASTAVÍ ZVUK DOPADU' : 'PUSŤ KÁMEN = START · USLYŠÍŠ DOPAD = ZNOVU'));
   $('hbErr').className = 'sm' + (hbMicMsg && !mic.pend ? ' amb' : '');
   setT('hbGo', hb.run ? '▼ DOPAD ▼' : '▲ START – PUSŤ KÁMEN ▲'); $('hbGo').classList.toggle('act', hb.run);
   if (hb.run){ setH('hbBig', U_(((now - hb.t0)/1000).toFixed(2),'s')); $('hbBig').className = 'big amb'; setH('hbT', NIL('—')); setH('hbV', NIL('—')); }
@@ -1300,10 +1337,10 @@ $('pShot').onclick = () => {
   pz.cT = setInterval(() => { pz.cnt--;
     if (pz.cnt <= 0){ clearInterval(pz.cT); pz.cT = null;
       if (pVid.videoWidth){ pFrz.width = pVid.videoWidth; pFrz.height = pVid.videoHeight; pFrz.getContext('2d').drawImage(pVid,0,0);
-        pz.frozen = true; pWrap.classList.add('frz'); } } }, 1000);
+        pz.fz = pz.hz ? curZoom() : 1; pz.frozen = true; pWrap.classList.add('frz'); } } }, 1000);
 };
 $('pRngOn').onclick = () => { pz.rng = true; pz.held = null; click(); };
-$('pRngOff').onclick = () => { pz.rng = false; click(); };
+$('pRngOff').onclick = () => { pz.rng = false; pz.cal = false; pz.calMsg = ''; click(); };
 $('rMeth').onclick = () => { S.rMeth = S.rMeth === 'tilt' ? 'mil' : 'tilt'; pz.held = null; saveS(); click(); };
 const SIZES = [[2.0,'DVEŘE 2,0 m'],[1.75,'ČLOVĚK 1,75 m'],[3.0,'PATRO 3,0 m'],[1.5,'AUTO 1,5 m']];
 const EYES = [1.4,1.5,1.6,1.7,1.8];
@@ -1314,11 +1351,30 @@ $('rOpt').onclick = () => { click();
 $('rDn').onclick = () => { pz.sep = Math.max(6, Math.round(pz.sep/1.12)); click(); };
 $('rUp').onclick = () => { pz.sep = Math.min(600, Math.round(pz.sep*1.12)); click(); };
 $('rHold').onclick = () => { if (pz.held){ pz.held = null; click(); return; } const d = tiltDist(); if (d) { pz.held = d; beep(1300,.06); } };
-$('rCal').onclick = () => { const d = milDist(); if (!d) return; S.milCal = S.milCal * 5 / d.raw; saveS(); beep(1300,.08); beep(1300,.08,.12); };
+const calOpen = () => { pz.cal = true; pz.held = null; pz.calMsg = ''; click(); };
+$('rCal').onclick = calOpen; $('rCalT').onclick = calOpen;
+$('rCX').onclick = () => { pz.cal = false; click(); };
+$('rCdDn').onclick = () => { S.calD = Math.max(1, Math.round((S.calD - (S.calD > 10 ? 1 : .5))*10)/10); saveS(); click(); };
+$('rCdUp').onclick = () => { S.calD = Math.min(30, Math.round((S.calD + (S.calD >= 10 ? 1 : .5))*10)/10); saveS(); click(); };
+$('rCReset').onclick = () => { if (S.rMeth === 'tilt') S.tiltOff = 0; else S.milCal = 1; saveS(); pz.calMsg = 'KALIBRACE SMAZÁNA – PŮVODNÍ HODNOTY'; beep(700,.1); };
+$('rCSave').onclick = () => {
+  if (S.rMeth === 'tilt'){
+    if (sen.bs == null){ pz.calMsg = 'ČEKÁ NA SENZOR NÁKLONU'; beep(500,.1); return; }
+    const aRaw = 90 - sen.bs, off = aRaw - Math.atan(S.eyeH / S.calD)/D2R;
+    if (aRaw <= .5 || Math.abs(off) > 10){ pz.calMsg = 'NESEDÍ – ZAMĚŘ KŘÍŽ NA KONEC METRU A ZKONTROLUJ VÝŠKU (OČI)'; beep(500,.15); return; }
+    S.tiltOff = off;
+  } else {
+    const d = milDist(); if (!d){ pz.calMsg = 'ČEKÁ NA KAMERU'; beep(500,.1); return; }
+    const f = d.raw / S.calD;
+    if (f < .5 || f > 2){ pz.calMsg = 'NESEDÍ – ČÁRY NA SPODEK A VRŠEK CÍLE, ZKONTROLUJ VELIKOST'; beep(500,.15); return; }
+    S.milCal = S.milCal * f;
+  }
+  saveS(); pz.cal = false; pz.calMsg = ''; beep(1300,.08); beep(1300,.08,.12);
+};
 function milPerPx(){
   const vw = pVid.videoWidth, vh = pVid.videoHeight, r = pWrap.getBoundingClientRect();
   if (!vw || !vh || !r.height) return null;
-  const sc = Math.max(r.width/vw, r.height/vh)*pz.dz, z = pz.hz && !pz.frozen ? curZoom() : 1;
+  const sc = Math.max(r.width/vw, r.height/vh)*pz.dz, z = pz.hz ? (pz.frozen ? (pz.fz || 1) : curZoom()) : 1;
   const fovV = (vh >= vw ? 66 : 66*vh/vw) / z;
   return (fovV*6400/360) / (vh*sc) * S.milCal;
 }
@@ -1329,7 +1385,7 @@ function milDist(){
 }
 function tiltDist(){
   if (sen.bs == null) return null;
-  const a = 90 - sen.bs;
+  const a = 90 - sen.bs - (S.tiltOff || 0);
   if (a <= .5) return { err:'MÍŘÍŠ NAD OBZOR – ZAMĚŘ PATU CÍLE NA ZEMI' };
   if (a >= 85) return { err:'MÍŘÍŠ PŘÍMO DOLŮ' };
   const d = S.eyeH / Math.tan(a*D2R);
@@ -1360,17 +1416,22 @@ function uiPruzor(){
     const tilt = S.rMeth === 'tilt';
     setT('rMeth', tilt ? '[ NÁKLON ]' : '[ DÍLCE ]');
     setT('rOpt', tilt ? '[ OČI '+S.eyeH.toFixed(1).replace('.',',')+' m ]' : '[ '+SIZES.find(s => s[0] === S.rSize)[1]+' ]');
-    show('rMil', !tilt, 'flex'); show('rTilt', tilt, 'flex');
+    show('rMil', !tilt, 'flex'); show('rTilt', tilt && !pz.cal, 'flex'); show('rCalUI', !!pz.cal, 'flex');
+    show('rCal', !pz.cal); show('rTop', !pz.cal, 'flex'); show('pRngOff', !pz.cal);
+    setT('rCd', 'METR: '+String(S.calD).replace('.',',')+' m');
+    const calTag = (tilt ? S.tiltOff : S.milCal !== 1) ? ' · KALIBROVÁNO' : '';
     let html;
     if (tilt){
       const r = pz.held || tiltDist();
       setT('rHold', pz.held ? '[ UVOLNIT ]' : '[ PODRŽET HODNOTU ]'); $('rHold').classList.toggle('act', !!pz.held);
       html = !r ? '<small>ČEKÁ NA SENZOR NÁKLONU</small>' : r.err ? '<small>'+r.err+'</small>'
-        : fmtM(r.d)+'<small>KŘÍŽ NA PATU CÍLE · ÚHEL '+r.a.toFixed(1).replace('.',',')+'°</small>';
+        : fmtM(r.d)+'<small>KŘÍŽ NA PATU CÍLE · ÚHEL '+r.a.toFixed(1).replace('.',',')+'°'+calTag+'</small>';
     } else {
       const r = milDist();
-      html = !r ? '<small>ČEKÁ NA KAMERU</small>' : (r.d > 2000 ? '> 2 km' : fmtM(r.d))+'<small>ČÁRY NA SPODEK A VRŠEK CÍLE · '+Math.round(r.mil)+' DÍLCŮ</small>';
+      html = !r ? '<small>ČEKÁ NA KAMERU</small>' : (r.d > 2000 ? '> 2 km' : fmtM(r.d))+'<small>ČÁRY NA SPODEK A VRŠEK CÍLE · '+Math.round(r.mil)+' DÍLCŮ'+calTag+'</small>';
     }
+    if (pz.cal) html = html.replace(/<small>[\s\S]*<\/small>/, '<small>' + (pz.calMsg || (tilt ? 'KALIBRACE: STŮJ NA ZAČÁTKU METRU, KŘÍŽ NA JEHO KONEC' : 'KALIBRACE: CÍL NA KONCI METRU, ČÁRY NA SPODEK A VRŠEK')) + '</small>');
+    else if (pz.calMsg) html = html.replace('</small>', ' · ' + pz.calMsg + '</small>');
     html = tr(html); if ($('pRng')._h !== html){ $('pRng').innerHTML = html; $('pRng')._h = html; }
   }
 }

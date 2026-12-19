@@ -45,4 +45,4 @@ Appka naběhne v jazyce telefonu (čeština nebo slovenština = CZ, cokoliv jin�
 Trasa, časovač a nastavení zůstávají v telefonu (localStorage, klíče `sonda.*`) i po aktualizaci.
 
 ## Úpravy
-Po změně souborů zvyš verzi v `sw.js` (teď `sonda-v10` → příště `sonda-v11`), jinak telefon drží starou verzi z cache.
+Po změně souborů zvyš verzi v `sw.js` (teď `sonda-v13` → příště `sonda-v14`), jinak telefon drží starou verzi z cache.
