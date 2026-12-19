@@ -424,6 +424,7 @@ let LANG = (() => { try { const v = localStorage.getItem('sonda.lang'); if (v) r
   const l = (navigator.language || '').toLowerCase(); return l.startsWith('cs') || l.startsWith('sk') ? 'cs' : 'en'; })();
 const EXACT = { NAP:'PWR', POP:'ALM', OTO:'TRN', SEN:'SEN', BOD:'MARK', MAPA:'MAP', OK:'OK' };
 const PH = [
+["ULOŽIT","SAVE"],
 ["KALIBRACE: STŮJ NA ZAČÁTKU METRU, KŘÍŽ NA JEHO KONEC","CALIBRATION: STAND AT THE START OF THE TAPE, CROSS ON ITS END"],
 ["KALIBRACE: CÍL NA KONCI METRU, ČÁRY NA SPODEK A VRŠEK","CALIBRATION: TARGET AT THE END OF THE TAPE, LINES ON BOTTOM AND TOP"],
 ["NESEDÍ – ZAMĚŘ KŘÍŽ NA KONEC METRU A ZKONTROLUJ VÝŠKU (OČI)","DOES NOT FIT – AIM THE CROSS AT THE END OF THE TAPE AND CHECK THE HEIGHT (EYES)"],
