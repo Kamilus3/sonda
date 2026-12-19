@@ -13,8 +13,12 @@ HLOUBKA   SIGNÁL
 - **KOMPAS** – bez výpravy normální kompas (azimut, světové strany, dílce, zamknutí azimutu). Po VSTUPU velká šipka a vzdálenost ke vchodu, BOD, MAPA trasy, KROK 0,65–0,80 m. V betonu a u oceli kompas ujíždí.
 - **PRŮZOR** – kamera bez CRT efektu. ZÁBĚR ZA 3 s (zmrazí jen v paměti), FILTR (normál / zelená / jantar / inverze), ZOOM (opravdový kde jde, jinak max 2×), SVÍTILNA (jen kde ji prohlížeč ovládá – Android).
   - **DÁLKOMĚR**: NÁKLON – křížem na patu cíle na zemi, výška očí 1,4–1,8 m, do 30 m. DÍLCE – čárami obejmi věc známé velikosti (dveře, člověk, patro, auto), jednou zkalibruj na dveřích v 5 m.
-- **SEISMO** – graf otřesů. **[ HLÍDAT ]**: 5 s na položení a odchod, 3 s měří ticho, pak poplach při otřesu nebo zvuku. CITLIVOST nízká / střední / vysoká. Zajistíš podržením 1,5 s.
-- **HLOUBKA** – hloubka šachty pádem kamene s korekcí rychlosti zvuku. START / DOPAD, AUTO-STOP mikrofonem.
+- **SEISMO** – dva režimy:
+  - **HLÍDAČ**: [ HLÍDAT ] – 5 s na položení a odchod, 3 s měří ticho, pak poplach při otřesu nebo zvuku. CITLIVOST nízká / střední / vysoká. Zajistíš podržením 1,5 s.
+  - **ODPOSLECH**: telefon zadní stranou ke zdi, živý graf otřesů (zelená) a zvuku (žlutá). POSLECH pustí zesílený zvuk z mikrofonu do sluchátek (ZESÍLENÍ 1–30×). Bez sluchátek píská.
+- **HLOUBKA** – dva režimy:
+  - **KÁMEN**: hloubka pádem kamene s korekcí rychlosti zvuku. START / DOPAD, AUTO-STOP mikrofonem (když mikrofon nejde, napíše proč).
+  - **OZVĚNA**: telefon 3× pípne (chirp 1,5–6 kHz) a změří ozvěnu od stěny nebo dna, 5–150 m. Ukáže vzdálenost, shodu 3 měření a echogram. Hlasitost na maximum.
 - **SIGNÁL** – červené světlo, maják (SOS / pomalý / rychlý, červená / bílá), píšťalka 3 kHz (spuštění podržením 1,5 s).
 
 ## Omezení (prohlížeč)
@@ -27,4 +31,4 @@ HLOUBKA   SIGNÁL
 Trasa, časovač a nastavení zůstávají v telefonu (localStorage, klíče `sonda.*`) i po aktualizaci.
 
 ## Úpravy
-Po změně souborů zvyš verzi v `sw.js` (`sonda-v4` → `sonda-v5`), jinak telefon drží starou verzi z cache.
+Po změně souborů zvyš verzi v `sw.js` (`sonda-v5` → `sonda-v6`), jinak telefon drží starou verzi z cache.

@@ -249,6 +249,7 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
 
     <!-- SEISMO -->
     <section class="mod" id="m-seismo" data-name="SEISMO">
+      <div class="btns"><button class="b" id="seH">HLÍDAČ</button><button class="b" id="seO">ODPOSLECH</button></div>
       <div class="row">
         <div><div class="lbl">OTŘESY m/s²</div><div class="big" id="sNow"></div></div>
         <div style="text-align:right"><div class="mid" id="sLvl"></div><div class="sm" id="sPk"></div></div>
@@ -256,22 +257,40 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
       <canvas class="cv" id="cS"></canvas>
       <div class="row sm"><span id="sMic"></span><span id="sThrT"></span></div>
       <div class="sm amb" id="sErr"></div>
-      <div class="log" id="sLog"></div>
-      <button class="b bb hold" id="sGo" style="min-height:72px"><i></i><span></span></button>
-      <div class="btns"><button class="b" id="sSens"></button><button class="b warn" id="sClr">SMAZAT ZÁZNAM</button></div>
+      <div id="seHUI" style="display:flex;flex-direction:column;gap:7px">
+        <div class="log" id="sLog"></div>
+        <button class="b bb hold" id="sGo" style="min-height:72px"><i></i><span></span></button>
+        <div class="btns"><button class="b" id="sSens"></button><button class="b warn" id="sClr">SMAZAT ZÁZNAM</button></div>
+      </div>
+      <div id="seOUI" style="display:none;flex-direction:column;gap:7px">
+        <div class="note" style="display:block">PŘILOŽ TELEFON ZADNÍ STRANOU KE ZDI A NEHÝBEJ. POSLECH JEN SE SLUCHÁTKY – BEZ NICH TO PÍSKÁ.</div>
+        <button class="b bb" id="oLis" style="min-height:66px"></button>
+        <div class="btns"><button class="b" id="oGain"></button></div>
+      </div>
     </section>
 
     <!-- HLOUBKA -->
     <section class="mod" id="m-hloubka" data-name="HLOUBKA">
-      <div class="lbl">HLOUBKA ŠACHTY PÁDEM KAMENE</div>
-      <div class="big" id="hbBig"></div>
-      <div class="kv"><span>NAMĚŘENÝ ČAS</span><b id="hbT"></b></div>
-      <div class="kv"><span>RYCHLOST DOPADU</span><b id="hbV"></b></div>
-      <div class="log" id="hbHist"></div>
-      <div class="sp"></div>
-      <div class="sm" id="hbErr"></div>
-      <button class="b bb" id="hbGo" style="min-height:84px"></button>
-      <div class="btns"><button class="b" id="hbAu"></button><button class="b warn" id="hbClr">SMAZAT</button></div>
+      <div class="btns"><button class="b" id="hmK">KÁMEN</button><button class="b" id="hmE">OZVĚNA</button></div>
+      <div id="hbK" style="flex:1 0 auto;display:flex;flex-direction:column;gap:7px">
+        <div class="lbl">HLOUBKA ŠACHTY PÁDEM KAMENE</div>
+        <div class="big" id="hbBig"></div>
+        <div class="kv"><span>NAMĚŘENÝ ČAS</span><b id="hbT"></b></div>
+        <div class="kv"><span>RYCHLOST DOPADU</span><b id="hbV"></b></div>
+        <div class="log" id="hbHist"></div>
+        <div class="sp"></div>
+        <div class="sm" id="hbErr"></div>
+        <button class="b bb" id="hbGo" style="min-height:84px;flex:0 0 auto"></button>
+        <div class="btns"><button class="b" id="hbAu"></button><button class="b warn" id="hbClr">SMAZAT</button></div>
+      </div>
+      <div id="hbE" style="flex:1 0 auto;display:none;flex-direction:column;gap:7px;min-height:0">
+        <div class="lbl">VZDÁLENOST OZVĚNOU (ŠACHTA, TUNEL, HALA)</div>
+        <div class="big" id="ecBig"></div>
+        <div class="sm" id="ecList"></div>
+        <canvas class="cv" id="cE" style="min-height:90px"></canvas>
+        <div class="sm" id="ecErr"></div>
+        <button class="b bb" id="ecGo" style="min-height:84px;flex:0 0 auto"></button>
+      </div>
     </section>
 
     <!-- SIGNÁL -->
@@ -295,8 +314,8 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
     <button class="k" data-m="vstup">VSTUP<small>ČASOVAČ · TMA</small></button>
     <button class="k" data-m="kompas">KOMPAS<small>CESTA ZPĚT</small></button>
     <button class="k" data-m="pruzor">PRŮZOR<small>KAMERA · DÁLKOMĚR</small></button>
-    <button class="k" data-m="seismo">SEISMO<small>OTŘESY · HLÍDAČ</small></button>
-    <button class="k" data-m="hloubka">HLOUBKA<small>ŠACHTA</small></button>
+    <button class="k" data-m="seismo">SEISMO<small>HLÍDAČ · ODPOSLECH</small></button>
+    <button class="k" data-m="hloubka">HLOUBKA<small>KÁMEN · OZVĚNA</small></button>
     <button class="k" data-m="signal">SIGNÁL<small>SVĚTLO · SOS</small></button>
   </nav>
   <footer><span>NEOTVÍRAT · OBSLUHA DLE PŘEDPISU CO-6</span></footer>
@@ -681,6 +700,7 @@ function micAcquire(u){
 }
 function micRelease(u){
   mic.users.delete(u);
+  if (!mic.users.has('odposlech')) lisStop();
   if (!mic.users.size && mic.stream){
     mic.stream.getTracks().forEach(t => t.stop());
     try { mic.src.disconnect(); mic.an.disconnect(); mic.sink.disconnect(); } catch(e){}
@@ -693,15 +713,20 @@ function micTick(){
   let s = 0, pk = 0, pi = 0;
   for (let i=0; i<mic.time.length; i++){ const v = mic.time[i]; s += v*v; const a = Math.abs(v); if (a > pk){ pk = a; pi = i; } }
   const rms = Math.sqrt(s/mic.time.length), now = performance.now();
-  if (mic.users.has('hlidac')) hlSample(Math.max(20, Math.min(120, 20*Math.log10(rms+1e-9) + DB_OFF)), now);
+  const db = Math.max(20, Math.min(120, 20*Math.log10(rms+1e-9) + DB_OFF));
+  if (mic.users.has('hlidac')) hlSample(db, now);
+  if (mic.users.has('odposlech')) odSample(db);
   if (mic.users.has('hloubka')) hbAuto(pk, pi, now);
 }
 setInterval(micTick, 33);
 
-/* ---------- SEISMO + HLÍDAČ ---------- */
+/* ---------- SEISMO: HLÍDAČ + ODPOSLECH ---------- */
 const SENS = { low:{ n:'NÍZKÁ', k:3, db:14 }, mid:{ n:'STŘEDNÍ', k:2, db:9 }, high:{ n:'VYSOKÁ', k:1.5, db:5 } };
 const seis = { buf:new Float32Array(720), i:0, lp:null, now:0, ev:load('sev',[]) };
 const hd = { phase:'off', t0:0, calA:0, calDb:0, dbThr:70, db:0, lastAl:0 };
+const ods = { buf:new Float32Array(360).fill(20), i:0, db:0 };
+if (!S.seMode) S.seMode = 'hlidac';
+if (!S.lisGain) S.lisGain = 3;
 function alarmHit(kind, val){
   const now = performance.now(); if (now - hd.lastAl < 4500) return; hd.lastAl = now;
   const t = new Date(); seis.ev.unshift(hm(t)+':'+pad(t.getSeconds())+' '+kind+' '+val); seis.ev = seis.ev.slice(0,12); store('sev', seis.ev);
@@ -717,10 +742,8 @@ function hlSample(db, now){
   if (hd.phase === 'cal' && db > hd.calDb) hd.calDb = db;
   if (hd.phase === 'on' && db > hd.dbThr) alarmHit('ZVUK', Math.round(db)+' dB');
 }
-async function hlStart(){
-  hd.phase = 'pos'; hd.t0 = performance.now(); hd.calA = 0; hd.calDb = 0; beep(800,.06);
-  await micAcquire('hlidac');
-}
+function odSample(db){ ods.db = ods.db ? ods.db*.55 + db*.45 : db; ods.buf[ods.i] = db; ods.i = (ods.i+1) % ods.buf.length; }
+async function hlStart(){ hd.phase = 'pos'; hd.t0 = performance.now(); hd.calA = 0; hd.calDb = 0; beep(800,.06); await micAcquire('hlidac'); }
 function hlStop(){ hd.phase = 'off'; micRelease('hlidac'); setAlarm(false); beep(600,.12); }
 function hlTick(){
   const el = performance.now() - hd.t0;
@@ -735,17 +758,51 @@ function hlTick(){
 holdBtn($('sGo'), () => hd.phase === 'off' ? { hold:false, act:hlStart } : { hold:true, act:hlStop });
 $('sSens').onclick = () => { S.sens = cyc(['low','mid','high'], S.sens); saveS(); click(); };
 $('sClr').onclick = () => { seis.ev = []; store('sev', []); click(); };
+/* odposlech */
+const lis = { nodes:null };
+function lisStart(){
+  if (!mic.src || lis.nodes) return;
+  const hp = actx.createBiquadFilter(), lp = actx.createBiquadFilter(), g = actx.createGain(), comp = actx.createDynamicsCompressor();
+  hp.type = 'highpass'; hp.frequency.value = 70; lp.type = 'lowpass'; lp.frequency.value = 5000; g.gain.value = S.lisGain;
+  mic.src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(comp); comp.connect(actx.destination);
+  lis.nodes = { hp, lp, g, comp };
+}
+function lisStop(){
+  if (!lis.nodes) return;
+  try { mic.src && mic.src.disconnect(lis.nodes.hp); } catch(_){}
+  Object.values(lis.nodes).forEach(n => { try { n.disconnect(); } catch(_){} }); lis.nodes = null;
+}
+function odEnter(){ if (S.seMode === 'odposlech') micAcquire('odposlech'); }
+function odLeave(){ lisStop(); micRelease('odposlech'); }
+$('seH').onclick = () => { S.seMode = 'hlidac'; saveS(); odLeave(); click(); };
+$('seO').onclick = () => { S.seMode = 'odposlech'; saveS(); click(); odEnter(); };
+$('oLis').onclick = async () => { audioInit();
+  if (lis.nodes){ lisStop(); click(); return; }
+  if (await micAcquire('odposlech')){ lisStart(); click(); } };
+$('oGain').onclick = () => { S.lisGain = cyc([1,3,10,30], S.lisGain) || 3; saveS(); if (lis.nodes) lis.nodes.g.gain.value = S.lisGain; click(); };
 function seisPeak(){ let m = 0; for (const v of seis.buf) if (v > m) m = v; return m; }
 function uiSeismo(){
+  const od = S.seMode === 'odposlech';
+  $('seH').classList.toggle('act', !od); $('seO').classList.toggle('act', od);
+  show('seHUI', !od, 'flex'); show('seOUI', od, 'flex');
   const live = performance.now() - sen.lastMot < 3000, v = seis.now, t = S.seisThr;
   setH('sNow', live ? v.toFixed(3) : NIL('ČEKÁ NA SENZOR')); setT('sPk', 'ŠPIČKA '+seisPeak().toFixed(3));
   const r = v / t, el = $('sLvl');
   setT('sLvl', !live ? '' : r < .3 ? 'KLID' : r < .7 ? 'SLABÉ' : r < 1 ? 'ZVÝŠENÉ' : 'SILNÉ');
   el.className = 'mid' + (r >= 1 ? ' red' : r >= .7 ? ' amb' : '');
+  if (od){
+    const on = !!mic.stream && mic.users.has('odposlech');
+    setT('sMic', on ? 'ZVUK '+Math.round(ods.db)+' dB' : mic.pend ? 'POVOLUJI MIKROFON…' : 'ZVUK: BEZ MIKROFONU');
+    setT('sThrT', on ? '— ZELENÁ OTŘESY · ŽLUTÁ ZVUK' : '');
+    setT('sErr', !on && !mic.pend ? mic.err : '');
+    setT('oLis', lis.nodes ? '■ POSLECH ZAP – VYPNOUT' : '▶ POSLECH DO SLUCHÁTEK'); $('oLis').classList.toggle('act', !!lis.nodes);
+    setT('oGain', 'ZESÍLENÍ '+S.lisGain+'×');
+    return;
+  }
   const on = hd.phase !== 'off', micOn = !!mic.stream && mic.users.has('hlidac');
-  setT('sMic', on ? (micOn ? 'ZVUK '+Math.round(hd.db)+' dB' : 'ZVUK: BEZ MIKROFONU') : '');
+  setT('sMic', on ? (micOn ? 'ZVUK '+Math.round(hd.db)+' dB' : mic.pend ? 'POVOLUJI MIKROFON…' : 'ZVUK: BEZ MIKROFONU') : '');
   setT('sThrT', hd.phase === 'on' ? 'PRÁH '+t.toFixed(2)+' · '+hd.dbThr+' dB' : '');
-  setT('sErr', on && mic.err && !micOn ? mic.err+' – HLÍDÁ JEN OTŘESY' : '');
+  setT('sErr', on && mic.err && !micOn && !mic.pend ? mic.err+' – HLÍDÁ JEN OTŘESY' : '');
   const el2 = (performance.now() - hd.t0)/1000;
   lbl('sGo', hd.phase === 'off' ? '[ HLÍDAT ]' : hd.phase === 'pos' ? 'POLOŽ A ODEJDI '+Math.ceil(5-el2)+' s' : hd.phase === 'cal' ? 'MĚŘÍM TICHO '+Math.ceil(8-el2)+' s'
     : 'HLÍDÁ · ZAJISTIT DRŽ 1,5 s');
@@ -755,23 +812,28 @@ function uiSeismo(){
 }
 function drawSeismo(c, x){
   const w = c.width, h = c.height, mid = h/2, n = seis.buf.length; x.clearRect(0,0,w,h);
-  const scale = Math.max(S.seisThr*1.6, seisPeak()*1.15, .02);
+  const od = S.seMode === 'odposlech', scale = od ? Math.max(seisPeak()*1.15, .02) : Math.max(S.seisThr*1.6, seisPeak()*1.15, .02);
   x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1; x.beginPath();
   for (let i=1;i<6;i++){ const X = w*i/6; x.moveTo(X,0); x.lineTo(X,h); }
   for (let i=1;i<4;i++){ const Y = h*i/4; x.moveTo(0,Y); x.lineTo(w,Y); } x.stroke();
-  const ty = S.seisThr/scale*(h/2-4*dpr);
-  x.strokeStyle = 'rgba(255,179,38,.8)'; x.setLineDash([6*dpr,5*dpr]); x.beginPath();
-  x.moveTo(0,mid-ty); x.lineTo(w,mid-ty); x.moveTo(0,mid+ty); x.lineTo(w,mid+ty); x.stroke(); x.setLineDash([]);
+  if (!od){ const ty = S.seisThr/scale*(h/2-4*dpr);
+    x.strokeStyle = 'rgba(255,179,38,.8)'; x.setLineDash([6*dpr,5*dpr]); x.beginPath();
+    x.moveTo(0,mid-ty); x.lineTo(w,mid-ty); x.moveTo(0,mid+ty); x.lineTo(w,mid+ty); x.stroke(); x.setLineDash([]); }
   x.shadowColor = 'rgba(140,255,110,.7)'; x.shadowBlur = 5*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 1.3*dpr; x.beginPath();
   for (let k=0;k<n;k++){ const v = seis.buf[(seis.i + k) % n], X = k/(n-1)*w, a = Math.min(1, v/scale)*(h/2-4*dpr), s = k%2 ? 1 : -1;
     k ? x.lineTo(X, mid + s*a) : x.moveTo(X, mid + s*a); }
-  x.stroke(); x.shadowBlur = 0;
+  x.stroke();
+  if (od && mic.stream){ const m = ods.buf.length, Y = v => h - 4*dpr - (Math.min(110, Math.max(20, v)) - 20)/90*(h-8*dpr);
+    x.strokeStyle = '#ffb326'; x.shadowColor = 'rgba(255,180,40,.7)'; x.lineWidth = 1.6*dpr; x.beginPath();
+    for (let k=0;k<m;k++){ const X = k/(m-1)*w, yy = Y(ods.buf[(ods.i+k)%m]); k ? x.lineTo(X,yy) : x.moveTo(X,yy); } x.stroke(); }
+  x.shadowBlur = 0;
   x.fillStyle = '#56b845'; x.font = (10*dpr)+'px ui-monospace,monospace'; x.textAlign = 'left'; x.textBaseline = 'top';
   x.fillText('±'+scale.toFixed(3), 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('−12 s', w-6*dpr, 6*dpr);
 }
 
-/* ---------- HLOUBKA ---------- */
+/* ---------- HLOUBKA: KÁMEN + OZVĚNA ---------- */
 const hb = { run:false, t0:0, last:null, hist:load('hhist',[]), base:0 };
+if (!S.hbMode) S.hbMode = 'kamen';
 function depthFrom(t){ const g = 9.81, c = 343, a = 1/c, b = Math.sqrt(2/g); const s = (-b + Math.sqrt(b*b + 4*a*t))/(2*a); return s*s; }
 function hbStop(tEnd){
   if (!hb.run) return; hb.run = false; const t = (tEnd - hb.t0)/1000;
@@ -786,23 +848,125 @@ function hbAuto(pk, pi, now){
   if (now - hb.t0 < 300){ hb.base = hb.base ? hb.base*.7 + pk*.3 : pk; return; }
   if (pk > Math.max(hb.base*4, .06)){ const tp = now - (mic.time.length - pi)/actx.sampleRate*1000; hbStop(Math.max(hb.t0 + 300, tp)); }
 }
-function hbEnter(){ if (S.hbAuto) micAcquire('hloubka'); }
+let hbMicMsg = '';
+function hbEnter(){ if (S.hbAuto || S.hbMode === 'echo') micAcquire('hloubka'); }
 function hbLeave(){ hb.run = false; micRelease('hloubka'); }
+$('hmK').onclick = () => { S.hbMode = 'kamen'; saveS(); click(); if (!S.hbAuto) micRelease('hloubka'); };
+$('hmE').onclick = () => { S.hbMode = 'echo'; saveS(); click(); micAcquire('hloubka'); };
 $('hbGo').onclick = () => { audioInit(); const now = performance.now();
   if (!hb.run){ hb.run = true; hb.t0 = now; hb.base = 0; hb.last = null; } else hbStop(now); };
-$('hbAu').onclick = async () => { audioInit(); S.hbAuto = !S.hbAuto; saveS(); click();
-  if (S.hbAuto){ if (!(await micAcquire('hloubka'))){ S.hbAuto = false; saveS(); } } else micRelease('hloubka'); };
+$('hbAu').onclick = async () => { audioInit(); click();
+  if (S.hbAuto){ S.hbAuto = false; saveS(); hbMicMsg = ''; if (S.hbMode !== 'echo') micRelease('hloubka'); return; }
+  hbMicMsg = 'POVOLUJI MIKROFON…';
+  const ok = await micAcquire('hloubka');
+  if (ok){ S.hbAuto = true; hbMicMsg = ''; beep(1200,.05); } else { S.hbAuto = false; hbMicMsg = 'AUTO-STOP NEJDE ZAPNOUT: '+mic.err; }
+  saveS(); };
 $('hbClr').onclick = () => { hb.hist = []; hb.last = null; store('hhist', []); click(); };
+/* ozvěna: pípnutí (chirp 1,5–6 kHz) + vzájemná korelace */
+const ec = { state:'idle', res:null, env:null, err:'', done:null, series:false, k:0 };
+const EC = { f0:1500, f1:6000, T:.012, rec:1.25, maxD:150 };
+function chirpTpl(sr){
+  const L = Math.round(EC.T*sr), t = new Float32Array(L);
+  for (let i=0;i<L;i++){ const tt = i/sr, ph = 2*Math.PI*(EC.f0*tt + (EC.f1-EC.f0)*tt*tt/(2*EC.T)); t[i] = Math.sin(ph) * (.5 - .5*Math.cos(2*Math.PI*i/(L-1))); }
+  return t;
+}
+function emitChirp(){
+  const t = actx.currentTime + .01, o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(EC.f0, t); o.frequency.linearRampToValueAtTime(EC.f1, t + EC.T);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + EC.T/2); g.gain.linearRampToValueAtTime(0, t + EC.T);
+  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + EC.T + .01);
+}
+async function echoMeasure(){
+  if (ec.state === 'meas') return;
+  audioInit(); ec.err = '';
+  if (!(await micAcquire('hloubka'))){ ec.err = mic.err; return; }
+  if (!actx.createScriptProcessor){ ec.err = 'TENTO PROHLÍŽEČ NEUMÍ NAHRÁVAT OZVĚNU'; return; }
+  const sr = actx.sampleRate, N = Math.round(sr*EC.rec), rec = new Float32Array(N); let n = 0, started = false;
+  const sp = actx.createScriptProcessor(2048, 1, 1);
+  ec.state = 'meas'; mic.src.connect(sp); sp.connect(mic.sink);
+  sp.onaudioprocess = e => {
+    if (ec.state !== 'meas') return;
+    const d = e.inputBuffer.getChannelData(0);
+    for (let i=0; i<d.length && n<N; i++) rec[n++] = d[i];
+    if (!started){ started = true; emitChirp(); }
+    if (n >= N){ sp.onaudioprocess = null; try { mic.src.disconnect(sp); sp.disconnect(); } catch(_){} echoAnalyze(rec, sr); if (ec.done){ const f = ec.done; ec.done = null; f(); } }
+  };
+  setTimeout(() => { if (ec.state === 'meas' && n < N){ ec.state = 'idle'; ec.err = 'MIKROFON NEPOSÍLÁ DATA – ZKUS ZNOVU'; try { mic.src.disconnect(sp); sp.disconnect(); } catch(_){} if (ec.done){ const f = ec.done; ec.done = null; f(); } } }, 4000);
+}
+function echoAnalyze(rec, sr){
+  const tpl = chirpTpl(sr), L = tpl.length, M = rec.length - L, cor = new Float32Array(M);
+  for (let k=0;k<M;k++){ let s = 0; for (let i=0;i<L;i++) s += rec[k+i]*tpl[i]; cor[k] = Math.abs(s); }
+  const W = Math.max(1, Math.round(sr*.0005)), env = new Float32Array(M);
+  for (let k=0;k<M;k++){ let m = 0; for (let j=Math.max(0,k-W); j<=Math.min(M-1,k+W); j++) if (cor[j] > m) m = cor[j]; env[k] = m; }
+  let dIdx = 0, dMax = 0; const lim = Math.min(M, Math.round(sr*.45));
+  for (let k=0;k<lim;k++) if (env[k] > dMax){ dMax = env[k]; dIdx = k; }
+  const s0 = dIdx + Math.round(sr*.03), s1 = Math.min(M, dIdx + Math.round(sr*EC.maxD*2/343));
+  ec.state = 'idle';
+  if (dMax < 1e-3 || s1 - s0 < 10){ ec.res = null; ec.env = null; ec.err = 'PÍPNUTÍ NEBYLO SLYŠET – ZESIL HLASITOST TELEFONU'; return; }
+  const seg = Array.from(env.subarray(s0, s1)).sort((a,b) => a-b), floor = seg[Math.floor(seg.length/2)] || 0;
+  const thr = Math.max(floor*5, dMax*.015), peaks = [], gap = Math.round(sr*.006);
+  for (let k=s0+1; k<s1-1; k++) if (env[k] > thr && env[k] >= env[k-1] && env[k] > env[k+1]){
+    if (peaks.length && k - peaks[peaks.length-1].k < gap){ if (env[k] > peaks[peaks.length-1].a) peaks[peaks.length-1] = { k, a:env[k] }; }
+    else peaks.push({ k, a:env[k] }); }
+  const toD = k => (k - dIdx)/sr*343/2;
+  const P = 300, pe = new Float32Array(P);
+  for (let i=0;i<P;i++){ const a = s0 + Math.floor(i*(s1-s0)/P), b = s0 + Math.floor((i+1)*(s1-s0)/P); let m = 0; for (let k=a;k<b;k++) if (env[k] > m) m = env[k]; pe[i] = m; }
+  ec.env = { pe, d0:toD(s0), d1:toD(s1), thr, max:Math.max(...pe) };
+  if (!peaks.length){ ec.res = { d:null, list:[] }; ec.err = 'ŽÁDNÁ ZŘETELNÁ OZVĚNA – MIŘ NA ROVNOU STĚNU NEBO DNO'; beep(500,.1); return; }
+  const top = peaks.slice().sort((a,b) => b.a - a.a).slice(0,3);
+  ec.res = { d:toD(top[0].k), list:top.map(p => toD(p.k)).sort((a,b) => a-b) }; beep(1400,.05);
+}
+async function echoSeries(){
+  if (ec.series) return; ec.series = true; ec.err = ''; const got = []; let lastEnv = null;
+  for (ec.k = 1; ec.k <= 3; ec.k++){
+    await new Promise(res => { ec.done = res; echoMeasure().then(() => { if (ec.state !== 'meas' && ec.done){ const f = ec.done; ec.done = null; f(); } }); });
+    if (ec.err && !ec.res) break;
+    if (ec.res && ec.res.d != null) got.push(ec.res); lastEnv = ec.env;
+    await new Promise(r => setTimeout(r, 350));
+  }
+  ec.series = false; ec.env = lastEnv;
+  if (!got.length){ ec.res = { d:null, list:[] }; if (!ec.err) ec.err = 'ŽÁDNÁ ZŘETELNÁ OZVĚNA – MIŘ NA ROVNOU STĚNU NEBO DNO'; return; }
+  const ds = got.map(r => r.d).sort((a,b) => a-b), med = ds[Math.floor(ds.length/2)];
+  const agree = ds.filter(d => Math.abs(d - med) <= Math.max(1, med*.06)).length;
+  ec.res = { d:med, list:got[0].list, n:agree, of:3 };
+  ec.err = agree >= 2 ? '' : 'NEJISTÉ – MĚŘENÍ SE NESHODLA, ZKUS ZNOVU';
+  beep(agree >= 2 ? 1400 : 600, .08);
+}
+$('ecGo').onclick = echoSeries;
+function drawEcho(c, x){
+  const w = c.width, h = c.height; x.clearRect(0,0,w,h);
+  x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1; x.beginPath(); x.moveTo(0,h-14*dpr); x.lineTo(w,h-14*dpr); x.stroke();
+  x.fillStyle = '#56b845'; x.font = (9*dpr)+'px ui-monospace,monospace'; x.textBaseline = 'bottom';
+  if (!ec.env){ x.textAlign = 'center'; x.fillText('ECHOGRAM SE UKÁŽE PO MĚŘENÍ', w/2, h/2); return; }
+  const E = ec.env, X = d => (d - E.d0)/(E.d1 - E.d0)*w, H = h - 18*dpr;
+  for (const d of [10,25,50,75,100,125,150]){ if (d < E.d0 || d > E.d1) continue; x.textAlign = 'center'; x.fillText(d+' m', X(d), h); x.beginPath(); x.moveTo(X(d), 0); x.lineTo(X(d), H); x.stroke(); }
+  x.shadowColor = 'rgba(140,255,110,.7)'; x.shadowBlur = 4*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 1.3*dpr; x.beginPath();
+  for (let i=0;i<E.pe.length;i++){ const xx = i/(E.pe.length-1)*w, yy = H - Math.min(1, E.pe[i]/E.max)*(H-4*dpr); i ? x.lineTo(xx,yy) : x.moveTo(xx,yy); } x.stroke(); x.shadowBlur = 0;
+  if (ec.res && ec.res.d != null){ x.strokeStyle = '#ffb326'; x.lineWidth = 2*dpr; x.beginPath(); x.moveTo(X(ec.res.d), 0); x.lineTo(X(ec.res.d), H); x.stroke(); }
+}
 function uiHloubka(){
+  const ke = S.hbMode !== 'echo';
+  $('hmK').classList.toggle('act', ke); $('hmE').classList.toggle('act', !ke);
+  show('hbK', ke, 'flex'); show('hbE', !ke, 'flex');
+  if (!ke){
+    setT('ecGo', ec.series ? '◉ MĚŘÍM '+Math.min(ec.k,3)+' / 3…' : '▲ PÍPNOUT A ZMĚŘIT ▲'); $('ecGo').classList.toggle('act', ec.series);
+    if (!ec.series && ec.res && ec.res.d != null){ setH('ecBig', U_(ec.res.d < 100 ? ec.res.d.toFixed(1).replace('.',',') : Math.round(ec.res.d), 'm')); setT('ecList', 'SHODA '+(ec.res.n||1)+' / 3 · OZVĚNY: '+ec.res.list.map(d => Math.round(d)+' m').join(' · ')); }
+    else { setH('ecBig', NIL(ec.series ? 'MĚŘÍM' : 'NEMĚŘENO')); setT('ecList', 'MIŘ TELEFONEM NA STĚNU NEBO DO ŠACHTY · 5–150 m'); }
+    setT('ecErr', ec.err || (mic.pend ? 'POVOLUJI MIKROFON…' : !mic.stream ? mic.err : 'ZESIL HLASITOST NA MAXIMUM · ZVUK 343 m/s (20 °C)'));
+    $('ecErr').className = 'sm' + (ec.err ? ' amb' : '');
+    return;
+  }
   const now = performance.now(), L = hb.last;
   setT('hbAu', S.hbAuto ? 'AUTO-STOP ZAP' : 'AUTO-STOP VYP'); $('hbAu').classList.toggle('act', S.hbAuto);
-  setT('hbErr', S.hbAuto && mic.err && !mic.stream ? mic.err : S.hbAuto ? 'AUTO-STOP: STOPKY ZASTAVÍ ZVUK DOPADU' : 'PUSŤ KÁMEN = START · USLYŠÍŠ DOPAD = ZNOVU');
+  setT('hbErr', hbMicMsg || (S.hbAuto ? 'AUTO-STOP: STOPKY ZASTAVÍ ZVUK DOPADU' : 'PUSŤ KÁMEN = START · USLYŠÍŠ DOPAD = ZNOVU'));
+  $('hbErr').className = 'sm' + (hbMicMsg && !mic.pend ? ' amb' : '');
   setT('hbGo', hb.run ? '▼ DOPAD ▼' : '▲ START – PUSŤ KÁMEN ▲'); $('hbGo').classList.toggle('act', hb.run);
   if (hb.run){ setH('hbBig', U_(((now - hb.t0)/1000).toFixed(2),'s')); $('hbBig').className = 'big amb'; setH('hbT', NIL('—')); setH('hbV', NIL('—')); }
   else if (L){ setH('hbBig', U_(L.h < 100 ? L.h.toFixed(1) : Math.round(L.h),'m')); $('hbBig').className = 'big'; setT('hbT', L.t.toFixed(2)+' s'); setT('hbV', Math.round(L.v)+' km/h'); }
   else { setH('hbBig', NIL('NEMĚŘENO')); $('hbBig').className = 'big'; setH('hbT', NIL('—')); setH('hbV', NIL('—')); }
   setT('hbHist', 'HISTORIE: ' + (hb.hist.length ? hb.hist.join(' · ') : 'PRÁZDNÁ'));
 }
+function drawHloubka(){ if (S.hbMode !== 'echo') return; const c = $('cE'); fit(c); drawEcho(c, c.getContext('2d')); }
 
 /* ---------- SIGNÁL ---------- */
 const UN = 200, SOS = [UN,UN,UN,UN,UN,3*UN, 3*UN,UN,3*UN,UN,3*UN,3*UN, UN,UN,UN,UN,UN,7*UN];
@@ -993,7 +1157,7 @@ let curTab = 'vstup', dpr = Math.min(2, window.devicePixelRatio || 1);
 const MODS = {
   vstup:{ ui:uiVstup }, kompas:{ ui:uiKompas, cv:'cK', draw:drawKompas },
   pruzor:{ ui:uiPruzor, draw:drawPruzor, enter:camStart, leave:camStop },
-  seismo:{ ui:uiSeismo, cv:'cS', draw:drawSeismo }, hloubka:{ ui:uiHloubka, enter:hbEnter, leave:hbLeave }, signal:{ ui:uiSignal } };
+  seismo:{ ui:uiSeismo, cv:'cS', draw:drawSeismo, enter:odEnter, leave:odLeave }, hloubka:{ ui:uiHloubka, draw:drawHloubka, enter:hbEnter, leave:hbLeave }, signal:{ ui:uiSignal } };
 const LEGACY = { otocka:'vstup', tma:'vstup', sklon:'vstup', navrat:'kompas', hluk:'seismo', dilna:'seismo' };
 function fit(c){ const r = c.getBoundingClientRect(), W = Math.round(r.width*dpr), H = Math.round(r.height*dpr);
   if (W && H && (c.width !== W || c.height !== H)){ c.width = W; c.height = H; } }
