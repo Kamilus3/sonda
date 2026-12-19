@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SONDA // PP-6</title>
+<title>SONDA // PP-9</title>
 <meta name="theme-color" content="#23251a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -151,7 +151,7 @@ header .rv:nth-of-type(3){left:7px;bottom:7px}header .rv:nth-of-type(4){right:7p
 /* hardware keys */
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .k{
-  position:relative;padding:12px 4px 10px;border-radius:4px;cursor:pointer;
+  position:relative;padding:9px 4px 7px;border-radius:4px;cursor:pointer;
   font:800 11px var(--mono);letter-spacing:.14em;color:var(--paint);
   background:linear-gradient(180deg,#5b5d3f,#3a3c27 55%,#2c2e1d);
   border:1px solid #121309;
@@ -165,6 +165,31 @@ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .k.on::before{background:#6aff4a;box-shadow:0 0 6px #6aff4a}
 .k.al::before{background:var(--amb);box-shadow:0 0 6px var(--amb);animation:bl 1s steps(2) infinite}
 
+/* new modules */
+.seg{display:flex;gap:4px}.seg .b{padding:7px 4px}
+.bigb{padding:20px 6px!important;font-size:15px!important;letter-spacing:.14em!important}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;font-size:10px;letter-spacing:.12em;color:var(--ph2)}
+.hold{position:relative;overflow:hidden}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,179,38,.35);pointer-events:none}
+.hold span{position:relative}
+.sub{font-size:9px;letter-spacing:.2em;color:var(--ph2);border-top:1px solid var(--vdim);padding-top:5px;margin-top:2px}
+.vwrap{position:relative;flex:1;min-height:0;border:1px solid var(--dim);overflow:hidden;background:#000}
+.vwrap .cv{height:100%;touch-action:none}
+#pCnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;font-weight:700;color:var(--amb);
+  text-shadow:0 0 18px rgba(255,180,40,.8);pointer-events:none;opacity:.75}
+#pMsg{position:absolute;left:10px;right:10px;top:40%;text-align:center;font-size:12px;color:var(--amb);pointer-events:none}
+#pVid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.cv.f-zelena{filter:grayscale(1) sepia(1) hue-rotate(55deg) saturate(4) brightness(1.45) contrast(1.4)}
+.cv.f-jantar{filter:grayscale(1) sepia(1) saturate(3) contrast(1.9) brightness(1.15)}
+.cv.f-inverze{filter:grayscale(1) invert(1) contrast(3.2)}
+#ovl{position:fixed;inset:0;z-index:1000;background:#000;display:none;touch-action:none}
+#ovlC{position:absolute;inset:0;opacity:0}
+#ovlUI{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;align-items:center;gap:16px}
+#ovlR{width:70%;accent-color:#600}
+#ovlX{font:700 11px var(--mono);letter-spacing:.3em;color:rgba(255,255,255,.35);background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.2);padding:10px 22px;border-radius:2px}
+.stamp{text-align:center;font:800 8px var(--mono);letter-spacing:.24em;color:#1e2015;padding:3px 0 1px;
+  text-shadow:0 1px 0 rgba(255,255,220,.2),0 -1px 0 rgba(0,0,0,.55)}
 footer{
   display:flex;align-items:center;justify-content:center;gap:8px;
   font:800 9px var(--mono);letter-spacing:.2em;color:#111;padding:5px 8px;border-radius:2px;
@@ -172,14 +197,15 @@ footer{
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);
 }
 footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
-@media (max-height:640px){.k{padding:9px 4px 7px}.k small{display:none}header{min-height:44px}.brand b{font-size:20px}}
+@media (max-height:740px){.k{padding:8px 4px 6px}.k small{display:none}}
+@media (max-height:640px){.k{padding:7px 4px 5px}.k small{display:none}header{min-height:44px}.brand b{font-size:20px}}
 </style>
 </head>
 <body>
 <div id="dev">
   <header>
     <i class="rv"></i><i class="rv"></i><i class="rv"></i><i class="rv"></i>
-    <div class="brand"><b>SONDA</b><span>PP-6 · POLNÍ PŘÍSTROJ CO</span></div>
+    <div class="brand"><b>SONDA</b><span>PP-9 · POLNÍ PŘÍSTROJ CO</span></div>
     <div class="leds">
       <div class="led"><i id="ledP"></i>NAP</div>
       <div class="led"><i id="ledS"></i>SEN</div>
@@ -189,7 +215,7 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
 
   <div class="bezel"><div id="scr">
     <div class="stat">
-      <span id="mname">PP-6 // ---</span>
+      <span id="mname">PP-9 // ---</span>
       <span class="fl"><span id="fREC">REC</span><span id="fOTO">OTO</span><span id="fDSP">DSP</span></span>
       <span id="clk">--:--:--</span>
     </div>
@@ -291,19 +317,78 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
       </div>
     </section>
 
-    <!-- SKLON -->
-    <section class="mod" id="m-sklon" data-name="SKLON">
+    <!-- HLUK -->
+    <section class="mod" id="m-hluk" data-name="HLUK">
       <div class="row">
-        <div><div class="lbl">CELKOVÝ SKLON</div><div class="big" id="lTot">--.-°</div></div>
-        <div style="text-align:right"><div class="mid" id="lPct">--%</div><div class="sm" id="lSt"></div></div>
+        <div><div class="lbl">HLADINA ZVUKU</div><div class="big"><span id="hDb">--</span><span class="sm"> dB</span></div></div>
+        <div style="text-align:right"><div class="mid" id="hLvl">KLID</div><div class="sm">ORIENTAČNÍ ŠKÁLA</div></div>
       </div>
-      <canvas class="cv" id="cL"></canvas>
-      <div class="grid2">
-        <div class="kv"><span>PODÉLNĚ</span><b id="lB">--.-°</b></div>
-        <div class="kv"><span>PŘÍČNĚ</span><b id="lG">--.-°</b></div>
+      <div class="bars">
+        <span>NÍZKÉ</span><div class="bar"><i id="hLo"></i></div>
+        <span>HLAS/KROKY</span><div class="bar"><i id="hMid"></i></div>
       </div>
-      <div class="sm">POLOŽ TELEFON DISPLEJEM NAHORU NA MĚŘENOU PLOCHU.</div>
-      <div class="btns"><button class="b" id="lHold">[ DRŽET ]</button><button class="b" id="lZero">[ NULOVAT ]</button></div>
+      <canvas class="cv" id="cH"></canvas>
+      <div class="sm amb" id="hErr"></div>
+      <div class="row sm"><span>PRÁH: <b id="hThr">60 dB</b></span></div>
+      <div class="log" id="hLog">UDÁLOSTI: ---</div>
+      <div class="btns">
+        <button class="b" id="hArm">[ ODJISTIT ]</button>
+        <button class="b" id="hAuto">[ AUTO PRÁH ]</button>
+      </div>
+      <div class="btns">
+        <button class="b" id="hDn" style="flex:0 0 22%">[ − ]</button>
+        <button class="b" id="hUp" style="flex:0 0 22%">[ + ]</button>
+        <button class="b" id="hQuiet">[ TICHÝ POHYB ]</button>
+      </div>
+    </section>
+
+    <!-- HLOUBKA -->
+    <section class="mod" id="m-hloubka" data-name="HLOUBKA">
+      <div class="seg"><button class="b" id="hbS">[ ŠACHTA ]</button><button class="b" id="hbD">[ VZDÁLENOST ]</button></div>
+      <div id="hbSa" style="flex:1;min-height:0;flex-direction:column;gap:6px">
+        <div class="lbl">HLOUBKA PÁDEM KAMENE</div>
+        <div class="big" id="hbBig">--.- m</div>
+        <div class="kv"><span>NAMĚŘENÝ ČAS</span><b id="hbT">--</b></div>
+        <div class="kv"><span>RYCHLOST DOPADU</span><b id="hbV">--</b></div>
+        <div class="kv"><span>BEZ KOREKCE ZVUKU</span><b id="hbN">--</b></div>
+        <div class="log" id="hbHist">HISTORIE: ---</div>
+        <div style="flex:1"></div>
+        <div class="sm" id="hbErr"></div>
+        <button class="b bigb" id="hbGo">▲ START – PUSŤ KÁMEN ▲</button>
+        <div class="btns"><button class="b" id="hbAu">[ AUTO-STOP: VYP ]</button><button class="b warn" id="hbClr">[ SMAZAT ]</button></div>
+      </div>
+      <div id="hbVz" style="flex:1;min-height:0;flex-direction:column;gap:6px;display:none">
+        <div class="lbl">VZDÁLENOST ZÁBLESK → ZVUK</div>
+        <div class="big" id="hdBig">-- m</div>
+        <div class="kv"><span>ČAS</span><b id="hdT">--</b></div>
+        <div class="sm">STISKNI PŘI ZÁBLESKU, ZNOVU KDYŽ USLYŠÍŠ ZVUK. 3 s ≈ 1 km. ZVUK 343 m/s.</div>
+        <div style="flex:1"></div>
+        <button class="b bigb" id="hdGo">✶ ZÁBLESK – VIDÍM</button>
+      </div>
+    </section>
+
+    <!-- SIGNAL -->
+    <section class="mod" id="m-signal" data-name="SIGNÁL">
+      <div class="sub">NOČNÍ SVĚTLO</div>
+      <button class="b bigb" id="sgRed" style="color:#ff5040;border-color:#7a1a10">[ ČERVENÉ SVĚTLO ]</button>
+      <div class="sub">OPTICKÝ MAJÁK (TICHÝ)</div>
+      <div class="seg"><button class="b" id="sgCr">ČERVENÁ</button><button class="b" id="sgCw">BÍLÁ</button></div>
+      <div class="btns"><button class="b" id="sgSos">[ SOS ]</button><button class="b" id="sgSlow">[ POMALÝ ]</button><button class="b" id="sgFast">[ RYCHLÝ ]</button></div>
+      <div class="sub">AKUSTICKÁ PÍŠŤALKA 3 kHz</div>
+      <div class="seg"><button class="b" id="whSos">SOS TÓN</button><button class="b" id="whInt">INTERVAL 2 s</button></div>
+      <button class="b bigb warn hold" id="whGo" style="touch-action:none"><i id="whBar"></i><span id="whLbl">DRŽ 1,5 s – SPUSTIT PÍŠŤALKU</span></button>
+      <div class="sm" id="whSt">PÍŠŤALKA VYPNUTA</div>
+      <div style="flex:1"></div>
+      <div class="sm">MAJÁK ZAVŘEŠ TLAČÍTKEM ZPĚT NEBO PODRŽENÍM DISPLEJE. IPHONE: V TICHÉM REŽIMU PÍŠŤALKA NEHRAJE.</div>
+    </section>
+
+    <!-- PRUZOR -->
+    <section class="mod" id="m-pruzor" data-name="PRŮZOR">
+      <div class="row"><div class="lbl" id="pSt">KAMERA</div><div class="sm" id="pInfo"></div></div>
+      <div class="vwrap"><canvas class="cv" id="cP"></canvas><video id="pVid" playsinline muted autoplay></video><div id="pCnt"></div><div id="pMsg"></div></div>
+      <div class="btns" id="pFlt"><button class="b" data-f="normal">NORMÁL</button><button class="b" data-f="zelena">ZELENÁ</button><button class="b" data-f="jantar">JANTAR</button><button class="b" data-f="inverze">INVERZE</button></div>
+      <div class="btns" id="pZm"><button class="b" data-z="1">1×</button><button class="b" data-z="2">2×</button><button class="b" data-z="4">4×</button></div>
+      <div class="btns"><button class="b" id="pShot">[ ZÁBĚR 3 s ]</button><button class="b" id="pLive">[ ŽIVĚ ]</button></div>
     </section>
 
     <div id="boot"><pre id="bootTxt"></pre><button class="b" id="bootGo" style="visibility:hidden">[ ZAPNOUT PŘÍSTROJ ]</button></div>
@@ -315,10 +400,15 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
     <button class="k" data-m="seismo">SEISMO<small>OTŘESY</small></button>
     <button class="k" data-m="tma">TMA<small>SOUMRAK</small></button>
     <button class="k" data-m="otocka">OTOČKA<small>ČASOVAČ</small></button>
-    <button class="k" data-m="sklon">SKLON<small>LIBELA</small></button>
+    <button class="k" data-m="hluk">HLUK<small>MIKROFON</small></button>
+    <button class="k" data-m="hloubka">HLOUBKA<small>ŠACHTA</small></button>
+    <button class="k" data-m="signal">SIGNÁL<small>MAJÁK</small></button>
+    <button class="k" data-m="pruzor">PRŮZOR<small>KAMERA</small></button>
   </nav>
   <footer><span>NEOTVÍRAT · OBSLUHA DLE PŘEDPISU CO-6</span></footer>
+  <div class="stamp">VYROBENO V D6 // ODDĚLENÍ TAJNÝCH SPISŮ</div>
 </div>
+<div id="ovl"><div id="ovlC"></div><div id="ovlUI"><input type="range" id="ovlR" min="4" max="100" value="40"><button id="ovlX">ZPĚT</button></div></div>
 
 <script>
 'use strict';
@@ -335,7 +425,7 @@ const store = (k,v) => { try { localStorage.setItem('sonda.'+k, JSON.stringify(v
 const load = (k,d) => { try { const v = localStorage.getItem('sonda.'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
 
 /* ---------- settings ---------- */
-const S = Object.assign({ stepLen:0.70, stepSens:1.3, seisThr:0.15, pos:null, tab:'kompas', zb:0, zg:0, tgt:null }, load('s',{}));
+const S = Object.assign({ stepLen:0.70, stepSens:1.3, seisThr:0.15, pos:null, tab:'kompas', tgt:null }, load('s',{}));
 const saveS = () => store('s', S);
 
 /* ---------- audio / alarm ---------- */
@@ -713,78 +803,347 @@ function uiOtocka(){
     sub.textContent = oto.ack ? 'PŘEKROČENO – VRACEJ SE' : '▲ VRAŤ SE K VCHODU ▲'; }
 }
 
-/* ---------- SKLON ---------- */
-let lHold = null;
-$('lHold').onclick = () => { lHold = lHold ? null : { b:(sen.beta||0)-S.zb, g:(sen.gamma||0)-S.zg }; click(); };
-$('lZero').onclick = () => { if (sen.beta == null) return; S.zb = sen.beta; S.zg = sen.gamma; saveS(); beep(1200,.06); };
-function lVals(){ if (lHold) return lHold; if (sen.beta == null) return null; return { b:sen.beta - S.zb, g:sen.gamma - S.zg }; }
-function uiSklon(){
-  const v = lVals(); $('lHold').classList.toggle('act', !!lHold); $('lHold').textContent = lHold ? '[ UVOLNIT ]' : '[ DRŽET ]';
-  if (!v){ ['lTot','lB','lG'].forEach(i => $(i).textContent = '--.-°'); $('lPct').textContent = '--%'; return; }
-  const tot = Math.acos(Math.min(1, Math.cos(v.b*D2R)*Math.cos(v.g*D2R)))*R2D;
-  $('lTot').textContent = tot.toFixed(1)+'°'; $('lB').textContent = v.b.toFixed(1)+'°'; $('lG').textContent = v.g.toFixed(1)+'°';
-  $('lPct').textContent = tot < 85 ? Math.round(Math.tan(tot*D2R)*100)+'%' : '∞';
-  $('lSt').textContent = tot < 1 ? 'VODOROVNĚ ✓' : lHold ? 'DRŽENO' : '';
+/* ---------- MIKROFON (sdílený: HLUK + HLOUBKA auto-stop) ---------- */
+const DB_OFF = 100;
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const mic = { stream:null, src:null, an:null, sink:null, time:null, freq:null, users:new Set(), pend:null, err:'' };
+function micAcquire(u){
+  audioInit(); mic.users.add(u);
+  if (mic.stream) return Promise.resolve(true);
+  if (!mic.pend) mic.pend = (async () => {
+    try {
+      if (!actx || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name:'NOAPI' };
+      const st = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:false }, video:false });
+      if (!mic.users.size){ st.getTracks().forEach(t => t.stop()); return false; }
+      if (actx.state === 'suspended') await actx.resume();
+      mic.stream = st; mic.src = actx.createMediaStreamSource(st);
+      mic.an = actx.createAnalyser(); mic.an.fftSize = 2048; mic.an.smoothingTimeConstant = .3;
+      mic.sink = actx.createGain(); mic.sink.gain.value = 0;
+      mic.src.connect(mic.an); mic.an.connect(mic.sink); mic.sink.connect(actx.destination);
+      mic.time = new Float32Array(mic.an.fftSize); mic.freq = new Float32Array(mic.an.frequencyBinCount); mic.err = '';
+      return true;
+    } catch(e){
+      const n = e && e.name;
+      mic.err = n === 'NotAllowedError' || n === 'SecurityError' ? 'PŘÍSTUP K MIKROFONU ZAMÍTNUT – POVOL HO V NASTAVENÍ PROHLÍŽEČE'
+        : n === 'NOAPI' ? 'MIKROFON NENÍ V TOMTO PROHLÍŽEČI DOSTUPNÝ' : 'MIKROFON NEODPOVÍDÁ ('+(n||'CHYBA')+')';
+      mic.users.clear(); return false;
+    } finally { mic.pend = null; }
+  })();
+  return mic.pend;
 }
-function drawSklon(c, x){
-  const w = c.width, h = c.height, cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 8*dpr; x.clearRect(0,0,w,h); if (R < 20) return;
-  x.strokeStyle = '#2f6b27'; x.lineWidth = 1.5*dpr;
-  [1,.66,.33].forEach(f => { x.beginPath(); x.arc(cx,cy,R*f,0,7); x.stroke(); });
-  x.beginPath(); x.moveTo(cx-R,cy); x.lineTo(cx+R,cy); x.moveTo(cx,cy-R); x.lineTo(cx,cy+R); x.stroke();
+function micRelease(u){
+  mic.users.delete(u);
+  if (!mic.users.size && mic.stream){
+    mic.stream.getTracks().forEach(t => t.stop());
+    try { mic.src.disconnect(); mic.an.disconnect(); mic.sink.disconnect(); } catch(e){}
+    mic.stream = mic.src = mic.an = mic.sink = null;
+  }
+}
+function micTick(){
+  if (!mic.an || !actx) return;
+  mic.an.getFloatTimeDomainData(mic.time);
+  let s = 0, pk = 0, pi = 0;
+  for (let i=0; i<mic.time.length; i++){ const v = mic.time[i]; s += v*v; const a = Math.abs(v); if (a > pk){ pk = a; pi = i; } }
+  const rms = Math.sqrt(s/mic.time.length), now = performance.now();
+  if (mic.users.has('hluk')){
+    mic.an.getFloatFrequencyData(mic.freq);
+    const bw = actx.sampleRate / mic.an.fftSize;
+    const band = (f1, f2) => { let p = 0, n = 0;
+      for (let k = Math.max(1, Math.floor(f1/bw)); k <= Math.min(mic.freq.length-1, Math.ceil(f2/bw)); k++){ p += Math.pow(10, mic.freq[k]/10); n++; }
+      return n ? 10*Math.log10(p/n + 1e-12) : -120; };
+    hlukSample(Math.max(20, Math.min(120, 20*Math.log10(rms+1e-9) + DB_OFF)), band(40,250), band(300,3500), now);
+  }
+  if (mic.users.has('hloubka')) hbAuto(pk, pi, now);
+}
+setInterval(micTick, 33);
+
+/* ---------- HLUK ---------- */
+const hl = { buf:new Float32Array(360).fill(20), i:0, db:0, lo:0, mid:0, armed:false, armAt:0, lastAl:0, cal:false, calMax:0, ev:load('hev',[]), quiet:false };
+if (S.hlThr == null) S.hlThr = 60;
+function hlukSample(db, lo, mid, now){
+  hl.db = hl.db ? hl.db*.55 + db*.45 : db;
+  hl.lo = hl.lo*.7 + clamp01((lo+100)/70)*.3; hl.mid = hl.mid*.7 + clamp01((mid+100)/70)*.3;
+  hl.buf[hl.i] = db; hl.i = (hl.i+1) % hl.buf.length;
+  if (hl.cal && db > hl.calMax) hl.calMax = db;
+  if (hl.armed && now > hl.armAt && db > S.hlThr && now - hl.lastAl > 2500){
+    hl.lastAl = now; const t = new Date();
+    hl.ev.unshift(hm(t)+':'+pad(t.getSeconds())+'  '+Math.round(db)+' dB'); hl.ev = hl.ev.slice(0,12); store('hev', hl.ev);
+    for (let k=0;k<4;k++) beep(1250,.11,k*.15,.3); vib([200,80,200]);
+    setAlarm(true); setTimeout(() => { if (!otoAlarm()) setAlarm(false); }, 2500);
+  }
+}
+async function hlukEnter(){ const ok = await micAcquire('hluk'); if (ok && curTab !== 'hluk' && !hl.armed) micRelease('hluk'); }
+function hlukLeave(){ if (!hl.armed) micRelease('hluk'); }
+$('hArm').onclick = async () => { audioInit();
+  if (hl.armed){ hl.armed = false; click(); if (curTab !== 'hluk') micRelease('hluk'); return; }
+  if (!(await micAcquire('hluk'))) return;
+  hl.armed = true; hl.armAt = performance.now() + 4000; beep(800,.06); };
+$('hAuto').onclick = async () => { audioInit(); if (hl.cal) return; if (!(await micAcquire('hluk'))) return;
+  hl.cal = true; hl.calMax = 0; $('hAuto').textContent = '[ MĚŘÍM… ]';
+  setTimeout(() => { hl.cal = false; S.hlBase = Math.round(hl.calMax); S.hlThr = Math.min(115, Math.round(hl.calMax + 8)); saveS();
+    $('hAuto').textContent = '[ AUTO PRÁH ]'; }, 3000); };
+$('hDn').onclick = () => { S.hlThr = Math.max(25, S.hlThr - 2); saveS(); click(); };
+$('hUp').onclick = () => { S.hlThr = Math.min(115, S.hlThr + 2); saveS(); click(); };
+$('hQuiet').onclick = () => { hl.quiet = !hl.quiet; click(); };
+function quietLvl(db){ const b = S.hlBase || 40; return db < b + 5 ? 0 : db < b + 15 ? 1 : 2; }
+function uiHluk(){
+  const on = !!mic.stream && mic.users.has('hluk');
+  $('hErr').textContent = mic.err && !on ? mic.err : (on ? '' : 'MIKROFON SE PŘIPOJUJE…');
+  $('hDb').textContent = on ? Math.round(hl.db) : '--';
+  $('hThr').textContent = S.hlThr+' dB';
+  $('hLo').style.width = (on ? hl.lo*100 : 0)+'%'; $('hMid').style.width = (on ? hl.mid*100 : 0)+'%';
+  const r = hl.db - S.hlThr, el = $('hLvl');
+  if (hl.quiet){ const q = quietLvl(hl.db); el.textContent = ['TICHO','SLYŠITELNÉ','HLASITÉ'][q]; el.className = 'mid' + ['',' amb',' red'][q]; }
+  else { el.textContent = r < -12 ? 'KLID' : r < -5 ? 'SLABÉ' : r < 0 ? 'ZVÝŠENÉ' : 'SILNÉ'; el.className = 'mid' + (r >= 0 ? ' red' : r >= -5 ? ' amb' : ''); }
+  const p = performance.now(), b = $('hArm');
+  if (!hl.armed){ b.textContent = '[ ODJISTIT ]'; b.classList.remove('act'); }
+  else if (p < hl.armAt){ b.textContent = '[ POLOŽ… '+Math.ceil((hl.armAt-p)/1000)+' ]'; b.classList.add('act'); }
+  else { b.textContent = '[ HLÍDÁ – ZAJISTIT ]'; b.classList.add('act'); }
+  $('hQuiet').classList.toggle('act', hl.quiet);
+  $('hLog').textContent = 'UDÁLOSTI: ' + (hl.ev.length ? hl.ev.join(' · ') : '---');
+}
+function drawHluk(c, x){
+  const w = c.width, h = c.height, n = hl.buf.length; x.clearRect(0,0,w,h);
+  if (hl.quiet){
+    const q = quietLvl(hl.db), col = ['#8cff6e','#ffb326','#ff4b2b'][q];
+    x.fillStyle = col; x.globalAlpha = .18; x.fillRect(0,0,w,h); x.globalAlpha = 1;
+    x.strokeStyle = col; x.lineWidth = 3*dpr; x.strokeRect(6*dpr,6*dpr,w-12*dpr,h-12*dpr);
+    x.fillStyle = col; x.shadowColor = col; x.shadowBlur = 14*dpr; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '700 '+Math.min(w*.13, h*.3)+'px ui-monospace,monospace'; x.fillText(['TICHO','SLYŠET','HLASITĚ'][q], w/2, h/2);
+    x.shadowBlur = 0; x.font = (10*dpr)+'px ui-monospace,monospace'; x.fillText('TICHÝ POHYB · MĚŘÍ TVŮJ VLASTNÍ HLUK', w/2, h-18*dpr); return;
+  }
+  const lo = 20, hi = 110, Y = v => h - 4*dpr - (Math.min(hi, Math.max(lo, v)) - lo)/(hi-lo)*(h-8*dpr);
+  x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1; x.beginPath();
+  for (let i=1;i<6;i++){ const X = w*i/6; x.moveTo(X,0); x.lineTo(X,h); }
+  for (let v=30; v<hi; v+=20){ const yy = Y(v); x.moveTo(0,yy); x.lineTo(w,yy); } x.stroke();
+  x.strokeStyle = 'rgba(255,179,38,.8)'; x.setLineDash([6*dpr,5*dpr]); x.beginPath(); x.moveTo(0,Y(S.hlThr)); x.lineTo(w,Y(S.hlThr)); x.stroke(); x.setLineDash([]);
+  x.shadowColor = 'rgba(140,255,110,.7)'; x.shadowBlur = 5*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 1.6*dpr; x.beginPath();
+  for (let k=0;k<n;k++){ const X = k/(n-1)*w, yy = Y(hl.buf[(hl.i+k)%n]); k ? x.lineTo(X,yy) : x.moveTo(X,yy); }
+  x.stroke(); x.shadowBlur = 0;
   x.fillStyle = '#56b845'; x.font = (10*dpr)+'px ui-monospace,monospace'; x.textAlign = 'left'; x.textBaseline = 'top';
-  [[.33,'10°'],[.66,'20°'],[1,'30°']].forEach(([f,t]) => x.fillText(t, cx+4*dpr, cy-R*f+3*dpr));
-  const v = lVals(); if (!v) return;
-  const k = R/30, bx = cx + Math.max(-R, Math.min(R, -v.g*k)), by = cy + Math.max(-R, Math.min(R, v.b*k));
-  const ok = Math.hypot(v.b, v.g) < 1;
-  x.shadowColor = ok ? 'rgba(140,255,110,.9)' : 'rgba(255,180,40,.8)'; x.shadowBlur = 10*dpr;
-  x.strokeStyle = ok ? '#8cff6e' : '#ffb326'; x.lineWidth = 2.5*dpr; x.beginPath(); x.arc(bx,by,R*.12,0,7); x.stroke();
-  x.beginPath(); x.arc(bx,by,2*dpr,0,7); x.fillStyle = x.strokeStyle; x.fill(); x.shadowBlur = 0;
+  x.fillText('20–110 dB', 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('−12 s', w-6*dpr, 6*dpr);
+}
+
+/* ---------- HLOUBKA ---------- */
+const hb = { mode:'sachta', run:false, t0:0, last:null, hist:load('hhist',[]), base:0, drun:false, dt0:0, dist:null };
+if (S.hbAuto == null) S.hbAuto = false;
+function depthFrom(t){ const g = 9.81, c = 343, a = 1/c, b = Math.sqrt(2/g); const s = (-b + Math.sqrt(b*b + 4*a*t))/(2*a); return s*s; }
+function hbStop(tEnd){
+  if (!hb.run) return; hb.run = false; const t = (tEnd - hb.t0)/1000;
+  if (t < .15){ hb.last = null; return; }
+  const h = depthFrom(t), tf = Math.sqrt(2*h/9.81);
+  hb.last = { t, h, v:9.81*tf*3.6, naive:.5*9.81*t*t };
+  hb.hist.unshift(t.toFixed(2)+' s → '+(h<100?h.toFixed(1):Math.round(h))+' m'); hb.hist = hb.hist.slice(0,5); store('hhist', hb.hist);
+  beep(1400,.06);
+}
+function hbAuto(pk, pi, now){
+  if (!hb.run || !S.hbAuto) return;
+  const el = now - hb.t0;
+  if (el < 300){ hb.base = hb.base ? hb.base*.7 + pk*.3 : pk; return; }
+  if (pk > Math.max(hb.base*4, .06)){ const tp = now - (mic.time.length - pi)/actx.sampleRate*1000; hbStop(Math.max(hb.t0 + 300, tp)); }
+}
+function hbEnter(){ if (S.hbAuto) micAcquire('hloubka'); }
+function hbLeave(){ hb.run = false; hb.drun = false; micRelease('hloubka'); }
+$('hbS').onclick = () => { hb.mode = 'sachta'; click(); };
+$('hbD').onclick = () => { hb.mode = 'vzdal'; click(); };
+$('hbGo').onclick = () => { audioInit(); const now = performance.now();
+  if (!hb.run){ hb.run = true; hb.t0 = now; hb.base = 0; hb.last = null; } else hbStop(now); };
+$('hbAu').onclick = async () => { audioInit(); S.hbAuto = !S.hbAuto; saveS(); click();
+  if (S.hbAuto){ if (!(await micAcquire('hloubka'))){ S.hbAuto = false; saveS(); } } else micRelease('hloubka'); };
+$('hbClr').onclick = () => { hb.hist = []; hb.last = null; store('hhist', []); click(); };
+$('hdGo').onclick = () => { audioInit(); const now = performance.now();
+  if (!hb.drun){ hb.drun = true; hb.dt0 = now; hb.dist = null; beep(1100,.04); }
+  else { hb.drun = false; const t = (now - hb.dt0)/1000; hb.dist = { t, d:t*343 }; beep(1400,.06); } };
+const fmtDist = d => d >= 1000 ? (d/1000).toFixed(2)+' km' : Math.round(d)+' m';
+function uiHloubka(){
+  const sa = hb.mode === 'sachta';
+  $('hbS').classList.toggle('act', sa); $('hbD').classList.toggle('act', !sa);
+  $('hbSa').style.display = sa ? 'flex' : 'none'; $('hbVz').style.display = sa ? 'none' : 'flex';
+  const now = performance.now();
+  if (sa){
+    $('hbAu').classList.toggle('act', S.hbAuto);
+    $('hbAu').textContent = S.hbAuto ? '[ AUTO-STOP: ZAP ]' : '[ AUTO-STOP: VYP ]';
+    $('hbErr').textContent = S.hbAuto && mic.err && !mic.stream ? mic.err : (S.hbAuto ? 'MIKROFON ZASTAVÍ STOPKY PŘI DOPADU' : 'PUSŤ KÁMEN A STISKNI START, PŘI DOPADU STISKNI ZNOVU');
+    const g = $('hbGo'); g.textContent = hb.run ? '▼ DOPAD ▼' : '▲ START – PUSŤ KÁMEN ▲'; g.classList.toggle('act', hb.run);
+    if (hb.run){ const t = (now - hb.t0)/1000; $('hbBig').textContent = t.toFixed(2)+' s'; $('hbBig').className = 'big amb';
+      $('hbT').textContent = '--'; $('hbV').textContent = '--'; $('hbN').textContent = '--'; }
+    else if (hb.last){ const L = hb.last; $('hbBig').textContent = (L.h < 100 ? L.h.toFixed(1) : Math.round(L.h))+' m'; $('hbBig').className = 'big';
+      $('hbT').textContent = L.t.toFixed(2)+' s'; $('hbV').textContent = Math.round(L.v)+' km/h'; $('hbN').textContent = L.naive.toFixed(1)+' m'; }
+    else { $('hbBig').textContent = '--.- m'; $('hbBig').className = 'big'; $('hbT').textContent = '--'; $('hbV').textContent = '--'; $('hbN').textContent = '--'; }
+    $('hbHist').textContent = 'HISTORIE: ' + (hb.hist.length ? hb.hist.join(' · ') : '---');
+  } else {
+    const g = $('hdGo'); g.textContent = hb.drun ? '◉ ZVUK – SLYŠÍM' : '✶ ZÁBLESK – VIDÍM'; g.classList.toggle('act', hb.drun);
+    if (hb.drun){ const t = (now - hb.dt0)/1000; $('hdBig').textContent = t.toFixed(1)+' s'; $('hdBig').className = 'big amb'; $('hdT').textContent = '≈ '+fmtDist(t*343); }
+    else if (hb.dist){ $('hdBig').textContent = fmtDist(hb.dist.d); $('hdBig').className = 'big'; $('hdT').textContent = hb.dist.t.toFixed(2)+' s'; }
+    else { $('hdBig').textContent = '-- m'; $('hdBig').className = 'big'; $('hdT').textContent = '--'; }
+  }
+}
+
+/* ---------- SIGNÁL ---------- */
+const U = 200, SOS = [U,U,U,U,U,3*U, 3*U,U,3*U,U,3*U,3*U, U,U,U,U,U,7*U];
+const sg = { col:'red', bcn:null, bT:null, ovl:null };
+const wh = { on:false, mode:'sos', T:null, hold:null };
+const ovl = $('ovl'), ovlC = $('ovlC');
+function ovlOpen(kind){
+  sg.ovl = kind; ovl.style.display = 'block'; $('ovlR').style.display = kind === 'red' ? '' : 'none';
+  if (kind === 'red'){ ovlC.style.background = '#ff0000'; ovlC.style.opacity = (S.redLvl || 40)/100; $('ovlR').value = S.redLvl || 40; }
+  if (!wl && wantWL) wakeOn();
+}
+function ovlClose(){ sg.ovl = null; clearTimeout(sg.bT); sg.bcn = null; ovl.style.display = 'none'; ovlC.style.opacity = 0; }
+$('sgRed').onclick = () => { click(); ovlOpen('red'); };
+$('ovlR').oninput = e => { S.redLvl = +e.target.value; ovlC.style.opacity = S.redLvl/100; saveS(); };
+$('ovlX').onclick = ovlClose;
+let ovlHold = null;
+ovl.addEventListener('pointerdown', e => { if (e.target.id === 'ovlR' || e.target.id === 'ovlX') return; ovlHold = setTimeout(ovlClose, 1200); });
+['pointerup','pointercancel','pointerleave'].forEach(ev => ovl.addEventListener(ev, () => clearTimeout(ovlHold)));
+$('sgCr').onclick = () => { sg.col = 'red'; click(); };
+$('sgCw').onclick = () => { sg.col = 'white'; click(); };
+function beacon(mode){
+  click(); ovlOpen('bcn'); sg.bcn = mode; ovlC.style.background = sg.col === 'red' ? '#ff0000' : '#ffffff';
+  const seq = mode === 'sos' ? SOS : mode === 'slow' ? [500,500] : [125,125]; let i = 0;
+  (function step(){ if (sg.ovl !== 'bcn') return; ovlC.style.opacity = i%2 === 0 ? 1 : 0; const d = seq[i % seq.length]; i++; sg.bT = setTimeout(step, d); })();
+}
+$('sgSos').onclick = () => beacon('sos'); $('sgSlow').onclick = () => beacon('slow'); $('sgFast').onclick = () => beacon('fast');
+function whStart(){
+  audioInit(); wh.on = true; const seq = wh.mode === 'sos' ? SOS.map(d => d*.75) : [150,1850]; let i = 0;
+  (function step(){ if (!wh.on) return; const d = seq[i % seq.length]; if (i%2 === 0) beep(3000, d/1000, 0, .55, 'square'); i++; wh.T = setTimeout(step, d); })();
+}
+function whStop(){ wh.on = false; clearTimeout(wh.T); }
+$('whSos').onclick = () => { if (wh.on) return; wh.mode = 'sos'; click(); };
+$('whInt').onclick = () => { if (wh.on) return; wh.mode = 'int'; click(); };
+const whB = $('whGo');
+whB.addEventListener('pointerdown', e => {
+  audioInit();
+  if (wh.on){ whStop(); return; }
+  const t0 = performance.now(); whB.setPointerCapture && whB.setPointerCapture(e.pointerId);
+  (function prog(){ const f = (performance.now() - t0)/1500; $('whBar').style.width = Math.min(100, f*100)+'%';
+    if (f >= 1){ wh.hold = null; $('whBar').style.width = '0%'; whStart(); return; } wh.hold = requestAnimationFrame(prog); })();
+});
+['pointerup','pointercancel','pointerleave'].forEach(ev => whB.addEventListener(ev, () => { if (wh.hold){ cancelAnimationFrame(wh.hold); wh.hold = null; $('whBar').style.width = '0%'; } }));
+function uiSignal(){
+  $('sgCr').classList.toggle('act', sg.col === 'red'); $('sgCw').classList.toggle('act', sg.col === 'white');
+  $('whSos').classList.toggle('act', wh.mode === 'sos'); $('whInt').classList.toggle('act', wh.mode === 'int');
+  $('whLbl').textContent = wh.on ? '■ STOP PÍŠŤALKY' : 'DRŽ 1,5 s – SPUSTIT PÍŠŤALKU';
+  whB.classList.toggle('act', wh.on);
+  $('whSt').textContent = wh.on ? (wh.mode === 'sos' ? 'VYSÍLÁ SOS · 3 kHz' : 'PÍPÁ KAŽDÉ 2 s · 3 kHz') : 'PÍŠŤALKA VYPNUTA';
+  $('whSt').className = 'sm' + (wh.on ? ' amb blink' : '');
+}
+
+/* ---------- PRŮZOR ---------- */
+const pz = { stream:null, frozen:false, frz:document.createElement('canvas'), cnt:0, cT:null, zoom:1, px:0, py:0, flt:'normal', err:'', drag:null };
+const pVid = $('pVid'), cP = $('cP');
+async function camStart(){
+  if (pz.stream) return; pz.err = '';
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name:'NOAPI' };
+    const st = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' }, width:{ ideal:1920 }, height:{ ideal:1080 } }, audio:false });
+    if (curTab !== 'pruzor'){ st.getTracks().forEach(t => t.stop()); return; }
+    pz.stream = st; pVid.srcObject = st; await pVid.play().catch(()=>{});
+  } catch(e){
+    const n = e && e.name;
+    pz.err = n === 'NotAllowedError' || n === 'SecurityError' ? 'PŘÍSTUP KE KAMEŘE ZAMÍTNUT – POVOL HO V NASTAVENÍ PROHLÍŽEČE'
+      : n === 'NOAPI' ? 'KAMERA NENÍ V TOMTO PROHLÍŽEČI DOSTUPNÁ' : 'KAMERA NEODPOVÍDÁ ('+(n||'CHYBA')+')';
+  }
+}
+function frzClear(){ pz.frozen = false; pz.frz.width = pz.frz.height = 0; }
+function camStop(){
+  clearInterval(pz.cT); pz.cT = null; pz.cnt = 0; frzClear();
+  if (pz.stream){ pz.stream.getTracks().forEach(t => t.stop()); pz.stream = null; }
+  pVid.srcObject = null;
+}
+$('pShot').onclick = () => {
+  if (!pz.stream || pz.cT) return; frzClear(); pz.cnt = 3;
+  pz.cT = setInterval(() => { pz.cnt--;
+    if (pz.cnt <= 0){ clearInterval(pz.cT); pz.cT = null;
+      if (pVid.videoWidth){ pz.frz.width = pVid.videoWidth; pz.frz.height = pVid.videoHeight; pz.frz.getContext('2d').drawImage(pVid,0,0); pz.frozen = true; pz.px = pz.py = 0; } } }, 1000);
+};
+$('pLive').onclick = () => { clearInterval(pz.cT); pz.cT = null; pz.cnt = 0; frzClear(); click(); };
+document.querySelectorAll('#pFlt .b').forEach(b => b.onclick = () => { pz.flt = b.dataset.f; click(); });
+document.querySelectorAll('#pZm .b').forEach(b => b.onclick = () => { pz.zoom = +b.dataset.z; pz.px = pz.py = 0; click(); });
+cP.addEventListener('pointerdown', e => { pz.drag = { x:e.clientX, y:e.clientY, px:pz.px, py:pz.py }; });
+cP.addEventListener('pointermove', e => { if (!pz.drag || pz.zoom === 1) return; const r = cP.getBoundingClientRect();
+  pz.px = Math.max(-1, Math.min(1, pz.drag.px - (e.clientX - pz.drag.x)/r.width*2/(pz.zoom-1)*1.5));
+  pz.py = Math.max(-1, Math.min(1, pz.drag.py - (e.clientY - pz.drag.y)/r.height*2/(pz.zoom-1)*1.5)); });
+['pointerup','pointercancel','pointerleave'].forEach(ev => cP.addEventListener(ev, () => pz.drag = null));
+function uiPruzor(){
+  $('pSt').textContent = pz.err ? 'KAMERA: CHYBA' : !pz.stream ? 'KAMERA: PŘIPOJUJI…' : pz.frozen ? '■ ZMRAZENÝ ZÁBĚR' : pz.cT ? 'ZÁBĚR ZA '+pz.cnt+' s' : '● ŽIVĚ';
+  $('pSt').className = 'lbl' + (pz.frozen || pz.cT ? ' amb' : '');
+  $('pInfo').textContent = 'ZOOM '+pz.zoom+'× · NIC SE NEUKLÁDÁ';
+  $('pMsg').textContent = pz.err; $('pCnt').textContent = pz.cT ? pz.cnt : '';
+  cP.className = 'cv f-'+pz.flt;
+  document.querySelectorAll('#pFlt .b').forEach(b => b.classList.toggle('act', b.dataset.f === pz.flt));
+  document.querySelectorAll('#pZm .b').forEach(b => b.classList.toggle('act', +b.dataset.z === pz.zoom));
+  $('pLive').classList.toggle('act', !pz.frozen && !pz.cT);
+}
+function drawPruzor(c, x){
+  const w = c.width, h = c.height; x.fillStyle = '#000'; x.fillRect(0,0,w,h);
+  const src = pz.frozen ? pz.frz : pVid, sw0 = pz.frozen ? pz.frz.width : pVid.videoWidth, sh0 = pz.frozen ? pz.frz.height : pVid.videoHeight;
+  if (!sw0 || !sh0 || (!pz.frozen && pVid.readyState < 2)) return;
+  const ar = w/h; let cw, ch;
+  if (sw0/sh0 > ar){ ch = sh0/pz.zoom; cw = ch*ar; } else { cw = sw0/pz.zoom; ch = cw/ar; }
+  const sx = (sw0-cw)/2*(1+pz.px), sy = (sh0-ch)/2*(1+pz.py);
+  x.drawImage(src, sx, sy, cw, ch, 0, 0, w, h);
 }
 
 /* ---------- tabs / render ---------- */
 let curTab = S.tab, dpr = Math.min(2, window.devicePixelRatio || 1);
-const MODS = { kompas:[uiKompas,'cK',drawKompas], navrat:[uiNavrat,'cN',drawNavrat], seismo:[uiSeismo,'cS',drawSeismo],
-  tma:[uiTma,null,null], otocka:[uiOtocka,null,null], sklon:[uiSklon,'cL',drawSklon] };
+const MODS = {
+  kompas:{ ui:uiKompas, cv:'cK', draw:drawKompas }, navrat:{ ui:uiNavrat, cv:'cN', draw:drawNavrat }, seismo:{ ui:uiSeismo, cv:'cS', draw:drawSeismo },
+  tma:{ ui:uiTma }, otocka:{ ui:uiOtocka },
+  hluk:{ ui:uiHluk, cv:'cH', draw:drawHluk, enter:hlukEnter, leave:hlukLeave },
+  hloubka:{ ui:uiHloubka, enter:hbEnter, leave:hbLeave },
+  signal:{ ui:uiSignal },
+  pruzor:{ ui:uiPruzor, cv:'cP', draw:drawPruzor, enter:camStart, leave:camStop } };
 function fit(c){ const r = c.getBoundingClientRect(), W = Math.round(r.width*dpr), H = Math.round(r.height*dpr);
   if (c.width !== W || c.height !== H){ c.width = W; c.height = H; } }
+let prevTab = null;
 function setTab(t){
-  if (!MODS[t]) t = 'kompas'; curTab = t; S.tab = t; saveS();
+  if (!MODS[t]) t = 'kompas';
+  if (prevTab && prevTab !== t && MODS[prevTab].leave) MODS[prevTab].leave();
+  curTab = t; S.tab = t; saveS();
   document.querySelectorAll('.mod').forEach(m => m.classList.toggle('on', m.id === 'm-'+t));
   document.querySelectorAll('.k').forEach(k => k.classList.toggle('on', k.dataset.m === t));
-  $('mname').textContent = 'PP-6 // '+$('m-'+t).dataset.name;
+  $('mname').textContent = 'PP-9 // '+$('m-'+t).dataset.name;
   const s = $('scr'); s.classList.remove('flicker'); void s.offsetWidth; s.classList.add('flicker');
+  if (prevTab !== t && booted && MODS[t].enter) MODS[t].enter();
+  prevTab = t;
 }
 document.querySelectorAll('.k').forEach(k => k.onclick = () => { audioInit(); click(); setTab(k.dataset.m); });
 function frame(){
   const m = MODS[curTab];
-  if (m[1]){ const c = $(m[1]); fit(c); m[2](c, c.getContext('2d')); }
+  if (m.cv){ const c = $(m.cv); fit(c); m.draw(c, c.getContext('2d')); }
   requestAnimationFrame(frame);
 }
 function tick(){
   const d = new Date(); $('clk').textContent = hm(d)+':'+pad(d.getSeconds());
   otoTick();
-  MODS[curTab][0]();
+  MODS[curTab].ui();
   const p = performance.now(), live = (p - sen.lastOri < 3000) || (p - sen.lastMot < 3000);
-  $('ledP').className = 'on'; $('ledS').className = live ? 'on' : (booted ? 'am' : '');
-  $('ledA').className = alarmOn ? 'rd' : (seis.armed || oto.start ? 'am' : '');
+  const media = !!mic.stream || !!pz.stream;
+  $('ledP').className = 'on'; $('ledS').className = (live || media) ? 'on' : (booted ? 'am' : '');
+  $('ledA').className = alarmOn ? 'rd' : (seis.armed || oto.start || hl.armed ? 'am' : '');
   $('fREC').className = nav.rec ? 'on' : ''; $('fOTO').className = otoAlarm() ? 'am' : (oto.start ? 'on' : '');
   $('fDSP').className = wl ? 'on' : (wantWL ? '' : '');
-  document.querySelector('.k[data-m="otocka"]').classList.toggle('al', otoAlarm());
-  document.querySelector('.k[data-m="seismo"]').classList.toggle('al', seis.armed && curTab !== 'seismo');
-  document.querySelector('.k[data-m="navrat"]').classList.toggle('al', nav.rec && curTab !== 'navrat');
-  if (otoAlarm()) document.title = (d.getSeconds()%2 ? '▲ OTOČKA ▲' : 'SONDA // PP-6'); else document.title = 'SONDA // PP-6';
+  const kl = (m, on) => document.querySelector('.k[data-m="'+m+'"]').classList.toggle('al', on);
+  kl('otocka', otoAlarm() || (!!oto.start && curTab !== 'otocka'));
+  kl('seismo', seis.armed && curTab !== 'seismo');
+  kl('navrat', nav.rec && curTab !== 'navrat');
+  kl('hluk', hl.armed && curTab !== 'hluk');
+  kl('signal', wh.on && curTab !== 'signal');
+  if (otoAlarm()) document.title = (d.getSeconds()%2 ? '▲ OTOČKA ▲' : 'SONDA // PP-9'); else document.title = 'SONDA // PP-9';
 }
 
 /* ---------- boot ---------- */
 let booted = false;
 const BOOT = [
-  'PP-6 "SONDA"  POLNÍ PŘÍSTROJ CO',
-  'VÝR. Č. 06-0217 · KRYT CO Č. 6',
+  'PP-9 "SONDA"  POLNÍ PŘÍSTROJ CO',
+  'VÝR. Č. 09-0217 · KRYT CO Č. 6',
   '',
   'TEST PAMĚTI ............ OK',
   'ZDROJ .................. OK',
   'DISPLEJ ................ OK',
   'ČIDLA .................. ČEKÁ NA POVOLENÍ',
+  'MIKROFON / KAMERA ...... NA VYŽÁDÁNÍ',
   '',
   'PŘED VSTUPEM: OVĚŘ ČELOVKU,',
   'ZÁLOHU SVĚTLA A PARŤÁKA.',
@@ -807,7 +1166,8 @@ function bootFinish(){
     const o = p - sen.lastOri < 2500, mo = p - sen.lastMot < 2500;
     el.textContent += '\nGYRO / ORIENTACE ...... '+(o?'OK':'NENALEZENO')+'\nAKCELEROMETR .......... '+(mo?'OK':'NENALEZENO')+
       '\nKOMPAS ................ '+(sen.abs?'OK':'NENALEZENO')+'\nPODSVIT DISPLEJE ...... '+(wl?'DRŽÍM':'NEPODPOROVÁNO')+'\n\n> PŘÍSTROJ PŘIPRAVEN';
-    setTimeout(() => { $('boot').style.display = 'none'; booted = true; beep(1400,.06); beep(1800,.08,.08); }, 1300);
+    setTimeout(() => { $('boot').style.display = 'none'; booted = true; beep(1400,.06); beep(1800,.08,.08);
+      if (MODS[curTab].enter) MODS[curTab].enter(); }, 1300);
   }, 1200);
 }
 
