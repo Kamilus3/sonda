@@ -21,6 +21,9 @@ HLOUBKA   SIGNÁL
   - **OZVĚNA**: telefon 3× pípne (chirp 1,5–6 kHz) a změří ozvěnu od stěny nebo dna, 5–150 m. Ukáže vzdálenost, shodu 3 měření a echogram. Hlasitost na maximum.
 - **SIGNÁL** – červené světlo, maják (SOS / pomalý / rychlý, červená / bílá), píšťalka 3 kHz (spuštění podržením 1,5 s).
 
+## Jazyk CZ / EN
+Appka naběhne v jazyce telefonu (čeština nebo slovenština = CZ, cokoliv jiného = EN). Přepínač **CZ | EN** v hlavičce přístroje to kdykoliv změní a volba se uloží.
+
 ## Omezení (prohlížeč)
 - Zamčený displej nebo appka v pozadí = senzory, mikrofon i časovače stojí. Přístroj drží displej rozsvícený (DSP).
 - iPhone: v tichém režimu nehrají alarmy ani píšťalka a nevibruje. Svítilnu a opravdový zoom ovládá jen Android Chrome.
@@ -31,4 +34,4 @@ HLOUBKA   SIGNÁL
 Trasa, časovač a nastavení zůstávají v telefonu (localStorage, klíče `sonda.*`) i po aktualizaci.
 
 ## Úpravy
-Po změně souborů zvyš verzi v `sw.js` (`sonda-v5` → `sonda-v6`), jinak telefon drží starou verzi z cache.
+Po změně souborů zvyš verzi v `sw.js` (`sonda-v6` → `sonda-v7`), jinak telefon drží starou verzi z cache.

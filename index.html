@@ -151,6 +151,9 @@ nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .k.on::before{background:#6aff4a;box-shadow:0 0 6px #6aff4a}
 .k.al::before{background:var(--amb);box-shadow:0 0 6px var(--amb);animation:bl 1s steps(2) infinite}
 
+#lang{display:flex;border:1px solid #121309;border-radius:3px;overflow:hidden;background:#1d1f13;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,220,.1);cursor:pointer;padding:0;min-height:34px}
+#lang span{font:800 11px var(--mono);letter-spacing:.12em;color:#7d7a62;padding:9px 8px;display:flex;align-items:center}
+#lang span.on{color:#0a1a06;background:linear-gradient(180deg,#9dff7e,#4fcf33);box-shadow:0 0 8px rgba(110,255,80,.6)}
 footer{display:flex;align-items:center;justify-content:center;font:800 9px var(--mono);letter-spacing:.2em;color:#111;padding:4px 8px;
   border-radius:2px;background:repeating-linear-gradient(-45deg,#c9a227 0 9px,#18170f 9px 18px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
 footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
@@ -183,6 +186,7 @@ footer span{background:#c9a227;padding:2px 8px;border:1px solid #18170f}
   <header>
     <i class="rv"></i><i class="rv"></i><i class="rv"></i><i class="rv"></i>
     <div class="brand"><b>SONDA</b><span>PP-6 · POLNÍ PŘÍSTROJ CO</span></div>
+    <button id="lang" aria-label="CZ / EN"><span data-l="cs">CZ</span><span data-l="en">EN</span></button>
     <div class="leds">
       <div class="led"><i id="ledP"></i>NAP</div>
       <div class="led"><i id="ledS"></i>SEN</div>
@@ -335,14 +339,115 @@ const fmtDur = ms => { ms = Math.max(0, ms); const s = Math.floor(ms/1000), h = 
   return h ? h+':'+pad(m)+':'+pad(x) : pad(m)+':'+pad(x); };
 const fmtHM = ms => { const m = Math.round(Math.max(0,ms)/60000); return Math.floor(m/60)+' h '+pad(m%60)+' min'; };
 const NIL = t => '<span class="nil">'+t+'</span>';
-const setH = (id, html) => { const e = $(id); if (e._h !== html){ e.innerHTML = html; e._h = html; } };
-const setT = (id, txt) => { const e = $(id); if (e.textContent !== txt) e.textContent = txt; };
+const setH = (id, html) => { const e = $(id), k = LANG+html; if (e._h !== k){ e.innerHTML = tr(html); e._h = k; } };
+const setT = (id, txt) => { const e = $(id); txt = tr(txt); if (e.textContent !== txt) e.textContent = txt; };
 const U_ = (v, u) => v+'<span class="u">'+u+'</span>';
 const vib = p => { try { navigator.vibrate && navigator.vibrate(p); } catch(e){} };
 const store = (k,v) => { try { localStorage.setItem('sonda.'+k, JSON.stringify(v)); } catch(e){} };
 const load = (k,d) => { try { const v = localStorage.getItem('sonda.'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
 const cyc = (arr, v) => arr[(arr.indexOf(v) + 1) % arr.length];
 const show = (id, on, disp) => { const e = $(id), d = on ? (disp || '') : 'none'; if (e.style.display !== d) e.style.display = d; };
+/* ---------- JAZYK CZ / EN ---------- */
+let LANG = (() => { try { const v = localStorage.getItem('sonda.lang'); if (v) return JSON.parse(v); } catch(e){}
+  const l = (navigator.language || '').toLowerCase(); return l.startsWith('cs') || l.startsWith('sk') ? 'cs' : 'en'; })();
+const EXACT = { NAP:'PWR', POP:'ALM', OTO:'TRN', SEN:'SEN', BOD:'MARK', MAPA:'MAP', OK:'OK' };
+const PH = [
+['IPHONE: V TICHÉM REŽIMU ALARM NEHRAJE. NECH DISPLEJ ZAPNUTÝ.','IPHONE: NO ALARM SOUND IN SILENT MODE. KEEP THE SCREEN ON.'],
+['MAJÁK ZAVŘEŠ TLAČÍTKEM ZPĚT NEBO PODRŽENÍM DISPLEJE. IPHONE: V TICHÉM REŽIMU PÍŠŤALKA NEHRAJE.','CLOSE THE BEACON WITH BACK OR BY HOLDING THE SCREEN. IPHONE: NO WHISTLE IN SILENT MODE.'],
+['PŘILOŽ TELEFON ZADNÍ STRANOU KE ZDI A NEHÝBEJ. POSLECH JEN SE SLUCHÁTKY – BEZ NICH TO PÍSKÁ.','PRESS THE BACK OF THE PHONE TO THE WALL AND KEEP STILL. LISTEN WITH HEADPHONES ONLY – OTHERWISE IT SQUEALS.'],
+['V BETONU A U OCELI KOMPAS UJÍŽDÍ – OVĚŘUJ PODLE CESTY.','CONCRETE AND STEEL THROW THE COMPASS OFF – CHECK AGAINST THE ROUTE.'],
+['U VCHODU STISKNI VSTUP – SPUSTÍ ČASOVAČ I ZÁZNAM CESTY','AT THE ENTRANCE PRESS ENTRY – STARTS TIMER AND ROUTE LOG'],
+['VÝPRAVA BĚŽÍ · CESTA ZPĚT V KOMPASU','EXPEDITION ON · WAY BACK IN COMPASS'],
+['PUSŤ KÁMEN = START · USLYŠÍŠ DOPAD = ZNOVU','DROP STONE = START · HEAR IMPACT = AGAIN'],
+['AUTO-STOP: STOPKY ZASTAVÍ ZVUK DOPADU','AUTO-STOP: IMPACT SOUND STOPS THE TIMER'],
+['AUTO-STOP NEJDE ZAPNOUT: ','AUTO-STOP UNAVAILABLE: '],
+['MIŘ TELEFONEM NA STĚNU NEBO DO ŠACHTY · 5–150 m','AIM AT A WALL OR DOWN A SHAFT · 5–150 m'],
+['ZESIL HLASITOST NA MAXIMUM · ZVUK 343 m/s (20 °C)','VOLUME TO MAX · SOUND 343 m/s (20 °C)'],
+['PÍPNUTÍ NEBYLO SLYŠET – ZESIL HLASITOST TELEFONU','PING NOT HEARD – TURN PHONE VOLUME UP'],
+['ŽÁDNÁ ZŘETELNÁ OZVĚNA – MIŘ NA ROVNOU STĚNU NEBO DNO','NO CLEAR ECHO – AIM AT A FLAT WALL OR BOTTOM'],
+['NEJISTÉ – MĚŘENÍ SE NESHODLA, ZKUS ZNOVU','UNCERTAIN – READINGS DISAGREE, TRY AGAIN'],
+['MIKROFON NEPOSÍLÁ DATA – ZKUS ZNOVU','MIC SENDS NO DATA – TRY AGAIN'],
+['TENTO PROHLÍŽEČ NEUMÍ NAHRÁVAT OZVĚNU','THIS BROWSER CANNOT RECORD ECHO'],
+['VZDÁLENOST OZVĚNOU (ŠACHTA, TUNEL, HALA)','DISTANCE BY ECHO (SHAFT, TUNNEL, HALL)'],
+['HLOUBKA ŠACHTY PÁDEM KAMENE','SHAFT DEPTH BY DROPPED STONE'],
+['MÍŘÍŠ NAD OBZOR – ZAMĚŘ PATU CÍLE NA ZEMI','AIMING ABOVE HORIZON – AIM AT TARGET BASE ON GROUND'],
+['MÍŘÍŠ PŘÍMO DOLŮ','AIMING STRAIGHT DOWN'],
+['PŘÍLIŠ DALEKO (NAD 30 m)','TOO FAR (OVER 30 m)'],
+['KŘÍŽ NA PATU CÍLE · ÚHEL ','CROSS ON TARGET BASE · ANGLE '],
+['ČÁRY NA SPODEK A VRŠEK CÍLE · ','LINES ON TARGET BOTTOM AND TOP · '],
+['ECHOGRAM SE UKÁŽE PO MĚŘENÍ','ECHOGRAM APPEARS AFTER MEASURING'],
+['Už je tma – limit podle soumraku nejde navrhnout.','It is already dark – cannot suggest a limit by dusk.'],
+[' – POVOL PŘÍSTUP V NASTAVENÍ PROHLÍŽEČE',' – ALLOW IT IN BROWSER SETTINGS'],
+[' PRÁVĚ POUŽÍVÁ JINÁ APLIKACE – ZAVŘI JI A ZKUS ZNOVU',' IS USED BY ANOTHER APP – CLOSE IT AND RETRY'],
+[' V TOMTO PROHLÍŽEČI NEJDE POUŽÍT',' NOT AVAILABLE IN THIS BROWSER'],
+[' NEODPOVÍDÁ – ZKUS ZNOVU',' NOT RESPONDING – TRY AGAIN'],
+[' NENALEZENA / NEPOVOLENA',' NOT FOUND / NOT ALLOWED'],[' NENALEZEN / NEPOVOLEN',' NOT FOUND / NOT ALLOWED'],
+[' NEPOVOLENA',' NOT ALLOWED'],[' NEPOVOLEN',' NOT ALLOWED'],
+[' – HLÍDÁ JEN OTŘESY',' – GUARDING VIBRATION ONLY'],
+['— ZELENÁ OTŘESY · ŽLUTÁ ZVUK','— GREEN VIBRATION · YELLOW SOUND'],
+['■ POSLECH ZAP – VYPNOUT','■ LISTENING – TURN OFF'],['▶ POSLECH DO SLUCHÁTEK','▶ LISTEN IN HEADPHONES'],
+['ZVUK: BEZ MIKROFONU','SOUND: NO MIC'],['POVOLUJI MIKROFON…','ENABLING MIC…'],['PŘIPOJUJI KAMERU…','CONNECTING CAMERA…'],
+['HLÍDÁ · ZAJISTIT DRŽ 1,5 s','GUARDING · HOLD 1.5 s TO DISARM'],['POLOŽ A ODEJDI ','PLACE IT AND LEAVE '],['MĚŘÍM TICHO ','MEASURING SILENCE '],
+['ČEKÁ NA SENZOR NÁKLONU','WAITING FOR TILT SENSOR'],['ČEKÁ NA KAMERU','WAITING FOR CAMERA'],['ČEKÁ NA SENZOR','WAITING FOR SENSOR'],
+['ČEKÁ NA SIGNÁL','WAITING FOR SIGNAL'],['ČEKÁM NA KOMPAS','WAITING FOR COMPASS'],['ČEKÁ NA POVOLENÍ','AWAITING PERMISSION'],
+['PP-6 "SONDA"  POLNÍ PŘÍSTROJ CO','PP-6 "SONDA"  CIVIL DEFENCE FIELD UNIT'],['VÝR. Č. 06-0217 · KRYT CO Č. 6','SER. NO. 06-0217 · CD SHELTER NO. 6'],
+['TEST PAMĚTI ............','MEMORY TEST ............'],['ZDROJ ..................','POWER ..................'],['DISPLEJ ................','DISPLAY ................'],
+['ČIDLA ..................','SENSORS ................'],['MIKROFON / KAMERA ...... NA VYŽÁDÁNÍ','MIC / CAMERA ........... ON DEMAND'],
+['PŘED VSTUPEM: OVĚŘ ČELOVKU,','BEFORE ENTRY: CHECK HEADLAMP,'],['ZÁLOHU SVĚTLA A PARŤÁKA.','BACKUP LIGHT AND PARTNER.'],
+['AKTIVACE ČIDEL…','ACTIVATING SENSORS…'],['GYRO / ORIENTACE ......','GYRO / ORIENTATION ....'],['AKCELEROMETR ..........','ACCELEROMETER .........'],
+['KOMPAS ................','COMPASS ...............'],['PODSVIT DISPLEJE ......','SCREEN KEEP-ON ........'],['> PŘÍSTROJ PŘIPRAVEN','> UNIT READY'],
+['[ ZAPNOUT PŘÍSTROJ ]','[ SWITCH ON ]'],['NEPODPOROVÁNO','UNSUPPORTED'],['NENALEZENO','NOT FOUND'],['DRŽÍM','HELD'],
+['PP-6 · POLNÍ PŘÍSTROJ CO','PP-6 · CD FIELD UNIT'],['NEOTVÍRAT · OBSLUHA DLE PŘEDPISU CO-6','DO NOT OPEN · OPERATE PER CD-6 MANUAL'],
+['VYROBENO V D6 // ODDĚLENÍ TAJNÝCH SPISŮ','MADE IN D6 // CLASSIFIED FILES DEPT.'],
+['ČASOVAČ · TMA','TIMER · DARK'],['KAMERA · DÁLKOMĚR','CAMERA · RANGEFINDER'],['HLÍDAČ · ODPOSLECH','GUARD · LISTEN'],['KÁMEN · OZVĚNA','STONE · ECHO'],['SVĚTLO · SOS','LIGHT · SOS'],
+['SOUMRAK – DO TMY','DUSK – TO DARK'],['TMA – SVĚTLO ZA','DARK – LIGHT IN'],['POLÁRNÍ PODMÍNKY','POLAR CONDITIONS'],['NELZE SPOČÍTAT','CANNOT COMPUTE'],
+['LIMIT UVNITŘ','TIME LIMIT INSIDE'],['ČAS DO OTOČKY','TIME TO TURNAROUND'],['ČAS SE OTOČIT','TURN BACK NOW'],['PŘIPRAV SE NA NÁVRAT','PREPARE TO RETURN'],
+['PŘEKROČENO – VRACEJ SE','OVERDUE – HEAD BACK'],['▲ VRAŤ SE K VCHODU ▲','▲ RETURN TO ENTRANCE ▲'],[' · UVNITŘ ',' · INSIDE '],
+['[ BERU NA VĚDOMÍ ]','[ ACKNOWLEDGE ]'],['UKONČIT – DRŽ 1,5 s','END – HOLD 1.5 s'],['[ VSTUP ]','[ ENTRY ]'],['[ DLE TMY ]','[ BY DARK ]'],
+['ZÁPAD ','SUNSET '],['TMA ','DARK '],[' (PRAHA)',' (PRAGUE)'],['DO TMY','TO DARK'],
+['AZIMUT MAG.','MAG. BEARING'],['BEZ MAGNETOMETRU','NO MAGNETOMETER'],['DRŽ TELEFON VODOROVNĚ','HOLD THE PHONE LEVEL'],[' DÍLCŮ',' MILS'],[' KROKŮ',' STEPS'],
+['ZAZNAMENÁVÁM CESTU','LOGGING ROUTE'],['▲ VCHOD ROVNĚ ▲','▲ ENTRANCE AHEAD ▲'],['◀ VCHOD: OTOČ VLEVO ','◀ ENTRANCE: TURN LEFT '],['VCHOD: OTOČ VPRAVO ','ENTRANCE: TURN RIGHT '],
+['JSI U VCHODU','AT THE ENTRANCE'],['K VCHODU','TO ENTRANCE'],['CÍL: NENASTAVEN','TARGET: NOT SET'],['NA KURZU','ON COURSE'],['VPRAVO ▶','RIGHT ▶'],['◀ VLEVO','◀ LEFT'],
+['ZPĚTNÝ ','BACK '],['ZAMKNOUT AZIMUT','LOCK BEARING'],['ZRUŠIT CÍL','CLEAR TARGET'],['MAPA · MŘÍŽ ','MAP · GRID '],['CESTA ZPĚT','WAY BACK'],['JDI…','WALK…'],
+['NAMĚŘENÝ ČAS','MEASURED TIME'],['RYCHLOST DOPADU','IMPACT SPEED'],['HISTORIE: ','HISTORY: '],['PRÁZDNÁ','EMPTY'],['NEMĚŘENO','NOT MEASURED'],
+['▲ START – PUSŤ KÁMEN ▲','▲ START – DROP STONE ▲'],['▼ DOPAD ▼','▼ IMPACT ▼'],['AUTO-STOP ZAP','AUTO-STOP ON'],['AUTO-STOP VYP','AUTO-STOP OFF'],
+['▲ PÍPNOUT A ZMĚŘIT ▲','▲ PING AND MEASURE ▲'],['◉ MĚŘÍM ','◉ MEASURING '],['SHODA ','MATCH '],[' / 3 · OZVĚNY: ',' / 3 · ECHOES: '],
+['[ ČERVENÉ SVĚTLO ]','[ RED LIGHT ]'],['[ MAJÁK ]','[ BEACON ]'],['POMALÝ 1 Hz','SLOW 1 Hz'],['RYCHLÝ 4 Hz','FAST 4 Hz'],['[ BÍLÁ ]','[ WHITE ]'],['[ ČERVENÁ ]','[ RED ]'],
+['PÍŠŤALKA – DRŽ 1,5 s','WHISTLE – HOLD 1.5 s'],['■ STOP PÍŠŤALKY','■ STOP WHISTLE'],['[ PÍŠŤALKA: SOS TÓN ]','[ WHISTLE: SOS TONE ]'],
+['[ PÍŠŤALKA: PÍPNUTÍ / 2 s ]','[ WHISTLE: BEEP / 2 s ]'],['VYSÍLÁ SOS · 3 kHz','SENDING SOS · 3 kHz'],['PÍPÁ KAŽDÉ 2 s · 3 kHz','BEEPING EVERY 2 s · 3 kHz'],
+['[ ◀ ZPĚT NA KAMERU ]','[ ◀ BACK TO CAMERA ]'],['[ ZÁBĚR ZA 3 s ]','[ SNAP IN 3 s ]'],['ZÁBĚR ZA ','SNAP IN '],['[ ODPOČET ','[ COUNTDOWN '],
+['[ ● ŽIVĚ ]','[ ● LIVE ]'],['● ŽIVĚ','● LIVE'],['■ ZMRAZENO','■ FROZEN'],['[ SVÍTILNA ]','[ TORCH ]'],['[ DÁLKOMĚR ]','[ RANGEFINDER ]'],
+['[ NÁKLON ]','[ TILT ]'],['[ DÍLCE ]','[ MILS ]'],['[ OČI ','[ EYES '],['[ PODRŽET HODNOTU ]','[ HOLD READING ]'],['[ UVOLNIT ]','[ RELEASE ]'],
+['KALIBRACE 5 m','CALIBRATE 5 m'],['DVEŘE 2,0 m','DOOR 2.0 m'],['ČLOVĚK 1,75 m','PERSON 1.75 m'],['PATRO 3,0 m','STOREY 3.0 m'],['AUTO 1,5 m','CAR 1.5 m'],
+['[ HLÍDAT ]','[ GUARD ]'],['CITLIVOST ','SENSITIVITY '],['NÍZKÁ','LOW'],['STŘEDNÍ','MEDIUM'],['VYSOKÁ','HIGH'],['SMAZAT ZÁZNAM','CLEAR LOG'],
+['POPLACHY: ','ALARMS: '],['ŽÁDNÉ','NONE'],['OTŘESY m/s²','VIBRATION m/s²'],['OTŘESY','VIBRATION'],['OTŘES','SHOCK'],['ŠPIČKA ','PEAK '],['PRÁH ','THRESHOLD '],
+['ZVÝŠENÉ','RAISED'],['SILNÉ','STRONG'],['SLABÉ','WEAK'],['KLID','QUIET'],['ZESÍLENÍ ','GAIN '],['HLÍDAČ','GUARD'],['ODPOSLECH','LISTEN'],
+['MIKROFON','MIC'],['KAMERA','CAMERA'],['SMAZAT','CLEAR'],['NORMÁL','NORMAL'],['ZELENÁ','GREEN'],['JANTAR','AMBER'],['INVERZE','INVERT'],
+['HLOUBKA','DEPTH'],['OZVĚNA','ECHO'],['KÁMEN','STONE'],['MĚŘÍM','MEASURING'],['PRŮZOR','SCOPE'],['SIGNÁL','SIGNAL'],['KOMPAS','COMPASS'],
+['OTOČKA','TURNAROUND'],['VSTUP','ENTRY'],['VCHOD','ENTRANCE'],['AZIMUT','BEARING'],['KROK ','STEP '],['CÍL ','TARGET '],['ZVUK ','SOUND '],['ZVUK','SOUND'],
+['ČEKÁ','WAITING'],['ZPĚT','BACK']
+].sort((a,b) => b[0].length - a[0].length);
+const trCache = new Map();
+function tr(s){
+  if (LANG === 'cs' || s == null || s === '') return s;
+  if (EXACT[s]) return EXACT[s];
+  let r = trCache.get(s); if (r !== undefined) return r;
+  r = s; for (const [c,e] of PH) if (r.indexOf(c) >= 0) r = r.split(c).join(e);
+  r = r.replace(/(\d),(\d)/g, '$1.$2');
+  if (trCache.size > 800) trCache.clear(); trCache.set(s, r); return r;
+}
+const i18nNodes = [];
+function i18nInit(){
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode && /SCRIPT|STYLE/.test(n.parentNode.nodeName) ? 2 : 1 });
+  let n; while ((n = w.nextNode())) if (n.nodeValue.trim()){ n._cz = n.nodeValue; i18nNodes.push(n); }
+}
+function applyLang(){
+  document.documentElement.lang = LANG === 'cs' ? 'cs' : 'en';
+  i18nNodes.forEach(n => { n.nodeValue = tr(n._cz); });
+  document.querySelectorAll('#lang span').forEach(s => s.classList.toggle('on', s.dataset.l === LANG));
+}
+function setLang(l){ LANG = l; try { localStorage.setItem('sonda.lang', JSON.stringify(l)); } catch(e){} applyLang(); if (typeof MODS !== 'undefined') MODS[curTab].ui(); }
+
 
 /* ---------- nastavení (stejné klíče jako dřív) ---------- */
 const S = Object.assign({ stepLen:0.70, stepSens:1.3, seisThr:0.15, pos:null, tab:'vstup', tgt:null }, load('s',{}));
@@ -394,7 +499,7 @@ function holdBtn(btn, cfg){
   });
   ['pointerup','pointercancel','pointerleave'].forEach(ev => btn.addEventListener(ev, cancel));
 }
-const lbl = (btn, txt) => { const s = $(btn).querySelector('span'); if (s.textContent !== txt) s.textContent = txt; };
+const lbl = (btn, txt) => { const s = $(btn).querySelector('span'); txt = tr(txt); if (s.textContent !== txt) s.textContent = txt; };
 
 /* ---------- senzory ---------- */
 const sen = { heading:null, hx:0, hy:0, beta:null, gamma:null, bs:null, abs:false, lastOri:0, lastMot:0 };
@@ -506,7 +611,7 @@ $('oP').onclick = () => setMins(oto.mins + 5);
 $('oSug').onclick = () => {
   if (oto.start) return; const { now, td } = duskInfo();
   const dusk = td.cd && now < td.cd && now > (td.cdw || 0) ? td.cd : null;
-  if (!dusk){ alert('Už je tma – limit podle soumraku nejde navrhnout.'); return; }
+  if (!dusk){ alert(tr('Už je tma – limit podle soumraku nejde navrhnout.')); return; }
   setMins(Math.max(5, Math.floor(((dusk - now)/60000 - 15)/2/5)*5)); beep(1200,.06);
 };
 function tripStart(){
@@ -551,7 +656,8 @@ function uiVstup(){
 
 /* ---------- KOMPAS + cesta zpět ---------- */
 const DIRS = ['S','SSV','SV','VSV','V','VJV','JV','JJV','J','JJZ','JZ','ZJZ','Z','ZSZ','SZ','SSZ'];
-const dirName = h => DIRS[Math.round(h/22.5) % 16];
+const DIRS_EN = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const dirName = h => (LANG === 'cs' ? DIRS : DIRS_EN)[Math.round(h/22.5) % 16];
 const nav = Object.assign({ rec:false, x:0, y:0, pts:[[0,0]], wps:[], steps:0, dist:0, gps0:null, gpsNow:null }, load('nav',{}));
 let gpsWatch = null, kMap = false;
 const saveNav = () => store('nav', { rec:nav.rec, x:nav.x, y:nav.y, pts:nav.pts, wps:nav.wps, steps:nav.steps, dist:nav.dist, gps0:nav.gps0 });
@@ -625,7 +731,7 @@ function drawDial(c, x, home){
     x.beginPath(); x.moveTo(0,-R); x.lineTo(0,-R + (big?R*.1:mid?R*.06:R*.035)); x.stroke(); x.restore();
   }
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  const lab = {0:'S',90:'V',180:'J',270:'Z'};
+  const lab = LANG === 'cs' ? {0:'S',90:'V',180:'J',270:'Z'} : {0:'N',90:'E',180:'S',270:'W'};
   for (let a=0; a<360; a+=30){
     if (!lab[a] && R < 90*dpr) continue;
     x.save(); x.rotate(a*D2R); x.translate(0,-R+R*.2);
@@ -658,13 +764,13 @@ function drawMap(c, x){
   for (let gx = Math.floor((-ox/sc)/gs)*gs; gx <= (w-ox)/sc; gx += gs){ const X = ox+gx*sc; x.moveTo(X,0); x.lineTo(X,h); }
   for (let gy = Math.floor(((oy-h)/sc)/gs)*gs; gy <= oy/sc; gy += gs){ const Y = oy-gy*sc; x.moveTo(0,Y); x.lineTo(w,Y); } x.stroke();
   x.fillStyle = '#56b845'; x.font = (10*dpr)+'px ui-monospace,monospace'; x.textBaseline = 'top'; x.textAlign = 'left';
-  x.fillText('MAPA · MŘÍŽ '+gs+' m', 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText('S ▲', w-6*dpr, 6*dpr);
+  x.fillText(tr('MAPA · MŘÍŽ ')+gs+' m', 6*dpr, 6*dpr); x.textAlign = 'right'; x.fillText(LANG === 'cs' ? 'S ▲' : 'N ▲', w-6*dpr, 6*dpr);
   x.shadowColor = 'rgba(140,255,110,.6)'; x.shadowBlur = 5*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 2*dpr; x.lineJoin = 'round'; x.beginPath();
   nav.pts.forEach((p,i) => { const q = P(p[0],p[1]); i ? x.lineTo(q[0],q[1]) : x.moveTo(q[0],q[1]); }); x.stroke();
   x.fillStyle = '#ffb326'; x.textAlign = 'center'; x.textBaseline = 'bottom'; x.font = '700 '+(11*dpr)+'px ui-monospace,monospace';
   nav.wps.forEach((p,i) => { const q = P(p[0],p[1]); x.beginPath(); x.arc(q[0],q[1],4*dpr,0,7); x.fill(); x.fillText(String(i+1), q[0], q[1]-6*dpr); });
   const e = P(0,0); x.strokeStyle = '#ffb326'; x.lineWidth = 2*dpr; x.strokeRect(e[0]-6*dpr, e[1]-6*dpr, 12*dpr, 12*dpr);
-  x.textBaseline = 'top'; x.fillText('VCHOD', e[0], e[1]+9*dpr);
+  x.textBaseline = 'top'; x.fillText(tr('VCHOD'), e[0], e[1]+9*dpr);
   const m = P(nav.x, nav.y); x.save(); x.translate(m[0],m[1]); x.rotate((sen.heading||0)*D2R); x.fillStyle = '#d9ffcc';
   x.beginPath(); x.moveTo(0,-11*dpr); x.lineTo(-7*dpr,8*dpr); x.lineTo(0,4*dpr); x.lineTo(7*dpr,8*dpr); x.closePath(); x.fill(); x.restore();
   x.shadowBlur = 0;
@@ -937,7 +1043,7 @@ function drawEcho(c, x){
   const w = c.width, h = c.height; x.clearRect(0,0,w,h);
   x.strokeStyle = 'rgba(47,107,39,.45)'; x.lineWidth = 1; x.beginPath(); x.moveTo(0,h-14*dpr); x.lineTo(w,h-14*dpr); x.stroke();
   x.fillStyle = '#56b845'; x.font = (9*dpr)+'px ui-monospace,monospace'; x.textBaseline = 'bottom';
-  if (!ec.env){ x.textAlign = 'center'; x.fillText('ECHOGRAM SE UKÁŽE PO MĚŘENÍ', w/2, h/2); return; }
+  if (!ec.env){ x.textAlign = 'center'; x.fillText(tr('ECHOGRAM SE UKÁŽE PO MĚŘENÍ'), w/2, h/2); return; }
   const E = ec.env, X = d => (d - E.d0)/(E.d1 - E.d0)*w, H = h - 18*dpr;
   for (const d of [10,25,50,75,100,125,150]){ if (d < E.d0 || d > E.d1) continue; x.textAlign = 'center'; x.fillText(d+' m', X(d), h); x.beginPath(); x.moveTo(X(d), 0); x.lineTo(X(d), H); x.stroke(); }
   x.shadowColor = 'rgba(140,255,110,.7)'; x.shadowBlur = 4*dpr; x.strokeStyle = '#8cff6e'; x.lineWidth = 1.3*dpr; x.beginPath();
@@ -1130,7 +1236,7 @@ function uiPruzor(){
       const r = milDist();
       html = !r ? '<small>ČEKÁ NA KAMERU</small>' : (r.d > 2000 ? '> 2 km' : fmtM(r.d))+'<small>ČÁRY NA SPODEK A VRŠEK CÍLE · '+Math.round(r.mil)+' DÍLCŮ</small>';
     }
-    if ($('pRng')._h !== html){ $('pRng').innerHTML = html; $('pRng')._h = html; }
+    html = tr(html); if ($('pRng')._h !== html){ $('pRng').innerHTML = html; $('pRng')._h = html; }
   }
 }
 function drawPruzor(){
@@ -1191,7 +1297,7 @@ function tick(){
   const kl = (m, on) => document.querySelector('.k[data-m="'+m+'"]').classList.toggle('al', on && curTab !== m);
   kl('vstup', !!oto.start); kl('kompas', nav.rec); kl('seismo', hd.phase !== 'off'); kl('signal', wh.on);
   if (otoAlarm()) document.querySelector('.k[data-m="vstup"]').classList.add('al');
-  document.title = otoAlarm() && d.getSeconds()%2 ? '▲ OTOČKA ▲' : 'SONDA // PP-6';
+  document.title = otoAlarm() && d.getSeconds()%2 ? tr('▲ OTOČKA ▲') : 'SONDA // PP-6';
 }
 
 /* ---------- start ---------- */
@@ -1214,22 +1320,24 @@ function bootType(){
   const el = $('bootTxt'); let li = 0, ci = 0, out = '';
   (function step(){
     if (li >= BOOT.length){ el.className = 'cur'; $('bootGo').style.visibility = 'visible'; return; }
-    const ln = BOOT[li];
+    const ln = tr(BOOT[li]);
     if (ci <= ln.length){ el.textContent = out + ln.slice(0,ci); ci += 3; setTimeout(step, 12); }
     else { out += ln + '\n'; li++; ci = 0; setTimeout(step, 70); }
   })();
 }
 $('bootGo').onclick = activate;
 function bootFinish(){
-  const el = $('bootTxt'); el.textContent += '\nAKTIVACE ČIDEL…';
+  const el = $('bootTxt'); el.textContent += tr('\nAKTIVACE ČIDEL…');
   setTimeout(() => {
     const p = performance.now(), o = p - sen.lastOri < 2500, mo = p - sen.lastMot < 2500;
-    el.textContent += '\nGYRO / ORIENTACE ...... '+(o?'OK':'NENALEZENO')+'\nAKCELEROMETR .......... '+(mo?'OK':'NENALEZENO')+
-      '\nKOMPAS ................ '+(sen.abs?'OK':'NENALEZENO')+'\nPODSVIT DISPLEJE ...... '+(wl?'DRŽÍM':'NEPODPOROVÁNO')+'\n\n> PŘÍSTROJ PŘIPRAVEN';
+    el.textContent += tr('\nGYRO / ORIENTACE ...... '+(o?'OK':'NENALEZENO')+'\nAKCELEROMETR .......... '+(mo?'OK':'NENALEZENO')+
+      '\nKOMPAS ................ '+(sen.abs?'OK':'NENALEZENO')+'\nPODSVIT DISPLEJE ...... '+(wl?'DRŽÍM':'NEPODPOROVÁNO')+'\n\n> PŘÍSTROJ PŘIPRAVEN');
     setTimeout(() => { $('boot').style.display = 'none'; booted = true; beep(1400,.06); beep(1800,.08,.08);
       if (MODS[curTab].enter) MODS[curTab].enter(); }, 1300);
   }, 1200);
 }
+i18nInit(); applyLang();
+$('lang').onclick = () => { audioInit(); click(); setLang(LANG === 'cs' ? 'en' : 'cs'); };
 if (nav.rec && !oto.start){ nav.rec = false; saveNav(); }
 setTab(S.tab);
 if (nav.rec) gpsStart();
